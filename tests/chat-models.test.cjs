@@ -21,8 +21,16 @@ test('the choice is kept, tells the pages, and the last local model stays for to
 test('the list says what each choice costs, needs and sends', async () => {
   const g = (await createChatModels({ file: path.join(tmp(), 'c.json'), ollama: oll(undefined, [DEFAULT_LOCAL]), codexReady: () => false, claudeKey: () => true }).list()).groups;
   assert.deepEqual(g[0].models.map((x) => x.state), ['ready', 'loaded']); assert.match(g[0].note, /Nothing leaves this PC/);
-  assert.equal(g[1].ready, false); assert.match(g[1].note, /not on this PC/); assert.match(g[2].note, /paid per message/);
+  assert.equal(g[1].ready, false); assert.match(g[1].note, /your own OpenAI key, paid per message/); assert.match(g[2].note, /paid per message/);
+  assert.deepEqual([g[3].id, g[3].ready, g[3].models[0].state], ['gemini', false, 'off']); assert.match(g[3].note, /your own Google key/);
   assert.equal(localLabel(DEFAULT_LOCAL), 'Qwen4 35B A3B'); assert.equal(localLabel('gemma4:26b'), 'Gemma 4 26B');
+});
+test('with a key of their own, Gemini and ChatGPT can be picked, and their lists come from the makers', async () => {
+  const asked = [], cloud = { models: (w) => (w === 'gemini' ? ['gemini-9-flash'] : ['gpt-9-sol']), refresh: async (w) => { asked.push(w); return { ok: true }; } };
+  const c = createChatModels({ file: path.join(tmp(), 'c.json'), ollama: oll(undefined, []), geminiKey: () => true, openaiKey: () => true, cloud });
+  const g = (await c.list()).groups; assert.deepEqual(asked.sort(), ['gemini', 'openai']); assert.deepEqual([g[1].models[0].id, g[1].paid, g[3].models[0].label], ['chatgpt:gpt-9-sol', true, 'Gemini 9 Flash']);
+  assert.equal((await c.set('gemini:gemini-9-flash')).ok, true); assert.deepEqual([(await c.now()).kind, (await c.now()).ready, c.get().online], ['gemini', true, true]);
+  assert.equal((await c.set('gemini:made-up')).ok, false);
 });
 test('a local question goes to the picked model, and waits for a render instead of loading on top of it', async () => {
   let busy = 2; const waits = [], freed = [];

@@ -49,10 +49,10 @@ const STARTERS: Record<string, string> = {
   weekly: 'Run my weekly review.',
   coach: 'What should I make next?',
 }
-const PROVIDER_LABEL: Record<string, string> = { qwen: 'Local Qwen', chatgpt: 'ChatGPT', claude: 'Claude', compare: 'Compare' }
-const PROVIDER_ORDER: BrainProvider[] = ['qwen', 'chatgpt', 'claude', 'compare']
+const PROVIDER_LABEL: Record<string, string> = { qwen: 'Local Qwen', chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', compare: 'Compare' }
+const PROVIDER_ORDER: BrainProvider[] = ['qwen', 'chatgpt', 'claude', 'gemini', 'compare']
 
-export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text: string; n: number }; compact?: boolean; onOpenPlace?: (rail: string) => void; persist?: boolean } = {}) {
+export function BrainChat({ ask, compact, onOpenPlace, persist, onConnect }: { /** Opens Connect AIs. */ onConnect?: () => void; ask?: { text: string; n: number }; compact?: boolean; onOpenPlace?: (rail: string) => void; persist?: boolean } = {}) {
   const api = cc() as any
   const available = !!api?.brainChat
   const [modes, setModes] = useState<BrainMode[]>(FALLBACK_MODES)
@@ -107,6 +107,7 @@ export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text
   const claude = providers.find(p => p.id === 'claude')
   const qwen = providers.find(p => p.id === 'qwen')
   const chatgpt = providers.find(p => p.id === 'chatgpt')
+  const geminiOff = providers.some(p => p.id === 'gemini' && p.status !== 'online')
   const claudeNeedsKey = claude?.status === 'needs-key'
   const chatgptOff = !!chatgpt && chatgpt.status !== 'online'
   const busy = turns.some(t => t.status === 'loading')
@@ -147,10 +148,10 @@ export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text
     if (!q || busy || !available) return
     setInput('')
     // History: prior questions plus the answer that carried each turn forward.
-    const history: { role: 'user' | 'assistant'; content: string }[] = []
+    const history: { role: 'user' | 'assistant'; content: string; by?: string }[] = []
     for (const t of turns) {
       const a = primaryAnswer(t.answers, t.provider)
-      if (t.status === 'done' && a?.content) history.push({ role: 'user', content: t.question }, { role: 'assistant', content: a.content })
+      if (t.status === 'done' && a?.content) history.push({ role: 'user', content: t.question, by: a.provider }, { role: 'assistant', content: a.content, by: a.provider })
     }
     const streamId = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
     const turn: Turn = { question: q, mode: modeObj.id, modeLabel: modeObj.label, provider, status: 'loading', answers: [], streamId, streamText: '' }
@@ -196,11 +197,11 @@ export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text
         ))}
         <div className="ml-auto flex flex-wrap items-center gap-0.5 p-0.5 rounded-2xl border border-line bg-elevated" role="radiogroup" aria-label="Model">
           {PROVIDER_ORDER.map(p => {
-            const off = p === 'chatgpt' ? chatgptOff : p !== 'qwen' && claudeNeedsKey
+            const off = p === 'chatgpt' ? chatgptOff : p === 'gemini' ? geminiOff : p !== 'qwen' && claudeNeedsKey
             return (
               <button key={p} role="radio" aria-checked={provider === p} onClick={() => setProvider(p)}
                 data-brain-provider={p}
-                title={p === 'qwen' ? (qwen?.detail || 'Local llama.cpp') : p === 'chatgpt' ? (chatgpt?.detail || 'Your ChatGPT sign-in in Hermes, budget guarded') : p === 'claude' ? (claude?.detail || 'Anthropic API, budget guarded') : 'Send to the local model and Claude and show the answers side by side'}
+                title={p === 'qwen' ? (qwen?.detail || 'Local llama.cpp') : p === 'chatgpt' ? (chatgpt?.detail || 'Your ChatGPT sign-in in Hermes, budget guarded') : p === 'gemini' ? 'Google Gemini on your own key, budget guarded' : p === 'claude' ? (claude?.detail || 'Anthropic API, budget guarded') : 'Send to the local model and Claude and show the answers side by side'}
                 className={`flex items-center gap-1 h-7 px-3 rounded-full text-caption font-medium ${provider === p ? 'bg-accent/15 text-accent' : 'text-dim hover:text-ink'} ${off ? 'opacity-60' : ''}`}>
                 {p === 'compare' ? <Columns2 size={12} /> : <Cpu size={12} />}{PROVIDER_LABEL[p]}
               </button>
@@ -229,9 +230,10 @@ export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text
         </div>
       )}
       {provider === 'chatgpt' && chatgptOff && (
-        <div className="mt-2 text-caption text-warn flex items-center gap-2" data-brain-chatgpt-off><AlertTriangle size={14} className="shrink-0" /> ChatGPT is not signed in on this PC, so nothing is sent to it. Sign in to ChatGPT in Hermes, then pick it again.</div>
+        <div className="mt-2 text-caption text-warn flex items-center gap-2" data-brain-chatgpt-off><AlertTriangle size={14} className="shrink-0" /> ChatGPT is not signed in on this PC, so nothing is sent to it. Sign in to ChatGPT in Hermes or add your OpenAI key in Connect AIs, then pick it again.</div>
       )}
-      {(provider === 'chatgpt' || provider === 'claude' || provider === 'compare') && <p className="mt-2 text-caption text-faint">{provider === 'chatgpt' ? 'ChatGPT' : 'Claude'} runs in the cloud. Its cost is not counted here, so it is refused while a spending or token limit is set.</p>}
+      {provider === 'gemini' && geminiOff && <div className="mt-2 text-caption text-warn flex items-center gap-2"><AlertTriangle size={14} className="shrink-0" /> Gemini has no key yet, so nothing is sent to it.{onConnect && <button className="btn btn-sm" onClick={onConnect}>Add key</button>}</div>}
+      {provider !== 'qwen' && <p className="mt-2 text-caption text-faint">{provider === 'chatgpt' ? 'ChatGPT' : provider === 'gemini' ? 'Gemini' : 'Claude'} runs in the cloud. Its cost is not counted here, so it is refused while a spending or token limit is set.</p>}
 
       {/* Conversation */}
       <div ref={bodyRef} className="flex-1 min-h-0 overflow-y-auto py-3 space-y-4">
@@ -242,7 +244,7 @@ export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text
             <button className="chip !normal-case cursor-pointer hover:text-ink" onClick={() => send(STARTERS[modeObj.id] || STARTERS.ask)}>{STARTERS[modeObj.id] || STARTERS.ask}</button>
           </div>
         )}
-        {turns.map((t, i) => <TurnView key={i} turn={t} onOpenPlace={onOpenPlace} />)}
+        {turns.map((t, i) => <TurnView key={i} turn={t} onOpenPlace={onOpenPlace} onConnect={onConnect} />)}
       </div>
 
       {/* Composer */}
@@ -261,7 +263,7 @@ export function BrainChat({ ask, compact, onOpenPlace, persist }: { ask?: { text
   )
 }
 
-function TurnView({ turn, onOpenPlace }: { turn: Turn; onOpenPlace?: (rail: string) => void }) {
+function TurnView({ turn, onOpenPlace, onConnect }: { onConnect?: () => void; turn: Turn; onOpenPlace?: (rail: string) => void }) {
   const [open, setOpen] = useState(false)
   const sources = turn.context?.sources || []
   return (
@@ -281,7 +283,7 @@ function TurnView({ turn, onOpenPlace }: { turn: Turn; onOpenPlace?: (rail: stri
       {turn.status === 'error' && !turn.answers.length && <div role="alert" className="text-caption text-bad flex items-center gap-2"><AlertTriangle size={14} className="shrink-0" /> {turn.error}</div>}
       {turn.answers.length > 0 && (
         <div className={`grid gap-3 ${turn.answers.length > 1 ? 'md:grid-cols-2' : ''}`}>
-          {turn.answers.map(a => <AnswerCard key={a.provider} turn={turn} answer={a} onOpenPlace={onOpenPlace} />)}
+          {turn.answers.map(a => <AnswerCard key={a.provider} turn={turn} answer={a} onOpenPlace={onOpenPlace} onConnect={onConnect} />)}
         </div>
       )}
       {turn.context && (
@@ -315,7 +317,7 @@ function TurnView({ turn, onOpenPlace }: { turn: Turn; onOpenPlace?: (rail: stri
 
 /** One small line under a running answer: what the local model is doing right now. */
 function StatusLine({ turn }: { turn: Turn }) {
-  const who = turn.provider === 'compare' ? 'both models' : turn.provider === 'claude' ? 'Claude' : turn.provider === 'chatgpt' ? 'ChatGPT' : 'the local model'
+  const who = turn.provider === 'compare' ? 'both models' : turn.provider === 'claude' ? 'Claude' : turn.provider === 'chatgpt' ? 'ChatGPT' : turn.provider === 'gemini' ? 'Gemini' : 'the local model'
   let text = 'Reading your notes'
   if (turn.phase === 'context') text = `Read ${turn.notes ?? 0} notes, asking ${who}`
   if (turn.phase === 'waiting') text = `Waiting for the local model${turn.waitReasons?.length ? ': ' + turn.waitReasons.join(', ') : ''}. Nothing is cancelled, it answers when it is free${turn.waitedSec ? ` (${turn.waitedSec}s so far)` : ''}.`
@@ -381,11 +383,11 @@ function ActionButtons({ actions, onOpenPlace }: { actions: ChatAction[]; onOpen
   )
 }
 
-function AnswerCard({ turn, answer, onOpenPlace }: { turn: Turn; answer: BrainAnswer; onOpenPlace?: (rail: string) => void }) {
+function AnswerCard({ turn, answer, onOpenPlace, onConnect }: { onConnect?: () => void; turn: Turn; answer: BrainAnswer; onOpenPlace?: (rail: string) => void }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [busy, setBusy] = useState('')
   const sources = turn.context?.sources || []
-  const label = answer.provider === 'claude' ? 'Claude' : answer.provider === 'chatgpt' ? 'ChatGPT' : 'Local Qwen'
+  const label = answer.provider === 'claude' ? 'Claude' : answer.provider === 'chatgpt' ? 'ChatGPT' : answer.provider === 'gemini' ? 'Gemini' : 'Local Qwen'
   const cited = answer.ok ? citedNotes(answer.content || '') : []
   const siqCited = answer.ok ? citedStudioIq(answer.content || '') : []
   const parsed = actionsFor(turn.question, answer.content || '')
@@ -416,6 +418,7 @@ function AnswerCard({ turn, answer, onOpenPlace }: { turn: Turn; answer: BrainAn
       {answer.ok ? (
         <>
           <MarkdownLite text={parsed.body || '(empty answer)'} className="text-body leading-relaxed" />
+          {!!answer.saved?.length && <p className="mt-3 flex flex-wrap items-center gap-2 text-caption text-dim"><Save size={12} aria-hidden="true" />Saved to the shared memory: {answer.saved.map(x => x.title).join(', ')}{onConnect && <button className="btn btn-sm btn-ghost" onClick={onConnect}>See or undo</button>}</p>}
           {(cited.length > 0 || siqCited.length > 0) && (
             <div className="mt-3 flex flex-wrap gap-2 text-caption">
               {siqCited.map(n => {
@@ -440,9 +443,10 @@ function AnswerCard({ turn, answer, onOpenPlace }: { turn: Turn; answer: BrainAn
           {onOpenPlace && parsed.actions.length > 0 && <ActionButtons actions={parsed.actions} onOpenPlace={onOpenPlace} />}
         </>
       ) : (
-        <div role="alert" className={`text-caption flex items-start gap-2 ${answer.needsKey || answer.blocked ? 'text-warn' : 'text-bad'}`}>
-          {answer.needsKey || answer.blocked ? <Lock size={14} className="mt-px shrink-0" /> : <AlertTriangle size={14} className="mt-px shrink-0" />}
-          <span>{answer.needsKey ? 'No key: ' : answer.blocked ? 'Blocked by budget guard: ' : 'Error: '}{answer.error}</span>
+        <div role="alert" className={`text-caption flex items-start gap-2 ${answer.needsKey || answer.blocked || answer.noAccess ? 'text-warn' : 'text-bad'}`}>
+          {answer.needsKey || answer.blocked || answer.noAccess ? <Lock size={14} className="mt-px shrink-0" /> : <AlertTriangle size={14} className="mt-px shrink-0" />}
+          <span>{answer.noAccess ? '' : answer.needsKey ? 'No key: ' : answer.blocked ? 'Blocked by budget guard: ' : 'Error: '}{answer.error}</span>
+          {answer.noAccess && onConnect && <button className="btn btn-sm" onClick={onConnect}>Open Connect AIs</button>}
         </div>
       )}
     </div>

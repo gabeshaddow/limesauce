@@ -154,7 +154,7 @@ function activityLines(activity, max = 8) {
  *   modeConfig: one entry of config/brain-modes.json (uses .context)
  * Returns { text, chunks:[{id,label,path,paths,tokens,text}], sources, tokens, budget, dropped }.
  */
-function buildContextPack({ message = '', docs = [], failures = [], activity = [], studioIq = null, results = null, modeConfig = {}, budget = DEFAULT_BUDGET, now = Date.now(), useMap = true } = {}) {
+function buildContextPack({ message = '', docs = [], failures = [], activity = [], studioIq = null, results = null, modeConfig = {}, budget = DEFAULT_BUDGET, now = Date.now(), useMap = true, memoryDir = '' } = {}) {
   const cfg = (modeConfig && modeConfig.context) || {};
   const include = new Set(cfg.include || ['priorities', 'openLoops']);
   const cap = Math.min(HARD_CAP, Math.max(500, Number(budget) || DEFAULT_BUDGET));
@@ -194,6 +194,13 @@ function buildContextPack({ message = '', docs = [], failures = [], activity = [
   const pricing = route && !routed.includes(N.business) ? '' : pricingLines(docs);
   if (pricing) coreParts.push('LIVE PRICING (from business notes):\n' + pricing);
   add('core', 'Who ' + ownerName() + ' is', corePaths, coreParts.join('\n\n'), 2600, true);
+
+  // 1b. What the owner's AIs saved for each other (brain-hub.cjs): what fits the question first, then the newest.
+  if (memoryDir) {
+    const all = docs.filter((d) => d.rel.startsWith(memoryDir) && !isMapFile(d.rel)).sort((a, b) => b.mtime - a.mtime);
+    const pick = [...new Set([...rankNotes(all, message, { topN: 5 }).map((r) => r.doc), ...all.slice(0, 6)])];
+    if (pick.length) add('memory', 'Shared memory (saved by the AIs)', pick.map((d) => d.rel), pick.map((d) => `SOURCE: ${d.rel}\n${clip(compact(d.content), 150)}`).join('\n\n'), 900);
+  }
 
   // 2. Priorities and open loops
   if (include.has('priorities') && byRel.get(PRIORITIES_REL)) add('priorities', 'Current Priorities', PRIORITIES_REL, compact(byRel.get(PRIORITIES_REL).content), 550);
@@ -259,7 +266,7 @@ function buildContextPack({ message = '', docs = [], failures = [], activity = [
 }
 
 /** Async wrapper: reads the Phase 2 index and the live sources. Errors in one source never block the rest. */
-async function gatherContext({ message, modeConfig, vault, recentFailures, recentActivity, studioIq, results = null, budget, useMap = true } = {}) {
+async function gatherContext({ message, modeConfig, vault, recentFailures, recentActivity, studioIq, results = null, budget, useMap = true, memoryDir = '' } = {}) {
   let docs = [];
   try { docs = (await vault.getIndex()).docs || []; } catch {}
   let failures = [];
@@ -272,7 +279,7 @@ async function gatherContext({ message, modeConfig, vault, recentFailures, recen
   try { siq = studioIq && inc.includes('studioIq') ? await studioIq() : null; } catch {}
   let res = null;
   try { res = results && (inc.includes('results') || WORKED_RE.test(message || '')) ? await results() : null; } catch {}
-  return buildContextPack({ message, docs, failures, activity, studioIq: siq, results: res, modeConfig, budget, useMap });
+  return buildContextPack({ message, docs, failures, activity, studioIq: siq, results: res, modeConfig, budget, useMap, memoryDir });
 }
 
 module.exports = { buildContextPack, gatherContext, rankNotes, routeFolders, MAP_REL, estimateTokens, redact, compact, clip, excluded, noteName, DEFAULT_BUDGET, HARD_CAP, SOURCE_RECORDS };

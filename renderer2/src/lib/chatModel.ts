@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import type { CreateSetup } from '../figgsfield/core/chatSetup'
 
 export interface ChatModelRow { id: string; label: string; detail: string; state: 'ready' | 'loaded' | 'off'; best?: string; tools?: boolean }
-export interface ChatModelGroup { id: 'local' | 'chatgpt' | 'claude'; label: string; note: string; ready: boolean; /** Ollama is on this PC, on or off. */ installed?: boolean; paid?: boolean; best?: { name: string; label: string } | null; models: ChatModelRow[] }
+export interface ChatModelGroup { id: 'local' | 'chatgpt' | 'claude' | 'gemini'; label: string; note: string; ready: boolean; /** Ollama is on this PC, on or off. */ installed?: boolean; paid?: boolean; best?: { name: string; label: string } | null; models: ChatModelRow[] }
 export interface ChatModelNow { id: string; kind: ChatModelGroup['id']; model: string; label: string; online: boolean; /** false: nothing can answer yet, so no name is shown and Set up chat is offered. */ ready?: boolean; missing?: 'none' | 'off' | 'signin' }
 
 export interface ChatFile { id: string | null; title: string; type: string; url: string; size?: number }

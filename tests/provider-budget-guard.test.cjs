@@ -31,10 +31,12 @@ test('actual IPC handler refuses capped cloud requests before calling either pro
     security:{status:()=>({locked:false})}, brainLocked:()=>false, appLocked:()=>false, lockedReply:()=>({ok:false,error:'locked'}),
     readLocalBudgets:()=>({ok:true,budgets:[{key:'app',limit_usd:0}]}),
     chatViaHermes:async()=>{upstreamCalls++;return {ok:true,content:'should not send'}},
+    chatChatgpt:async()=>{upstreamCalls++;return {ok:true,content:'should not send'}},
+    chatGemini:async()=>{upstreamCalls++;return {ok:true,content:'should not send'}},
     chatClaude:async()=>{upstreamCalls++;return {ok:true,content:'should not send'}},
     chatLocalBrain:async()=>({ok:true,content:'local'})
   });
-  for(const provider of ['claude','chatgpt']) {
+  for(const provider of ['claude','chatgpt','gemini']) {
     const r=await handler(null,{provider,messages:[{role:'user',content:'private test'}]});
     assert.equal(r.ok,false);assert.match(r.error,/Nothing was sent/);
   }
@@ -46,7 +48,7 @@ test('main-process cloud guard runs before both provider branches', () => {
   const source=fs.readFileSync(require('node:path').join(__dirname,'..','main.js'),'utf8');
   const handler=source.slice(source.indexOf("ipcMain.handle('cc:llm:chat'"));
   assert.ok(handler.indexOf('await providerBudgetGuard(')>0);
-  assert.ok(handler.indexOf('await providerBudgetGuard(')<handler.indexOf('await chatViaHermes('));
+  for (const call of ['await chatChatgpt(','await chatGemini(']) assert.ok(handler.indexOf('await providerBudgetGuard(')<handler.indexOf(call));
   assert.ok(handler.indexOf('await providerBudgetGuard(')<handler.indexOf('await chatClaude('));
 });
 
@@ -55,6 +57,6 @@ test('the chat beside every page checks the spending limit before either online 
   const chat=source.slice(source.indexOf('// ---------- the chat that runs the app'));
   const cloud=chat.slice(chat.indexOf('cloud: async'));
   const gate=cloud.indexOf('await providerBudgetGuard(');
-  assert.ok(gate>0);assert.ok(gate<cloud.indexOf('await chatClaude('));assert.ok(gate<cloud.indexOf('await chatViaHermes('));
+  assert.ok(gate>0);assert.ok(gate<cloud.indexOf('await chatClaude('));for(const call of ['await chatChatgpt(','await chatGemini('])assert.ok(gate<cloud.indexOf(call));
   assert.match(cloud,/if \(!gate\.allowed\) return \{ ok: false/);
 });

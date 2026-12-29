@@ -15,10 +15,11 @@ const str = (v, n = MAX_TEXT) => (typeof v === 'string' ? v.slice(0, n) : '');
 
 function cleanAnswer(a) {
   if (!a || typeof a !== 'object') return null;
-  const out = { provider: a.provider === 'claude' || a.provider === 'chatgpt' ? a.provider : 'qwen', ok: !!a.ok, content: str(a.content) };
+  const out = { provider: ['claude', 'chatgpt', 'gemini'].includes(a.provider) ? a.provider : 'qwen', ok: !!a.ok, content: str(a.content) };
   if (a.error) out.error = str(a.error, 2000);
   if (a.providerModel) out.providerModel = str(a.providerModel, 200);
-  for (const k of ['stopped', 'needsKey', 'blocked']) if (a[k]) out[k] = true;
+  for (const k of ['stopped', 'needsKey', 'blocked', 'noAccess']) if (a[k]) out[k] = true;
+  if (Array.isArray(a.saved)) out.saved = a.saved.slice(0, 3).map((x) => ({ title: str(x && x.title, 120), note: str(x && x.note, 400) }));
   for (const k of ['ms', 'firstTokenMs']) if (Number.isFinite(a[k])) out[k] = a[k];
   return out;
 }

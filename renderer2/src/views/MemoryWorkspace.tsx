@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Activity, AlertTriangle, BookOpen, Brain, FileText, FolderOpen, MessageCircle, Save, Search } from 'lucide-react'
+import { Activity, AlertTriangle, BookOpen, Brain, FileText, FolderOpen, MessageCircle, Save, Search, Share2 } from 'lucide-react'
 import {
   MemoryDoc, MemoryNote,
   formatMtime, isStaleWrite, memoryAvailable, memoryBridgeMissingMessage,
@@ -9,6 +9,7 @@ import { Card, CardHead, EmptyNote, Page, PageHeader } from '../components/ui'
 import ObsidianDiagnostics from '../components/ObsidianDiagnostics'
 import { OPEN_PAGE_EVENT } from '../lib/kits'
 import BrainChat from '../components/BrainChat'
+import ConnectAis from '../components/ConnectAis'
 
 const BrainView = React.lazy(() => import('../components/BrainView')) // three.js loads only with the Brain graph
 
@@ -20,7 +21,7 @@ type DocState =
 
 export default function MemoryWorkspace({ pendingNote, onPendingNoteConsumed, requestedView, onRequestedViewConsumed, onOpenPlace }: { onOpenPlace?: (place: string) => void; pendingNote?: string | null; onPendingNoteConsumed?: () => void; requestedView?: 'chat' | null; onRequestedViewConsumed?: () => void }) {
   const available = memoryAvailable()
-  const [view, setView] = useState<'brain' | 'chat' | 'notes'>(requestedView === 'chat' ? 'chat' : 'brain')
+  const [view, setView] = useState<'brain' | 'chat' | 'notes' | 'ais'>(requestedView === 'chat' ? 'chat' : 'brain')
   const [query, setQuery] = useState('')
   const [notes, setNotes] = useState<MemoryNote[] | null>(null)
   const [searchBusy, setSearchBusy] = useState(false)
@@ -150,6 +151,9 @@ export default function MemoryWorkspace({ pendingNote, onPendingNoteConsumed, re
             <button aria-pressed={view === 'notes'} className={tabBase} onClick={() => setView('notes')}>
               <BookOpen size={14} /> Read
             </button>
+            <button aria-pressed={view === 'ais'} className={tabBase} onClick={() => setView('ais')} data-notes-ais>
+              <Share2 size={14} /> Connect AIs
+            </button>
             {/* Vault diagnostics live in Activity > Is it working? (redesign: diagnostics are there, not in Library). */}
             <button className={tabBase} onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PAGE_EVENT, { detail: 'health' }))} title="See if your notes are found" data-open-diagnostics>
               <Activity size={14} /> Check
@@ -161,10 +165,11 @@ export default function MemoryWorkspace({ pendingNote, onPendingNoteConsumed, re
       {view === 'chat' && (
         <div className="flex-1 min-h-0 px-4 sm:px-6 pb-6">
           <div className="h-full bento p-4">
-            <BrainChat persist onOpenPlace={onOpenPlace} />
+            <BrainChat persist onOpenPlace={onOpenPlace} onConnect={() => setView('ais')} />
           </div>
         </div>
       )}
+      {view === 'ais' && <div className="relative flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-8"><ConnectAis onOpenNote={openFromBrain} /></div>}
       {view === 'brain' && (
         <div className="flex-1 min-h-0 px-4 sm:px-6 pb-6">
           <div className="h-full bento overflow-hidden">

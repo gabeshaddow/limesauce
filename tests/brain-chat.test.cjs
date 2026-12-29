@@ -122,7 +122,7 @@ test('ChatGPT is a third provider: same context pack, guard first, sign-in check
   assert.deepEqual(both.answers.map(a => a.provider), ['qwen', 'claude']);
   // main.js wires the two ChatGPT functions.
   const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
-  assert.match(src, /chatgptReady:\s*\(\)\s*=>/); assert.match(src, /chatChatgpt:\s*\(convo/);
+  assert.match(src, /chatgptReady:\s*\(\)\s*=>/); assert.match(src, /async function chatChatgpt\(convo/);
 });
 
 test('the chat never tells anyone the old app name or a removed maker', () => {

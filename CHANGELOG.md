@@ -1,5 +1,11 @@
 # What is new in LimeSauce
 
+## Since 0.3.0
+
+- **Connect AIs:** a new page in Notes. Claude, ChatGPT, Gemini, the models on your PC and other apps can share one memory,
+  with a switch and a folder list for each, a history and undo. Online AIs start off. Not every app has been tried yet.
+- **Gemini and ChatGPT** can answer in the chat with your own key.
+
 ## 0.3.0 (December 2026)
 
 The first public version.

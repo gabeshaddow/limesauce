@@ -38,7 +38,7 @@ function claims(text) {
   return String(text || '').replace(/\u2019/g, "'").split(/(?<=[.!?])\s+|\n+/).some((s) => !/\?\s*$|\b(?:not|nothing|never|no|can|could|would|if|when|once|want|unless|\w+n't)\b/i.test(s) && CLAIMS.some((r) => r.test(s.trim())));
 }
 
-function createChatAgent({ tools, model, local, cloud, file = null, emit = () => {}, owner = () => '', now = () => Date.now(), pageOf = () => '', locked = () => false }) {
+function createChatAgent({ tools, model, local, cloud, file = null, emit = () => {}, owner = () => '', now = () => Date.now(), pageOf = () => '', locked = () => false, notesAccess = () => null }) {
   // Everything about one chat sits in one object. New chat makes a new one, so late work from the old chat writes
   // into the old object and never shows up in the new one.
   const blank = () => ({ items: [], msgs: [], taint: '', screen: null, notesRead: false, notesFor: '', run: null, jobs: new Map(), held: new Map(), asks: new Map(), later: [], closed: false });
@@ -111,11 +111,14 @@ function createChatAgent({ tools, model, local, cloud, file = null, emit = () =>
     item.tools.push(t); push(true);
     try {
       let yes = true;
-      if (tool.notes && m.online) yes = await askOwner(c, t, { title: `Let ${m.label} read what your notes say about this?`, lines: [k.args.words], note: 'The matching notes are sent online.' });
+      // The owner's own switch for this model (brain-hub.cjs). Without one, an online model is asked about every time.
+      const may = tool.notes ? notesAccess(m) : null;
+      if (may && !may.ok) { t.status = 'refused'; t.summary = may.error; push(true); return 'Not run. ' + may.error + ' Tell the owner this in one line.'; }
+      if (tool.notes && m.online && !may) yes = await askOwner(c, t, { title: `Let ${m.label} read what your notes say about this?`, lines: [k.args.words], note: 'The matching notes are sent online.' });
       else if (tool.ask && (tool.always || c.taint || (tool.askIf && tool.askIf(k.args, { typed })))) yes = await askOwner(c, t, { ...tool.ask(k.args), note: c.taint ? `Asked because this chat has read ${c.taint}.` : '' });
       if (!yes) { t.status = 'refused'; t.summary = 'You said no'; push(true); return tool.notes ? 'The owner said no. Answer without the notes.' : 'The owner said no. Do not try it again.'; }
       if (signal.aborted) throw stopped();
-      const r = await tool.run(k.args, { typed, signal, screen: c.screen, taint: c.taint });
+      const r = await tool.run(k.args, { typed, signal, screen: c.screen, taint: c.taint, model: m });
       if (r.screen) c.screen = r.screen;
       if (tool.notes) { c.notesRead = true; c.notesFor = m.online ? m.id : ''; }
       if (tool.taints || r.taints) c.taint = tool.notes ? 'your notes' : c.taint || (typeof r.taints === 'string' ? r.taints : tool.name === 'read_page' ? 'a web page' : 'text from the web');

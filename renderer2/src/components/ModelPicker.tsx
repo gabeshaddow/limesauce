@@ -9,14 +9,18 @@ import { BestTag, GetModels, PullStatus } from './GetModels'
 
 const STATE = { ready: 'Ready', loaded: 'In memory', off: 'Off' } as const
 
-export function ClaudeKey({ onSaved }: { onSaved: () => void }) {
+/** The owner's own key for an online AI. */
+const KEYS = { claude: ['anthropic', 'Anthropic'], chatgpt: ['openai', 'OpenAI'], gemini: ['gemini', 'Google'] } as const
+export const takesKey = (id: string): id is keyof typeof KEYS => id in KEYS
+export function AiKey({ who, onSaved }: { who: keyof typeof KEYS; onSaved: () => void }) {
+  const [id, maker] = KEYS[who]
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState('')
   const [error, setError] = useState('')
   const save = async () => {
     if (!value.trim()) return
     // The key goes straight to the main process and is cleared here either way.
-    const r = await bridge()?.llmSetKey?.('anthropic', value)
+    const r = await bridge()?.llmSetKey?.(id, value)
     setValue('')
     if (!r?.ok) { setError(r?.error || 'The key could not be saved.'); return }
     setOpen(false); onSaved()
@@ -26,10 +30,10 @@ export function ClaudeKey({ onSaved }: { onSaved: () => void }) {
     <div className="px-2 pb-2 space-y-2">
       <div className="flex gap-2">
         <input type="password" autoFocus autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') save() }}
-          aria-label="Anthropic API key" placeholder="Anthropic API key" className="input flex-1 min-w-0" />
+          aria-label={maker + ' API key'} placeholder={maker + ' API key'} className="input flex-1 min-w-0" />
         <button className="btn btn-accent" disabled={!value.trim()} onClick={save}>Save</button>
       </div>
-      <p className="text-caption text-faint">Kept on this PC. It is only sent to Anthropic, who charge you per message.</p>
+      <p className="text-caption text-faint">Kept on this PC. It is only sent to {maker}, who may charge you per message.</p>
       {error && <p className="text-caption text-bad" role="alert">{error}</p>}
     </div>
   )
@@ -93,7 +97,7 @@ export function ModelPicker() {
             })}
             {g.id === 'local' && job && <PullStatus job={job} onUse={pick} />}
             {g.id === 'local' && <button className="model-row" onClick={() => { setError(''); setGetting(true) }} data-get-more><span className="w-4 shrink-0 text-accent"><Download size={14} aria-hidden="true" /></span><span className="flex-1 min-w-0"><span className="block text-body">Get more models</span>{g.best && <span className="block text-caption text-dim" data-best-to-get>Best for this PC: {g.best.label}</span>}</span></button>}
-            {g.id === 'claude' && !g.ready && <ClaudeKey onSaved={load} />}
+            {takesKey(g.id) && !g.ready && <AiKey who={g.id} onSaved={load} />}
           </section>
         ))}
         {groups && <p className="px-2 py-2 border-t border-line text-caption text-faint">For chat and writing. Pictures, videos and music use the models picked on their own pages.</p>}

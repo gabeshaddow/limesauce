@@ -39,9 +39,9 @@ test('One chat runs the app from every page; the brain chat over the notes lives
   // Ctrl+K hands the question to the same chat. It has no model switch and never picks an online model by itself.
   assert.doesNotMatch(src('components/CommandPalette.tsx'), /MODEL_CHOICES|routeModel|llmChat/); assert.match(src('components/CommandPalette.tsx'), /onAsk\(term\)/)
   const picker = src('components/ModelPicker.tsx')
-  assert.match(picker, /llmSetKey\?\.\('anthropic', value\)\n\s+setValue\(''\)/); assert.doesNotMatch(picker, /localStorage/)
+  assert.match(picker, /llmSetKey\?\.\(id, value\)\n\s+setValue\(''\)/); assert.doesNotMatch(picker, /localStorage/)
   const chat = src('components/BrainChat.tsx')
-  assert.match(chat, /const PROVIDER_ORDER: BrainProvider\[\] = \['qwen', 'chatgpt', 'claude', 'compare'\]/)
+  assert.match(chat, /const PROVIDER_ORDER: BrainProvider\[\] = \['qwen', 'chatgpt', 'claude', 'gemini', 'compare'\]/)
   // What the removed chat could do and this one could not: ChatGPT, and adding a Claude key.
   assert.match(chat, /llmSetKey\?\.\('anthropic', keyValue\)/)
   assert.match(chat, /type="password"/)

@@ -3,7 +3,7 @@
 // not bypass a configured cap just because it does not use the durable queue.
 async function providerBudgetGuard(provider, readBudgets) {
   if (['qwen', 'local'].includes(provider)) return { allowed: true, accounting: 'local' };
-  if (!['chatgpt', 'claude'].includes(provider)) return { allowed: false, error: 'Unknown chat model. Nothing was sent.' };
+  if (!['chatgpt', 'claude', 'gemini'].includes(provider)) return { allowed: false, error: 'Unknown chat model. Nothing was sent.' };
   let state;
   try { state = await readBudgets(); } catch {
     return { allowed: false, error: 'Cannot read your spending caps (budgets.json). Cloud chat was not sent; use local Qwen.' };

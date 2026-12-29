@@ -17,7 +17,7 @@ import { AccountAvatar } from './AccountBits'
 import { HelpersPanel } from './GetHelpers'
 import { GetComfy } from './GetComfy'
 import { GetModels } from './GetModels'
-import { ClaudeKey } from './ModelPicker'
+import { AiKey, takesKey } from './ModelPicker'
 import { KeySetup } from './BrollKeys'
 import { OwnerProfile } from './OwnerProfile'
 import { PhoneUpdates } from './PhoneUpdates'
@@ -127,7 +127,7 @@ function ChatPart() {
           <h3 className="text-body font-semibold text-ink">{g.label}</h3>
           <p className="text-caption text-dim">{g.note}</p>
           {g.ready && g.models[0] && now?.kind !== g.id && <button type="button" className="btn btn-sm" onClick={() => void use(g.models[0].id)}>Use {g.models[0].label}</button>}
-          {g.id === 'claude' && !g.ready && <div className="-mx-2"><ClaudeKey onSaved={load} /></div>}
+          {takesKey(g.id) && !g.ready && <div className="-mx-2"><AiKey who={g.id} onSaved={load} /></div>}
         </section>
       ))}
     </div>
@@ -171,7 +171,7 @@ function Notes({ onRestart }: { onRestart: () => void }) {
   }
   return (
     <div className="space-y-3">
-      <p className="text-body text-dim">Search your notes and ask the chat about them. It reads a folder of plain notes, like an Obsidian vault. Your notes are never changed or uploaded.</p>
+      <p className="text-body text-dim">Search your notes and ask the chat about them. It reads a folder of plain notes, like an Obsidian vault. Nothing is uploaded unless you let an online AI read them, in Notes, Connect AIs. No AI can change them.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-sm" onClick={() => void act('pick')} data-setup-notes-pick><FolderOpen size={12} aria-hidden="true" />Pick my notes folder</button>
         <button type="button" className="btn btn-sm" onClick={() => void act('create')} data-setup-notes-create><FolderPlus size={12} aria-hidden="true" />Make a new one</button>

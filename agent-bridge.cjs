@@ -19,7 +19,7 @@ const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true })
 const short = (j) => ({ id: j.id, kind: j.kind, title: j.title, status: j.status, stage: j.stage || null, createdAt: j.createdAt, updatedAt: j.updatedAt, error: j.error || null, failedStep: j.failedStep || null,
   steps: (j.steps || []).map((s) => ({ name: s.name, label: s.label, state: s.state, detail: s.detail ? String(s.detail).slice(0, 200) : null })) });
 
-function createAgentOps({ registry, core = null, assets = null, projects = null, bus = null, recipes = null, kits = null, dataDir, isLocked = () => false, pageLabel = (p) => p, now = () => Date.now() }) {
+function createAgentOps({ registry, core = null, assets = null, projects = null, bus = null, recipes = null, kits = null, dataDir, brain = null, isLocked = () => false, pageLabel = (p) => p, now = () => Date.now() }) {
   const agentJobsFile = path.join(dataDir, 'agent-jobs.json');
   const agentJobs = () => new Set(readJson(agentJobsFile, { ids: [] }).ids || []);
   // Which brand kit each agent-started job ran with (MCP kitId), next to the ids.
@@ -86,6 +86,8 @@ function createAgentOps({ registry, core = null, assets = null, projects = null,
       const files = [].concat(a || []).map(String).map((x) => (x.startsWith('a_') && assets && assets.get(x) ? assets.get(x).file : x));
       return projects.attach(String(id || ''), { assets: files, links: [].concat(links || []).filter((l) => l && /^https?:\/\//i.test(l.url || '')), ...(note != null ? { note } : {}) });
     },
+    /** Notes for other AI apps (brain-mcp.cjs). Each app shows its own key; brain-hub.cjs decides what it may do. */
+    brain: (a) => (brain ? brain(a) : { ok: false, error: 'The notes are not set up.' }),
     /** What waits for the owner: open offers and requests, recipe reviews, stopped jobs. */
     needs: () => {
       const offers = bus ? bus.list().map((o) => ({ id: o.id, type: o.type, title: o.title, why: o.why, createdAt: o.createdAt })) : [];
@@ -136,7 +138,7 @@ module.exports = { createAgentOps, startAgentBridge };
 
 /** main.js wiring: gated capabilities asked by anyone but a click become 'agent.request' items in Needs me,
     then the loopback bridge starts for mission-control-mcp.cjs. */
-function attachAgentBridge({ dataDir, workhorse, core = null, bus = null, isLocked = () => false, log = () => {} }) {
+function attachAgentBridge({ dataDir, workhorse, core = null, bus = null, brain = null, isLocked = () => false, log = () => {} }) {
   const registry = workhorse.capabilities;
   const pages = registry.pages ? registry.pages() : {};
   const brief = (args) => Object.entries(args || {}).map(([k, v]) => `${k}: ${typeof v === 'string' ? v.slice(0, 80) : JSON.stringify(v).slice(0, 80)}`).join('; ');
@@ -145,7 +147,7 @@ function attachAgentBridge({ dataDir, workhorse, core = null, bus = null, isLock
     label: q.label.charAt(0).toLowerCase() + q.label.slice(1), detail: `${q.who || 'An agent'} (${q.caller}) asked for this${q.args && Object.keys(q.args).length ? ' with ' + brief(q.args) : ''}. Do it yourself on the page if you agree.`,
     page: q.page, pageLabel: pages[q.page] || q.page, verb: q.verb, who: q.who || 'An agent',
   }) || { id: null });
-  const ops = createAgentOps({ registry, core, assets: workhorse.assets, projects: workhorse.projects, bus, recipes: workhorse.recipes, kits: workhorse.kits || null, dataDir, isLocked, pageLabel: (p) => pages[p] || (p === 'activity' ? 'Activity' : p) });
+  const ops = createAgentOps({ registry, core, assets: workhorse.assets, projects: workhorse.projects, bus, recipes: workhorse.recipes, kits: workhorse.kits || null, brain, dataDir, isLocked, pageLabel: (p) => pages[p] || (p === 'activity' ? 'Activity' : p) });
   const started = startAgentBridge({ dataDir, ops, log });
   started.catch((e) => log({ error: 'agent bridge did not start: ' + e.message }));
   return { ops, started };

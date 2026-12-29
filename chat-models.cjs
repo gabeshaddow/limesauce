@@ -10,7 +10,7 @@ const { bestToGet, bestHere, rankOf } = require('./model-rank.cjs');
 const DEFAULT_LOCAL = 'hf.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF:Q4_K_M';
 const CLAUDE = [{ model: 'claude-opus-5-6', label: 'Claude Opus 5.6' }, { model: 'claude-sonnet-5-6', label: 'Claude Sonnet 5.6' }, { model: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' }];
 const CHATGPT = ['gpt-6-sol', 'gpt-6-luna', 'gpt-5.6-luna'];
-const ID = /^(local|chatgpt|claude):([\w./:@-]{1,160})$/;
+const ID = /^(local|chatgpt|claude|gemini):([\w./:@-]{1,160})$/;
 const parse = (id) => { const m = ID.exec(String(id || '')); return m ? { kind: m[1], model: m[2] } : null; };
 
 /** A model file's name in words a person can read. */
@@ -21,20 +21,22 @@ function localLabel(name) {
   const nice = (/^gemma(\d)/i.test(clean) ? clean.replace(/^gemma/i, 'Gemma ') : clean).replace(/^gpt oss/i, 'GPT OSS').replace(/(^| )([a-z])/g, (_m, a, b) => a + b.toUpperCase());
   return nice + (tag && tag !== 'latest' && !/^i?q\d|\.gguf$/i.test(tag) ? ' ' + tag.toUpperCase() : '');
 }
+const geminiLabel = (m) => m.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 const gptLabel = (m) => 'GPT ' + m.replace(/^gpt-/, '').split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
-function createChatModels({ file, hermesHome = '', ollama = require('./ollama.cjs').createOllama(), ollamaInstalled = () => false, codexReady = () => false, claudeKey = () => false, claudeSignIn = () => false, pc = async () => null }) {
+function createChatModels({ file, hermesHome = '', ollama = require('./ollama.cjs').createOllama(), ollamaInstalled = () => false, codexReady = () => false, claudeKey = () => false, claudeSignIn = () => false, openaiKey = () => false, geminiKey = () => false, cloud = { models: (w) => (w === 'gemini' ? ['gemini-3.8-flash'] : CHATGPT), refresh: async () => ({ ok: true }) }, pc = async () => null }) {
   let state = null; const subs = new Set();
   function read() {
     if (state) return state;
     let j = {}; try { j = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first run */ }
     const ok = (k, d) => { const p = parse(k + ':' + (j[k] || '')); return p ? p.model : d; };
-    state = { chosen: !!parse(j.active), active: parse(j.active) ? j.active : null, local: ok('local', DEFAULT_LOCAL), chatgpt: ok('chatgpt', CHATGPT[0]), claude: CLAUDE.some((c) => c.model === j.claude) ? j.claude : CLAUDE[0].model };
+    state = { chosen: !!parse(j.active), active: parse(j.active) ? j.active : null, local: ok('local', DEFAULT_LOCAL), chatgpt: ok('chatgpt', CHATGPT[0]), gemini: ok('gemini', 'gemini-3.8-flash'), claude: CLAUDE.some((c) => c.model === j.claude) ? j.claude : CLAUDE[0].model };
     if (!state.active) state.active = 'local:' + state.local;
     return state;
   }
   /** The models this ChatGPT account can use (Hermes keeps that list), else a short safe list. */
   function gptModels() {
+    if (!codexReady() && openaiKey()) return cloud.models('openai');
     let live = []; try { live = JSON.parse(fs.readFileSync(path.join(hermesHome, 'provider_models_cache.json'), 'utf8'))['openai-codex'].models || []; } catch { /* no list yet */ }
     live = live.filter((m) => typeof m === 'string' && /^gpt-[\w.-]+$/.test(m) && !/-\d+k$/.test(m));
     return live.length ? live : CHATGPT;
@@ -46,7 +48,8 @@ function createChatModels({ file, hermesHome = '', ollama = require('./ollama.cj
    */
   async function now() {
     const s = read(), p = parse(s.active);
-    if (p.kind === 'chatgpt') return codexReady() ? { ...get(), ready: true } : none('signin');
+    if (p.kind === 'chatgpt') return codexReady() || openaiKey() ? { ...get(), ready: true } : none('signin');
+    if (p.kind === 'gemini') return geminiKey() ? { ...get(), ready: true } : none('signin');
     if (p.kind === 'claude') return claudeKey() || claudeSignIn() ? { ...get(), ready: true } : none('signin');
     const here = await Promise.resolve(ollama.models()).catch(() => null);
     if (!here || !here.length) return none(here ? 'none' : 'off');
@@ -58,11 +61,13 @@ function createChatModels({ file, hermesHome = '', ollama = require('./ollama.cj
     return { ...get(), ready: true };
   }
   const none = (missing) => ({ ...get(), label: '', ready: false, missing });
-  const get = () => { const s = read(), p = parse(s.active); return { id: s.active, ...p, label: p.kind === 'local' ? localLabel(p.model) : p.kind === 'claude' ? (CLAUDE.find((c) => c.model === p.model) || { label: p.model }).label : gptLabel(p.model), online: p.kind !== 'local' }; };
+  const get = () => { const s = read(), p = parse(s.active); return { id: s.active, ...p, label: p.kind === 'local' ? localLabel(p.model) : p.kind === 'claude' ? (CLAUDE.find((c) => c.model === p.model) || { label: p.model }).label : p.kind === 'gemini' ? geminiLabel(p.model) : gptLabel(p.model), online: p.kind !== 'local' }; };
   async function set(id) {
     const p = parse(id);
     if (!p) return { ok: false, error: 'Pick a model from the list.' };
-    const known = p.kind === 'claude' ? CLAUDE.map((c) => c.model) : p.kind === 'chatgpt' ? gptModels() : ((await ollama.models({ fresh: true })) || []).map((m) => m.name);
+    if (p.kind === 'gemini' && geminiKey()) await cloud.refresh('gemini');
+    if (p.kind === 'chatgpt' && !codexReady() && openaiKey()) await cloud.refresh('openai');
+    const known = p.kind === 'gemini' ? cloud.models('gemini') : p.kind === 'claude' ? CLAUDE.map((c) => c.model) : p.kind === 'chatgpt' ? gptModels() : ((await ollama.models({ fresh: true })) || []).map((m) => m.name);
     if (!known.includes(p.model)) return { ok: false, error: p.kind === 'local' ? 'That model is not on this PC any more.' : 'That model is not on the list.' };
     state = { ...read(), chosen: true, active: id, [p.kind]: p.model };
     const { chosen, ...keep } = state;
@@ -75,16 +80,20 @@ function createChatModels({ file, hermesHome = '', ollama = require('./ollama.cj
     // The best model for this computer, and the best one already here (model-rank.cjs).
     const get1 = me && bestToGet(me), here = me && local ? bestHere(local, me) : null;
     const top = !!here && !!get1 && rankOf(here) <= rankOf(get1.name);
-    const signedIn = !!codexReady(), key = !!claudeKey(), viaHermes = !key && !!claudeSignIn();
+    const viaGptKey = !codexReady() && !!openaiKey(), signedIn = !!codexReady() || viaGptKey, gem = !!geminiKey();
+    await Promise.all([gem && cloud.refresh('gemini'), viaGptKey && cloud.refresh('openai')]);
+    const key = !!claudeKey(), viaHermes = !key && !!claudeSignIn();
     return {
       ok: true, current: await now(),
       groups: [
         { id: 'local', label: 'On this PC', note: local ? 'Free and private. Nothing leaves this PC.' : 'Ollama is not running, so no local model can answer.', ready: !!local, installed: !!local || !!ollamaInstalled(), best: get1 && !top ? { name: get1.name, label: localLabel(get1.name) } : null,
           models: (local || []).map((m) => ({ id: 'local:' + m.name, label: localLabel(m.name), best: m.name === here ? (top ? 'Best for this PC' : 'Best you have') : '', detail: [m.params && m.params + ' model', (m.bytes / 1e9).toFixed(0) + ' GB'].filter(Boolean).join(', '), state: inUse.some((x) => x.name === m.name) ? 'loaded' : 'ready', tools: m.tools })) },
-        { id: 'chatgpt', label: 'ChatGPT', note: signedIn ? 'Your sign-in. Your messages, what the chat reads and your Figgsfield settings go online.' : hermesHome && fs.existsSync(hermesHome) ? 'Needs sign-in. Sign in to ChatGPT in Hermes.' : 'Works through Hermes, a separate program that is not on this PC. You can leave it out.', ready: signedIn,
+        { id: 'chatgpt', label: 'ChatGPT', note: viaGptKey ? 'Your own key, paid per message. Your messages, what the chat reads and your Figgsfield settings go online.' : signedIn ? 'Your sign-in. Your messages, what the chat reads and your Figgsfield settings go online.' : hermesHome && fs.existsSync(hermesHome) ? 'Needs a sign-in in Hermes, or your own OpenAI key, paid per message.' : 'Needs your own OpenAI key, paid per message. You can leave it out.', ready: signedIn, paid: viaGptKey,
           models: gptModels().slice(0, 8).map((m) => ({ id: 'chatgpt:' + m, label: gptLabel(m), detail: '', state: signedIn ? 'ready' : 'off', tools: false })) },
         { id: 'claude', label: 'Claude', note: key ? 'Your own key, paid per message. Your messages, what the chat reads and your Figgsfield settings go online.' : viaHermes ? 'Your sign-in. Your messages, what the chat reads and your Figgsfield settings go online.' : 'Needs an Anthropic key, paid per message.', ready: key || viaHermes, paid: key,
           models: CLAUDE.map((c) => ({ id: 'claude:' + c.model, label: c.label, detail: '', state: key || viaHermes ? 'ready' : 'off', tools: key })) },
+        { id: 'gemini', label: 'Gemini', note: gem ? 'Your own key. Google may charge per message. Your messages, what the chat reads and your Figgsfield settings go online.' : 'Needs your own Google key. Google may charge per message.', ready: gem, paid: gem,
+          models: cloud.models('gemini').map((m) => ({ id: 'gemini:' + m, label: geminiLabel(m), detail: '', state: gem ? 'ready' : 'off', tools: false })) },
       ],
     };
   }

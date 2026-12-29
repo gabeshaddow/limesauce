@@ -1,13 +1,15 @@
 'use strict';
 // Brain chat orchestration: mode config, one shared context pack, and the
-// provider fan-out (local Qwen, Claude, ChatGPT, or Qwen and Claude side by side for Compare). Every cloud call
+// provider fan-out (local Qwen, Claude, ChatGPT, Gemini, or Qwen and Claude side by side for Compare). Each AI only gets the
+// notes the owner lets it see (brain-hub.cjs), so two AIs can get two different packs. Every cloud call
 // goes through the provider budget guard first. All IO is injected so the
 // whole flow is unit-testable with stubs; main.js only wires real functions in.
 const fs = require('node:fs');
 const path = require('node:path');
 
 const MODES_FILE = path.join(__dirname, 'config', 'brain-modes.json');
-const PROVIDERS = ['qwen', 'claude', 'chatgpt'];
+const { takeSaves, SAVE_RULE } = require('./brain-hub.cjs');
+const PROVIDERS = ['qwen', 'claude', 'chatgpt', 'gemini'];
 // Compare stays the local model next to Claude.
 const COMPARE = ['qwen', 'claude'];
 
@@ -35,8 +37,8 @@ function ownerName() {
   try { return require('./owner-core.cjs').owner().name || 'the user'; } catch { return 'the user'; }
 }
 
-function systemPrompt(modesCfg, mode, pack) {
-  return [modesCfg.shared, mode.system, 'CONTEXT PACK (' + pack.tokens + ' tokens, ' + pack.chunks.length + ' chunks):\n\n' + pack.text].filter(Boolean).join('\n\n');
+function systemPrompt(modesCfg, mode, pack, saves = false) {
+  return [modesCfg.shared, mode.system, saves ? SAVE_RULE : '', 'CONTEXT PACK (' + pack.tokens + ' tokens, ' + pack.chunks.length + ' chunks):\n\n' + pack.text].filter(Boolean).join('\n\n');
 }
 
 function cleanConversation(messages) {
@@ -48,7 +50,10 @@ function cleanConversation(messages) {
 
 /**
  * deps: {
- *   gatherContext({message, modeConfig}) -> pack
+ *   gatherContext({message, modeConfig, access}) -> pack
+ *   access?(provider) -> brain-hub forChat() (what this AI may read and save); left out: everything, saves nothing
+ *   remember?(provider, {title, text}) -> {ok, note}
+ *   geminiReady?(), chatGemini?(messages, {system, maxTokens})
  *   guard(provider) -> {allowed, error}      (providerBudgetGuard bound to the budgets reader)
  *   claudeKeyPresent() -> boolean
  *   chatClaude(messages, {system, maxTokens}) -> {ok, content, error, providerModel}
@@ -60,7 +65,8 @@ function cleanConversation(messages) {
  * }
  */
 function createBrainChat(deps) {
-  const { gatherContext, guard, claudeKeyPresent, chatClaude, chatLocal, chatgptReady, chatChatgpt, isLocked, lockedReply } = deps;
+  const { gatherContext, guard, claudeKeyPresent, chatClaude, chatLocal, chatgptReady, chatChatgpt, geminiReady, chatGemini, isLocked, lockedReply } = deps;
+  const accessOf = (p) => (deps.access ? deps.access(p) : { ok: true, key: 'all' });
 
   async function askOne(provider, convo, system, maxTokens, hooks = {}) {
     const t0 = Date.now();
@@ -73,11 +79,18 @@ function createBrainChat(deps) {
       return { provider, ok: !!r.ok, content: r.content || '', error: r.ok ? undefined : r.error, needsKey: r.needsKey, providerModel: r.providerModel, ms: Date.now() - t0 };
     }
     if (provider === 'chatgpt') {
-      if (!chatChatgpt || !chatgptReady || !chatgptReady()) return { provider, ok: false, needsKey: true, error: 'ChatGPT is not signed in on this PC. It works through Hermes, a free helper app: sign in to ChatGPT there first. Nothing was sent.' };
+      if (!chatChatgpt || !chatgptReady || !chatgptReady()) return { provider, ok: false, needsKey: true, error: 'ChatGPT is not set up on this PC. Sign in to it in Hermes, or add your own OpenAI key in Notes, Connect AIs. Nothing was sent.' };
       const admission = await guard('chatgpt');
       if (!admission || !admission.allowed) return { provider, ok: false, blocked: true, error: (admission && admission.error) || 'Cloud chat refused by the budget guard. Nothing was sent.' };
       const r = await chatChatgpt(convo, { system, maxTokens });
       return { provider, ok: !!r.ok, content: r.content || '', error: r.ok ? undefined : r.error, providerModel: r.providerModel, ms: Date.now() - t0 };
+    }
+    if (provider === 'gemini') {
+      if (!chatGemini || !geminiReady || !geminiReady()) return { provider, ok: false, needsKey: true, error: 'Gemini has no key yet. Add your own Google key in Notes, Connect AIs. Nothing was sent.' };
+      const admission = await guard('gemini');
+      if (!admission || !admission.allowed) return { provider, ok: false, blocked: true, error: (admission && admission.error) || 'Cloud chat refused by the budget guard. Nothing was sent.' };
+      const r = await chatGemini(convo, { system, maxTokens });
+      return { provider, ok: !!r.ok, content: r.content || '', error: r.ok ? undefined : r.error, needsKey: r.needsKey, providerModel: r.providerModel, ms: Date.now() - t0 };
     }
     const r = await chatLocal(convo, { system, maxTokens, onDelta: hooks.onDelta, signal: hooks.signal });
     return { provider: 'qwen', ok: !!r.ok, content: r.content || '', error: r.ok ? undefined : r.error, stopped: r.stopped || undefined, providerModel: r.providerModel, ms: Date.now() - t0, firstTokenMs: r.firstTokenMs };
@@ -93,16 +106,30 @@ function createBrainChat(deps) {
     const lastUser = [...convo].reverse().find(m => m.role === 'user');
     if (!lastUser) return { ok: false, error: 'Type a message first.' };
     const providers = payload.provider === 'compare' ? COMPARE : [PROVIDERS.includes(payload.provider) ? payload.provider : 'qwen'];
-    const pack = await gatherContext({ message: lastUser.content, modeConfig: mode });
-    if (hooks.onStatus) hooks.onStatus({ state: 'context', tokens: pack.tokens, notes: (pack.sources || []).length });
-    const system = systemPrompt(modesCfg, mode, pack);
+    // One pack for every AI that may see the same notes.
+    const may = Object.fromEntries(providers.map((p) => [p, accessOf(p)])), packs = new Map();
+    for (const p of providers) if (may[p].ok && !packs.has(may[p].key)) packs.set(may[p].key, await gatherContext({ message: lastUser.content, modeConfig: mode, access: may[p] }));
+    const pack = packs.size ? [...packs.values()][0] : null;
+    if (hooks.onStatus && pack) hooks.onStatus({ state: 'context', tokens: pack.tokens, notes: (pack.sources || []).length });
+    async function answer(p) {
+      const a = may[p]; if (!a.ok) return { provider: p, ok: false, noAccess: true, error: a.error };
+      const mine = packs.get(a.key);
+      // Older answers can hold notes this AI may not see, so an AI with only some folders gets its own answers back and no others.
+      const seen = a.limited ? cleanConversation((payload.messages || []).filter((m, i, l) => i === l.length - 1 || (m && m.by === p))) : convo;
+      const r = await askOne(p, seen, systemPrompt(modesCfg, mode, mine, !!a.save), maxTokens, p === 'qwen' ? hooks : {});
+      if (a.used && !r.needsKey && !r.blocked) a.used(mine.sources);
+      if (!r.ok || r.stopped || !a.save || !deps.remember) return r;
+      const t = takeSaves(r.content), saved = [];
+      for (const s of t.saves) { const k = await deps.remember(p, s).catch(() => null); if (k && k.ok && !k.already) saved.push({ title: s.title, note: k.note }); }
+      return { ...r, content: t.text || (saved.length ? 'Saved to the shared memory.' : r.content), ...(saved.length ? { saved } : {}) };
+    }
     const maxTokens = Math.min(Math.max(Number(payload.maxTokens) || 2000, 64), 4096);
-    const answers = await Promise.all(providers.map(p => askOne(p, convo, system, maxTokens, p === 'qwen' ? hooks : {}).catch(err => ({ provider: p, ok: false, error: String((err && err.message) || err) }))));
+    const answers = await Promise.all(providers.map(p => answer(p).catch(err => ({ provider: p, ok: false, error: String((err && err.message) || err) }))));
     return {
       ok: answers.some(a => a.ok),
       mode: mode.id,
       answers,
-      context: { tokens: pack.tokens, budget: pack.budget, sources: pack.sources, chunks: pack.chunks.map(c => ({ id: c.id, label: c.label, path: c.path, paths: c.paths, tokens: c.tokens, trimmed: c.trimmed })), dropped: pack.dropped },
+      context: pack ? { tokens: pack.tokens, budget: pack.budget, sources: pack.sources, chunks: pack.chunks.map(c => ({ id: c.id, label: c.label, path: c.path, paths: c.paths, tokens: c.tokens, trimmed: c.trimmed })), dropped: pack.dropped } : undefined,
       error: answers.every(a => !a.ok) ? answers.map(a => a.provider + ': ' + a.error).join(' | ') : undefined,
     };
   }

@@ -26,7 +26,7 @@ test('half done says what is missing, a download shows how far it is, done is re
 
 test('everything there is to connect is in the window', () => {
   const w = src('components/WelcomeOverlay.tsx')
-  for (const part of ['<HelpersPanel inline', '<GetComfy inWindow', '<StarterModels', '<CivitaiKey', '<ChatPart', '<ClaudeKey', '<AddAccount', '<KeySetup', '<Notes', '<OwnerProfile', '<PostingKey', '<PhoneUpdates bare']) assert.ok(w.includes(part), part)
+  for (const part of ['<HelpersPanel inline', '<GetComfy inWindow', '<StarterModels', '<CivitaiKey', '<ChatPart', '<AiKey', '<AddAccount', '<KeySetup', '<Notes', '<OwnerProfile', '<PostingKey', '<PhoneUpdates bare']) assert.ok(w.includes(part), part)
   for (const p of PARTS) assert.ok(w.includes(`part === '${p}'`) && PART_NAMES[p], p)
   assert.match(w, /onPointerDownOutside=\{e => e\.preventDefault\(\)\}/, 'a click beside it does not throw the setup away')
 })

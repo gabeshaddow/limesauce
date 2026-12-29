@@ -74,6 +74,17 @@ To update, get the new code and run the four commands again. Your work is kept s
 
 Some tools use other programs on your PC and say so on their page when one is missing.
 
+## One memory for your AIs
+
+If you keep notes in [Obsidian](https://obsidian.md), or in any folder of Markdown files, open Notes, then Connect AIs.
+Claude, ChatGPT, Gemini, the models on your PC and other apps that support MCP can share one memory there. You choose for
+each one whether it is off, may read, or may read and save, and which folders it sees.
+
+- Online AIs and other apps start switched off. What an online AI reads is sent to the company that runs it.
+- No AI can change or delete your notes. What it saves becomes a new note in a folder of its own, and you can undo it.
+- Other apps reach your notes only while LimeSauce is open.
+- Some of these need your own key or sign-in, and their makers may charge you.
+
 ## Where your files are
 
 - Settings, projects and jobs: `%APPDATA%\CommandCenter`

@@ -312,6 +312,9 @@ contextBridge.exposeInMainWorld('cc', {
   onAccountsChanged: (cb) => busOn('cc:accounts:changed', (_e, s) => cb(s)),
   controlService: (id, action) => (['start', 'stop', 'restart'].includes(action) ? ipcRenderer.invoke('cc:control:service', id, action) : Promise.resolve({ ok: false, error: 'Unknown action.' })),
   brainChat: (payload) => ipcRenderer.invoke('cc:brain:chat', payload),
+  // Connect AIs (brain-hub.cjs): who may see the notes, the shared memory and its history.
+  brainHub: (op, a) => ipcRenderer.invoke('cc:brainhub', String(op), a || {}),
+  onBrainHub: (cb) => { const h = () => cb(); return busOn('cc:brainhub:changed', h); },
   brainModes: () => ipcRenderer.invoke('cc:brain:modes'),
   brainStop: (id) => ipcRenderer.invoke('cc:brain:stop', id),
   // Home chat history (brain-history.cjs); op names are allowlisted here.

@@ -3,7 +3,7 @@
 // folder they pick; "Put a backup back" checks such a folder and puts it in place at the NEXT app start, before anything
 // reads those files (atStart(), called by main.js ahead of paths.cjs).
 // - Only names on the list below are ever saved or put back. Secrets live in files that are not on it (*.bin, llm-keys.json,
-//   security.json, studio-iq-token.json, studio-iq-oauth.json, agent-bridge.json). As a second lock, a field that is named
+//   security.json, studio-iq-token.json, studio-iq-oauth.json, agent-bridge.json, brain-access.json). As a second lock, a field that is named
 //   like a secret or looks like a key is left out, and putting a backup back keeps the value this PC has now.
 // - Left out on purpose: caches, logs, databases, job lists, chats (they can quote locked notes), made media, the folders
 //   programs are started from, and the notes map (it decides where agents may write).

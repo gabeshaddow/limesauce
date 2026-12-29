@@ -50,6 +50,7 @@ const ALL_TEXT = [...TEXT.values(), ...RENDERER_SRC.map(read)].join('\n');
 const EXE_NOT_STARTED = new Set(['gpu-owners.cjs']);
 // Windows itself and the browsers a link may open in: part of the PC, not credited.
 const SYSTEM_EXE = new Set(['python', 'pythonw', 'powershell', 'pwsh', 'cmd', 'explorer', 'taskkill', 'tasklist', 'netstat', 'tar', 'where', 'wmic', 'reg', 'rundll32', 'msedge', 'chrome', 'notepad', 'conhost', 'nvidia-smi',
+  'claude', // the owner's own Claude Code: brain-connect.cjs runs its "mcp add" when the owner presses Connect, nothing of it is shipped or used
   'vc_redist.x64']); // Microsoft's own Visual C++ parts: Get helpers links to Microsoft's page for them, the app never starts the file
 function exesInText(t, isPy) {
   const out = new Set();
