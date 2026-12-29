@@ -1,0 +1,97 @@
+/* The prompt bar at the bottom of the page: everything that stands in its column, and the card itself. */
+
+/* ---- place. Presses beside the column go through to the grid. */
+.fg-dock { position: absolute; inset: auto 0 0; z-index: 40; display: flex; justify-content: center; padding: 8px 16px 24px; pointer-events: none; }
+.fg-dock-column { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 940px; animation: fg-bar-in 350ms var(--ease-out) 60ms both; }
+.fg-dock-column > * { pointer-events: auto; }
+@keyframes fg-bar-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 640px) { .fg-dock { padding-bottom: 12px; } }
+
+/* The card and what can stand in for it share one cell, so the column keeps its height. */
+.fg-swap { container: fg-swap / inline-size; display: grid; align-items: end; }
+.fg-dock-column > .fg-swap { pointer-events: none; }
+.fg-swap > * { grid-area: 1 / 1; min-width: 0; pointer-events: auto; }
+.fg-card { border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-elevated); box-shadow: var(--fg-lip), var(--shadow-overlay); transition: opacity 180ms var(--ease-out), transform 340ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
+.fg-card:has(textarea:focus) { border-color: var(--fg-wash-3); box-shadow: 0 0 0 3px var(--fg-wash-1), var(--fg-lip), var(--shadow-overlay); }
+.fg-card[data-back] { opacity: 0; transform: translateY(10px) scale(0.97); pointer-events: none; }
+
+/* ---- error strip */
+.fg-strip { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--fg-bad-line); border-radius: var(--radius-menu); background: linear-gradient(var(--fg-bad-wash), var(--fg-bad-wash)), var(--fg-plate-strong); color: var(--fg-plate-ink); box-shadow: var(--shadow-overlay); animation: fg-line-in 220ms var(--ease-out) both; }
+.fg-strip > svg { flex: none; color: #ff7a6b; }
+.fg-strip p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.fg-strip .fg-icon-button { color: var(--fg-plate-ink); }
+.fg-strip .fg-icon-button:hover { background: rgb(255 255 255 / 0.12); }
+@keyframes fg-line-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---- progress line. On the dark plate, so its accent is the bright one in both themes. */
+.fg-render { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--fg-wash-2); border-radius: var(--radius-menu); background: linear-gradient(var(--fg-wash-1), var(--fg-wash-1)), var(--fg-plate-strong); color: var(--fg-plate-ink); box-shadow: var(--shadow-overlay); animation: fg-line-in 220ms var(--ease-out) both; }
+.fg-render p { display: flex; align-items: center; gap: 8px; margin: 0; font-variant-numeric: tabular-nums; }
+.fg-render i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-lime-400); animation: fg-breathe 1.3s ease-in-out infinite; }
+.fg-render b { font-weight: 600; }
+.fg-render-track { height: 4px; overflow: hidden; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.2); }
+.fg-render-track > div { height: 100%; border-radius: inherit; background: var(--color-lime-400); transition: width 280ms var(--ease-out); }
+.fg-render-track[data-unknown] > div { width: 38%; animation: fg-run-through 1.25s ease-in-out infinite; }
+@keyframes fg-breathe { 50% { opacity: 0.35; } }
+@keyframes fg-run-through { from { transform: translateX(-100%); } to { transform: translateX(264%); } }
+
+/* ---- row 1: attached files */
+.fg-attached { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 12px 12px 0; list-style: none; }
+.fg-attached-file { position: relative; }
+.fg-attached-look { position: relative; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border-radius: var(--radius-sm); background: var(--fg-hover-strong); color: var(--color-dim); }
+.fg-attached-look img { width: 100%; height: 100%; object-fit: cover; }
+.fg-attached-tag { position: absolute; inset: auto 0 0; background: var(--fg-plate); color: var(--fg-plate-ink); font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 600; text-align: center; }
+.fg-attached-off { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--color-line-strong); border-radius: 50%; background: var(--color-elevated); color: var(--color-dim); }
+.fg-attached-off:hover { background: var(--fg-hover-strong); color: var(--color-ink); }
+
+/* ---- row 2: the words */
+.fg-words { container: fg-words / inline-size; display: flex; align-items: flex-start; gap: 12px; padding: 8px 12px 2px; }
+.fg-words textarea { flex: 1; min-width: 0; min-height: 40px; max-height: 168px; padding: 8px 8px 8px 4px; border: 0; outline: none; resize: none; overflow-y: auto; background: none; color: var(--color-ink); font-size: var(--text-section); line-height: var(--text-section--line-height); field-sizing: content; }
+:root .fg-root .fg-words textarea:focus-visible { outline: none; }
+.fg-words textarea::placeholder { color: var(--color-faint); }
+.fg-square { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 8px; width: 32px; height: 32px; margin-top: 4px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); color: var(--color-dim); transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.fg-square:hover:not(:disabled), .fg-square[aria-expanded="true"] { background: var(--fg-hover); color: var(--color-ink); }
+.fg-square[aria-expanded="true"] { border-color: var(--fg-wash-3); }
+.fg-square:active:not(:disabled) { transform: scale(0.96); }
+.fg-square:disabled { border-color: var(--color-line); color: var(--fg-off); }
+.fg-prompts { width: auto; padding: 0 12px; font-weight: 600; color: var(--color-ink); }
+@container fg-words (max-width: 460px) { .fg-prompts { width: 32px; padding: 0; } .fg-prompts > span { display: none; } }
+
+/* ---- notes under the words, and the pair of the style button and its X */
+.fg-style-pair { display: inline-flex; min-width: 0; }
+.fg-style-button { font-weight: 600; color: var(--color-ink); }
+.fg-style-pair[data-on="true"] .fg-style-button { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.fg-style-pair .fg-style-off { padding: 0 12px; border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+[data-style-words] .fg-note-act { margin-right: 8px; }
+.fg-note { margin: 2px 12px 4px; font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fg-note--warn { color: var(--color-warn); }
+.fg-note-act { min-height: 24px; background: none; border: 0; padding: 0; color: var(--color-accent); font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* ---- row 3: the controls. The settings are .fg-pill from controls.css; these add what is their own. */
+.fg-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 2px 12px 12px; }
+.fg-foot > .fg-tip { margin-left: auto; }
+.fg-controls { display: flex; flex: 1 1 0; flex-wrap: wrap; align-items: center; gap: 8px; min-width: min(280px, 100%); }
+.fg-model-button { flex: 0 1 auto; min-width: 0; max-width: 100%; background: var(--fg-hover); box-shadow: var(--shadow-sm); font-weight: 600; color: var(--color-ink); }
+.fg-model-button:hover { background: var(--fg-hover-strong); }
+.fg-model-button > span:not(.fg-model-mark), .fg-style-button > span { min-width: 0; max-width: 172px; overflow: hidden; text-overflow: ellipsis; }
+.fg-model-button > svg, .fg-style-button > svg { flex: none; transition: transform 150ms var(--ease-out); }
+.fg-model-button[aria-expanded="true"] > svg:last-child, .fg-style-button[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+.fg-style-button { max-width: 180px; }
+.fg-style-pair[data-on="true"] .fg-pill { border-color: var(--fg-wash-3); background: var(--fg-wash-1); }
+.fg-style-pair[data-on="true"] .fg-pill:hover { background: var(--fg-wash-2); }
+.fg-loop[aria-pressed="true"], .fg-pill[data-advanced-toggle][aria-expanded="true"] { border-color: var(--fg-wash-3); background: var(--fg-wash-2); color: var(--color-accent); }
+
+.fg-results { display: inline-flex; align-items: center; flex: none; gap: 4px; height: 40px; padding: 0 4px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); color: var(--color-faint); font-variant-numeric: tabular-nums; }
+.fg-results button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-xs); color: var(--color-dim); }
+.fg-results button:hover:not(:disabled) { background: var(--fg-hover); color: var(--color-ink); }
+.fg-results button:disabled { color: var(--fg-off); }
+.fg-results > span { padding: 0 4px; border-radius: var(--radius-xs); }
+.fg-results b { font-weight: 600; color: var(--color-ink); }
+
+.fg-generate { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 12px; height: 40px; padding: 0 16px; overflow: hidden; border: 0; border-radius: var(--radius-control); background: var(--fg-fill); color: var(--fg-fill-ink); font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: 600; white-space: nowrap; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.fg-generate:hover { background: var(--fg-fill-hover); }
+.fg-generate:active:not(:disabled) { transform: scale(0.96); }
+.fg-generate kbd { display: inline-flex; align-items: center; height: 20px; padding: 0 4px; border-radius: var(--radius-xs); background: rgb(0 0 0 / 0.14); font-family: inherit; font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 500; }
+.fg-generate:disabled, .fg-generate:disabled:hover { background: var(--fg-hover); color: var(--color-faint); }
+.fg-generate[data-busy]:disabled { background: var(--fg-wash-2); box-shadow: inset 0 0 0 1px var(--fg-wash-3); color: var(--color-accent); }
+.fg-generate[data-busy]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.22), transparent 70%); transform: translateX(-100%); animation: fg-generate-sheen 1.4s linear infinite; pointer-events: none; }
+@keyframes fg-generate-sheen { to { transform: translateX(100%); } }

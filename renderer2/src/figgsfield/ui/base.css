@@ -1,0 +1,51 @@
+/* Names, colours and small classes every screen of the Figgsfield page uses. The values come from design/tokens.css, so both
+   themes work by themselves. Only what lies on a picture has fixed colours: a picture does not change with the theme. */
+.fg-root {
+  --fg-hover: color-mix(in srgb, var(--color-ink) 6%, var(--color-elevated));
+  --fg-hover-strong: color-mix(in srgb, var(--color-ink) 10%, var(--color-elevated));
+  --fg-wash-1: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --fg-wash-2: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --fg-wash-3: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  --fg-bad-wash: color-mix(in srgb, var(--color-bad) 10%, transparent);
+  --fg-bad-line: color-mix(in srgb, var(--color-bad) 28%, transparent);
+  --fg-off: color-mix(in srgb, var(--color-faint) 70%, transparent);
+  --fg-fill: var(--action-fill);
+  --fg-fill-hover: var(--action-hover);
+  --fg-fill-ink: var(--action-ink);
+  --fg-plate: rgb(10 13 12 / 0.8);
+  --fg-plate-strong: rgb(10 13 12 / 0.86);
+  --fg-plate-ink: rgb(248 250 246 / 0.9);
+  --fg-plate-line: rgb(255 255 255 / 0.09);
+  /* The light line along the top of everything that floats. */
+  --fg-lip: inset 0 1px 0 rgb(255 255 255 / 0.045);
+
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* Margins, list marks and button looks are already plain (Tailwind's own reset). A layer keeps this weaker than any class. */
+@layer base {
+  .fg-root button:not(:disabled) { cursor: pointer; }
+  .fg-root button:disabled { cursor: default; }
+}
+
+.fg-scrolls { overflow-y: auto; }
+.fg-root ::-webkit-scrollbar { width: 8px; height: 8px; }
+.fg-root ::-webkit-scrollbar-track { background: transparent; }
+.fg-root ::-webkit-scrollbar-thumb { border: 0; border-radius: var(--radius-pill); background: var(--fg-hover); }
+.fg-root ::-webkit-scrollbar-thumb:hover { background: var(--color-line-strong); }
+
+.fg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fg-caps { font-family: var(--font-sans); font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); }
+.fg-small-note { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-faint); }
+.fg-part { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+/* index.css ends every movement when motion is reduced. What a press does is no movement in time, so it is ended here. */
+@media (prefers-reduced-motion: reduce) { .fg-root :is(button, a):active { transform: none !important; } }
+:root[data-motion="static"] .fg-root :is(button, a):active { transform: none !important; }

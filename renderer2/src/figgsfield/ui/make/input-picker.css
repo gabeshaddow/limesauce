@@ -1,0 +1,40 @@
+/* The window that attaches files. */
+.fg-inputs-head { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--color-line); }
+.fg-inputs-head [role="tablist"] { display: flex; gap: 4px; }
+.fg-inputs-tab, .fg-inputs-slot { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: var(--radius-sm); font-weight: 500; color: var(--color-dim); transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.fg-inputs-tab:hover, .fg-inputs-slot:hover { color: var(--color-ink); }
+.fg-inputs-tab[aria-selected="true"] { background: var(--fg-hover); box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-ink); }
+.fg-inputs small { font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-variant-numeric: tabular-nums; color: var(--color-faint); }
+.fg-inputs-slots { display: flex; flex: none; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
+.fg-inputs-slot { border: 1px solid var(--color-line); }
+.fg-inputs-slot[aria-pressed="true"] { border-color: var(--fg-wash-3); background: var(--fg-wash-1); color: var(--color-accent); }
+
+.fg-inputs-body { flex: 1; min-height: 0; padding: 16px; }
+.fg-inputs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 8px; }
+.fg-inputs-add, .fg-inputs-file { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; border-radius: var(--radius-sm); }
+.fg-inputs-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; border: 1px dashed var(--color-line-strong); font-size: var(--text-caption); line-height: var(--text-caption--line-height); font-weight: 500; text-align: center; color: var(--color-dim); }
+.fg-inputs-add:hover:not(:disabled) { background: var(--fg-hover); color: var(--color-ink); }
+.fg-inputs-add:disabled { color: var(--fg-off); }
+.fg-inputs-file { background: var(--fg-hover); }
+.fg-inputs-thumb { width: 100%; height: 100%; }
+.fg-inputs-file::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--color-line); pointer-events: none; }
+.fg-inputs-file:hover::after { box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+.fg-inputs-file[aria-pressed="true"]::after { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.fg-inputs-file:disabled { opacity: 0.35; }
+.fg-inputs-film, .fg-inputs-check { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; }
+.fg-inputs-film { bottom: 4px; left: 4px; border-radius: var(--radius-xs); background: var(--fg-plate); color: var(--fg-plate-ink); }
+.fg-inputs-check { top: 4px; right: 4px; border-radius: 50%; background: var(--fg-fill); color: var(--fg-fill-ink); }
+
+.fg-inputs-trouble { margin: 0 0 12px; font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-bad); }
+.fg-inputs-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 0; text-align: center; color: var(--color-faint); }
+.fg-inputs-empty-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--fg-hover); color: var(--color-dim); }
+.fg-inputs-empty strong { font-weight: 600; color: var(--color-ink); }
+.fg-inputs-empty p { max-width: 40ch; margin: 0; text-wrap: balance; }
+.fg-inputs-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+
+.fg-inputs-foot { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 12px; padding: 12px 12px 12px 16px; border-top: 1px solid var(--color-line); font-size: var(--text-caption); line-height: var(--text-caption--line-height); font-variant-numeric: tabular-nums; color: var(--color-dim); }
+@media (max-width: 640px) {
+  .fg-inputs-slots { padding: 12px 12px 0; }
+  .fg-inputs-body { padding: 12px; }
+  .fg-inputs-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}

@@ -1,0 +1,496 @@
+{
+ "accounts": [
+  {
+   "id": "risingdaily",
+   "name": "RISINGDAILY",
+   "group": "Daily Song Campaign",
+   "active": true,
+   "note": "Daily Song Campaign is ACTIVE. Never suggest pausing.",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook"
+   ],
+   "handles": {
+    "instagram": "RISINGDAILY",
+    "tiktok": "Needs your input",
+    "youtube": "Needs your input",
+    "facebook": "Needs your input"
+   },
+   "voice": {
+    "tone": "upbeat, short lines, one idea at a time",
+    "use": [
+     "today",
+     "this song",
+     "day by day",
+     "one more"
+    ],
+    "avoid": [
+     "—",
+     "game-changer",
+     "unlock",
+     "elevate",
+     "dive in",
+     "delve",
+     "tag a friend",
+     "comment below",
+     "like and share",
+     "link in bio below",
+     "smash that"
+    ],
+    "emoji": "low"
+   },
+   "audience": "Listeners who like new songs",
+   "pillars": [
+    "daily song post",
+    "practice story",
+    "studio moments"
+   ],
+   "windows": {
+    "default": [
+     "18:00-21:00"
+    ],
+    "tiktok": [
+     "19:00-22:00"
+    ],
+    "youtube": [
+     "15:00-18:00"
+    ]
+   },
+   "hashtags": {
+    "core": [
+     "#newmusic",
+     "#songaday"
+    ],
+    "rotate": [
+     "#pop",
+     "#indie",
+     "#practice",
+     "#studio",
+     "#singing"
+    ]
+   },
+   "linkInBio": "Needs your input",
+   "viralStyle": "music-promo",
+   "musicRights": "the account owner's own song only"
+  },
+  {
+   "id": "songdiary",
+   "name": "SONGDIARY",
+   "group": "Daily Song Campaign",
+   "active": true,
+   "note": "Daily Song Campaign is ACTIVE. Never suggest pausing.",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook"
+   ],
+   "handles": {
+    "instagram": "SONGDIARY",
+    "tiktok": "Needs your input",
+    "youtube": "Needs your input",
+    "facebook": "Needs your input"
+   },
+   "voice": {
+    "tone": "like a diary page, friendly, chatty",
+    "use": [
+     "today",
+     "this song",
+     "day by day",
+     "one more"
+    ],
+    "avoid": [
+     "—",
+     "game-changer",
+     "unlock",
+     "elevate",
+     "dive in",
+     "delve",
+     "tag a friend",
+     "comment below",
+     "like and share",
+     "link in bio below",
+     "smash that"
+    ],
+    "emoji": "low"
+   },
+   "audience": "Listeners who follow a song diary",
+   "pillars": [
+    "daily song post",
+    "questions and answers",
+    "practice clips"
+   ],
+   "windows": {
+    "default": [
+     "12:00-14:00"
+    ],
+    "tiktok": [
+     "20:00-23:00"
+    ],
+    "youtube": [
+     "17:00-19:00"
+    ]
+   },
+   "hashtags": {
+    "core": [
+     "#songdiary",
+     "#newmusic"
+    ],
+    "rotate": [
+     "#songaday",
+     "#piano",
+     "#guitar",
+     "#lyrics",
+     "#diary"
+    ]
+   },
+   "linkInBio": "Needs your input",
+   "viralStyle": "hiphop-interview",
+   "musicRights": "the account owner's own song only"
+  },
+  {
+   "id": "onesongeverydaychallenge365",
+   "name": "ONESONGEVERYDAYCHALLENGE365",
+   "group": "Daily Song Campaign",
+   "active": true,
+   "note": "Daily Song Campaign is ACTIVE. Never suggest pausing.",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook"
+   ],
+   "handles": {
+    "instagram": "ONESONGEVERYDAYCHALLENGE365",
+    "tiktok": "Needs your input: TikTok usernames max out at 24 characters",
+    "youtube": "Needs your input",
+    "facebook": "Needs your input"
+   },
+   "voice": {
+    "tone": "counts the days, cheerful, never gives up",
+    "use": [
+     "today",
+     "this song",
+     "day by day",
+     "one more"
+    ],
+    "avoid": [
+     "—",
+     "game-changer",
+     "unlock",
+     "elevate",
+     "dive in",
+     "delve",
+     "tag a friend",
+     "comment below",
+     "like and share",
+     "link in bio below",
+     "smash that"
+    ],
+    "emoji": "low"
+   },
+   "audience": "People who follow the one song a day challenge",
+   "pillars": [
+    "day counter",
+    "song post",
+    "milestones"
+   ],
+   "windows": {
+    "default": [
+     "20:00-22:00"
+    ],
+    "tiktok": [
+     "21:00-23:00"
+    ],
+    "youtube": [
+     "18:00-20:00"
+    ]
+   },
+   "hashtags": {
+    "core": [
+     "#365days",
+     "#onesong"
+    ],
+    "rotate": [
+     "#newmusic",
+     "#challenge",
+     "#singing",
+     "#everyday",
+     "#practice"
+    ]
+   },
+   "linkInBio": "Needs your input",
+   "viralStyle": "music-promo",
+   "musicRights": "the account owner's own song only"
+  },
+  {
+   "id": "samrivera",
+   "name": "Sam Rivera",
+   "group": "Personal brand",
+   "active": true,
+   "platforms": [
+    "instagram",
+    "threads",
+    "x",
+    "linkedin",
+    "bluesky",
+    "youtube"
+   ],
+   "handles": {
+    "instagram": "samrivera",
+    "threads": "samrivera (Needs your input to confirm)",
+    "x": "Needs your input",
+    "linkedin": "Needs your input",
+    "bluesky": "Needs your input",
+    "youtube": "@SamRivera"
+   },
+   "voice": {
+    "tone": "calm, friendly, clear about how a picture was made",
+    "use": [
+     "picture",
+     "frame",
+     "light",
+     "lens",
+     "colour"
+    ],
+    "avoid": [
+     "—",
+     "game-changer",
+     "unlock",
+     "elevate",
+     "dive in",
+     "delve",
+     "tag a friend",
+     "comment below",
+     "like and share",
+     "link in bio below",
+     "smash that",
+     "AI-generated"
+    ],
+    "emoji": "none",
+    "note": "Plain sentences. No AI words."
+   },
+   "audience": "People who like photos and small films",
+   "pillars": [
+    "photos",
+    "how it was made",
+    "small films",
+    "interview clips"
+   ],
+   "windows": {
+    "default": [
+     "09:00-11:00"
+    ],
+    "instagram": [
+     "18:00-20:00"
+    ],
+    "linkedin": [
+     "08:00-10:00"
+    ]
+   },
+   "hashtags": {
+    "core": [
+     "#photography",
+     "#shortfilm"
+    ],
+    "rotate": [
+     "#howitwasmade",
+     "#light",
+     "#portrait",
+     "#colour"
+    ]
+   },
+   "linkInBio": "https://samrivera.example/photos",
+   "viralStyle": "podcast-clip",
+   "viralStyleNote": "Needs your input to confirm"
+  },
+  {
+   "id": "lofilounge",
+   "name": "Lofi Lounge",
+   "group": "Lofi Lounge",
+   "active": true,
+   "platforms": [
+    "youtube",
+    "instagram",
+    "tiktok",
+    "pinterest"
+   ],
+   "handles": {
+    "youtube": "Needs your input: make the Lofi Lounge channel; until then @SamRivera",
+    "instagram": "Needs your input",
+    "tiktok": "Needs your input",
+    "pinterest": "Needs your input"
+   },
+   "voice": {
+    "tone": "quiet, warm, slow, about rain and fire",
+    "use": [
+     "fireplace",
+     "rain",
+     "evening",
+     "quiet",
+     "music for"
+    ],
+    "avoid": [
+     "—",
+     "game-changer",
+     "unlock",
+     "elevate",
+     "dive in",
+     "delve",
+     "tag a friend",
+     "comment below",
+     "like and share",
+     "link in bio below",
+     "smash that",
+     "viral",
+     "insane",
+     "crazy"
+    ],
+    "emoji": "low",
+    "note": "Name the right song and artist."
+   },
+   "audience": "People who read or sleep with quiet music on",
+   "pillars": [
+    "fireplace scenes",
+    "songs",
+    "rainy scenes"
+   ],
+   "windows": {
+    "default": [
+     "20:00-23:00"
+    ],
+    "youtube": [
+     "15:00-17:00"
+    ],
+    "pinterest": [
+     "20:00-23:00"
+    ]
+   },
+   "hashtags": {
+    "core": [
+     "#lofi",
+     "#quietmusic"
+    ],
+    "rotate": [
+     "#fireplace",
+     "#reading",
+     "#rain",
+     "#evening",
+     "#sleepmusic",
+     "#calm"
+    ]
+   },
+   "linkInBio": "https://lofilounge.example",
+   "viralStyle": "aesthetic-ambience",
+   "credits": [
+    "ava-stone",
+    "june-park",
+    "leo-hart"
+   ],
+   "aiDisclosure": {
+    "realisticAiVisuals": true
+   }
+  },
+  {
+   "id": "beatlab",
+   "name": "Beat Lab",
+   "group": "Beat Lab",
+   "active": true,
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x",
+    "linkedin"
+   ],
+   "handles": {
+    "instagram": "Needs your input",
+    "tiktok": "Needs your input",
+    "youtube": "Needs your input",
+    "x": "Needs your input",
+    "linkedin": "Needs your input"
+   },
+   "voice": {
+    "tone": "helpful, shows the sound first",
+    "use": [
+     "on your PC",
+     "drums",
+     "bass",
+     "voice",
+     "mix"
+    ],
+    "avoid": [
+     "—",
+     "game-changer",
+     "unlock",
+     "elevate",
+     "dive in",
+     "delve",
+     "tag a friend",
+     "comment below",
+     "like and share",
+     "link in bio below",
+     "smash that",
+     "subscription"
+    ],
+    "emoji": "low",
+    "note": "Tagline: \"Make a beat today.\""
+   },
+   "audience": "People who make beats at home",
+   "pillars": [
+    "demos",
+    "before and after",
+    "tips"
+   ],
+   "windows": {
+    "default": [
+     "11:00-13:00"
+    ],
+    "tiktok": [
+     "18:00-21:00"
+    ],
+    "linkedin": [
+     "08:00-10:00"
+    ]
+   },
+   "hashtags": {
+    "core": [
+     "#beatmaker",
+     "#beatlab"
+    ],
+    "rotate": [
+     "#drums",
+     "#mixing",
+     "#bass",
+     "#homestudio",
+     "#beats"
+    ]
+   },
+   "linkInBio": "https://beatlab.example",
+   "viralStyle": "hormozi-education",
+   "viralStyleNote": "Needs your input to confirm (education style picked for demos)"
+  }
+ ],
+ "artists": {
+  "ava-stone": {
+   "name": "Ava Stone",
+   "album": "Sample Album",
+   "link": "https://example.com/album",
+   "handle": "Needs your input"
+  },
+  "june-park": {
+   "name": "June Park",
+   "album": "Sample Album",
+   "link": "https://example.com/album",
+   "handle": "Needs your input"
+  },
+  "leo-hart": {
+   "name": "Leo Hart",
+   "album": "Sample Album",
+   "link": "https://example.com/album",
+   "handle": "Needs your input"
+  }
+ }
+}

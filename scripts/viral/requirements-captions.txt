@@ -1,0 +1,12 @@
+# Caption engine pins for the viral-edit venv (<agent apps>/viral-edit/.venv, Python 3.11).
+# Installed 2026-10-25 for the captions head-to-head (docs/evolve/PHASE-CAPTIONS-UPGRADE.md):
+#   .venv/Scripts/python.exe -m pip install whisperx==3.8.6 stable-ts==2.19.1 --extra-index-url https://download.pytorch.org/whl/cu128
+# The venv had no torch before; this added torch 2.8.0+cu128 (no replacement). faster-whisper 1.2.1, ctranslate2
+# 4.8.3 and numpy 2.4.6 were left as they were. huggingface_hub went 2.2.0 -> 0.36.2 and tokenizers 0.23.3 ->
+# 0.22.2 (transformers pins); pip check is clean and faster-whisper small still loads.
+whisperx==3.8.6
+stable-ts==2.19.1
+torch==2.8.0+cu128
+torchaudio==2.8.0+cu128
+faster-whisper==1.2.1
+ctranslate2==4.8.3

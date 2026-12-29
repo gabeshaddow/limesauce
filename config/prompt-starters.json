@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "guides": [
+    {
+      "by": "Higgsfield",
+      "title": "AI Video Prompts",
+      "url": "https://higgsfield.ai/blog/ai-video-prompts"
+    },
+    {
+      "by": "Higgsfield",
+      "title": "How to Turn a Photo Into an AI Video",
+      "url": "https://higgsfield.ai/blog/photo-to-ai-video"
+    },
+    {
+      "by": "fal",
+      "title": "Krea 2 Prompting Guide",
+      "url": "https://fal.ai/learn/tools/krea-2-prompting-guide"
+    },
+    {
+      "by": "fal",
+      "title": "MiniMax H3 Prompting Guide",
+      "url": "https://fal.ai/learn/devs/minimax-hailuo-3-prompting-guide-44-video-examples-fal"
+    },
+    {
+      "by": "Magic Hour",
+      "title": "Seamless AI video loops",
+      "url": "https://magichour.ai/blog/how-to-make-seamless-ai-video-loops"
+    }
+  ],
+  "starters": [
+    {
+      "id": "product-hero",
+      "preview": "product-hero.jpg",
+      "previewModel": "Krea 2 Turbo",
+      "title": "Product hero shot",
+      "kind": "image",
+      "group": "Pictures",
+      "target": "image-flux",
+      "goodFor": "A clean main picture for a shop page or an ad.",
+      "needs": "Nothing",
+      "tip": "Name the material and the finish first. \"Brushed metal\" says more than \"shiny\".",
+      "settings": {
+        "aspectRatio": "4:3"
+      },
+      "text": "[product: A matte black glass perfume bottle with a brushed metal cap], standing upright in the exact center of the frame.\nIt sits on [surface: a slab of pale travertine stone] with nothing else on it, in front of a plain [backdrop color: warm sand] wall.\nEvery material reads clearly: crisp edges, fine surface grain, a soft reflection under the base.\nOne large soft light from the left, a thin bright rim along the right edge, a short natural shadow.\nEye level view, 85mm lens look, the whole product in focus, wide empty space on both sides.\nClean studio advertising photograph, true colors, no lettering anywhere."
+    },
+    {
+      "id": "cinematic-portrait",
+      "preview": "cinematic-portrait.jpg",
+      "previewModel": "Krea 2 Turbo",
+      "title": "Cinematic portrait",
+      "kind": "image",
+      "group": "Pictures",
+      "target": "image-flux",
+      "goodFor": "A character picture that looks like a frame from a film.",
+      "needs": "Nothing",
+      "tip": "Change the light before you change anything else. It sets most of the mood.",
+      "settings": {
+        "aspectRatio": "3:2"
+      },
+      "text": "Close portrait of [person: a woman in her sixties with short silver hair and deep laugh lines], wearing [clothes: a worn navy wool coat with the collar up].\nThey are standing in [place: an empty train station cafe at night], with the background far behind them and softly blurred.\nReal skin with pores and small marks, loose strands of hair, visible weave in the fabric.\nLit by [light: one warm lamp from the right and cool blue light from the window behind].\nHead and shoulders, slightly off center, eyes looking just past the camera, 50mm lens look, shallow focus on the eyes.\nQuiet, thoughtful mood, gentle film grain, muted colors."
+    },
+    {
+      "id": "cozy-ambience-loop",
+      "preview": "cozy-ambience-loop.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Cozy ambience loop",
+      "kind": "video",
+      "group": "Loops",
+      "target": "video-h3",
+      "goodFor": "A calm background clip that can play again and again.",
+      "needs": "Nothing",
+      "tip": "Turn on Seamless loop in Studio before you make it. Keep to one main motion.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "text": "[room: A small wooden cabin living room at night], with [detail: a knitted blanket over an armchair and a full bookshelf].\nThe furniture, the walls and every object stay exactly where they are for the whole clip.\nLocked camera on a tripod, wide view, no zoom and no cuts.\nMain motion: [main motion: a low fire moves steadily in the stone fireplace].\nSmall motion: [small motion: thin steam rises from a mug on the table].\nWarm light flickers softly across the room and never jumps in brightness.\nThe last frame matches the first frame, so the clip can repeat.\nSound: a soft crackle from the fire and a quiet room, no music.\nNo people, no new objects, no lettering, no camera shake."
+    },
+    {
+      "id": "rain-window-loop",
+      "preview": "rain-window-loop.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Rain window loop",
+      "kind": "video",
+      "group": "Loops",
+      "target": "video-h3",
+      "goodFor": "Rain for sleep, study and music videos.",
+      "needs": "Nothing",
+      "tip": "Even rain repeats well. A storm that builds up shows the join.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "text": "View from inside a dark room through a large window, with [view: blurred city lights far below] behind the glass.\nThe window frame, the sill and [object on the sill: a small potted fern] stay completely still.\nLocked camera, straight on, close to the glass, the drops in sharp focus and the view behind it soft.\nMain motion: [rain: steady rain]. The glass is close to us and covered in clear, round drops that catch the light, gather and slide down at an even pace.\nSmall motion: the lights outside shimmer a little through the wet glass.\nLow [light color: cool blue] light with one warm glow from inside the room.\nIt ends the way it starts, with the same amount of rain and the same light.\nSound: soft, steady rain on the glass, no music.\nNo lightning, no people, no hands, no lettering, no camera movement."
+    },
+    {
+      "id": "photo-to-life",
+      "preview": "photo-to-life.mp4",
+      "previewModel": "MiniMax H3, from a picture of a made-up person",
+      "title": "Bring a photo to life",
+      "kind": "video",
+      "group": "From a photo",
+      "target": "video-h3",
+      "model": "MiniMax H3",
+      "goodFor": "Gentle movement in a picture you already have.",
+      "needs": "A photo",
+      "tip": "Add your photo as the start frame. Do not describe it again, the model can see it. Say only what moves and what must stay the same.",
+      "settings": {
+        "duration": 5
+      },
+      "text": "[main motion: Their hair and jacket move in a light breeze as they slowly turn their eyes to the camera].\nCamera: [camera move: a very slow push in], one smooth move from start to end.\nBackground: [background motion: leaves and grass sway a little].\nSpeed: slow and natural, like real time.\nSound: a light breeze outdoors, no voice and no music.\nThe face, the clothes, the colors and the framing stay the same as in the picture. Nothing new enters the frame."
+    },
+    {
+      "id": "talking-to-camera",
+      "preview": "talking-to-camera.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Talking to camera",
+      "kind": "video",
+      "group": "People talking",
+      "target": "video-h3",
+      "model": "MiniMax H3",
+      "goodFor": "A short spoken clip for a hook or a tip.",
+      "needs": "Nothing",
+      "tip": "Keep the line short enough to say calmly in the time you set.",
+      "settings": {
+        "aspectRatio": "9:16",
+        "duration": 5
+      },
+      "text": "[speaker: A friendly man in his thirties with a short beard and a green overshirt] sits at a desk in [place: a small home studio with plants behind him], centered, from the chest up.\nHe looks straight into the camera, leans forward a little and opens one hand as he begins to talk.\nVoice: [voice: warm, relaxed, medium pace].\nHe says: \"[line: Here is the one thing I wish I had known sooner.]\"\nAfter the line he stops talking, smiles and holds still.\nCamera fixed at eye level. Soft window light from the left.\nSound: his clear voice close to the microphone and a very quiet room behind it, no music.\nNo captions and no lettering on screen."
+    },
+    {
+      "id": "two-people-talking",
+      "preview": "two-people-talking.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Two people talking",
+      "kind": "video",
+      "group": "People talking",
+      "target": "video-h3",
+      "model": "MiniMax H3",
+      "goodFor": "A small scene with one question and one answer.",
+      "needs": "Nothing",
+      "tip": "Say who sits left and who sits right, then tie each line to that side.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 10
+      },
+      "text": "Two people sit across from each other at [place: a corner table in a quiet diner at night].\nOn the left, [left person: a young woman in a yellow raincoat]. On the right, [right person: an older man in a grey cardigan].\nThe left person puts down their cup, leans in and asks softly: \"[first line: Did you ever go back there?]\"\nThe right person looks down, waits a moment, then answers in a low, tired voice: \"[second line: Only once.]\"\nOnly one person speaks at a time. The other one listens with their mouth closed.\nCamera fixed at table height, both people in frame the whole time. Warm lamp above the table.\nSound: the two voices, a low hum in the room, faint plates in the distance, no music.\nNo captions, no cuts, nobody else in the shot."
+    },
+    {
+      "id": "same-character-new-scene",
+      "preview": "same-character-new-scene.jpg",
+      "previewModel": "Qwen-Image 2.1, from a picture of a made-up person",
+      "title": "Same character in a new scene",
+      "kind": "image",
+      "group": "From a photo",
+      "target": "image-qwen",
+      "goodFor": "Keeping one person or mascot the same across pictures.",
+      "needs": "A clear picture of the character",
+      "tip": "Name the two or three things people know the character by, and ask for those to stay.",
+      "settings": {
+        "aspectRatio": "4:3"
+      },
+      "text": "The same character as in the attached picture, now [action: reading a paper map] in [new place: a busy open air market in the morning].\nKeep the face, hair, body shape, age and [must stay: clothes] exactly as they are in the attached picture.\nChange only the place, the pose and the light.\nLit by [light: soft early sun from behind], and the light on the character matches the place.\nFull body view at eye level, with the character on the left third and the place clearly visible around them.\nSame drawing or photo style as the attached picture."
+    },
+    {
+      "id": "slow-push-in",
+      "preview": "slow-push-in.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Slow push in",
+      "kind": "video",
+      "group": "Camera moves",
+      "target": "video-h3",
+      "goodFor": "Building tension or giving one thing weight.",
+      "needs": "Nothing",
+      "tip": "Say where the move starts and where it stops.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "text": "[subject: An old brass diving helmet] rests on [setting: a wooden workbench in a dim boat shed].\nOne action: over the whole shot, [action: a thin line of dust drifts down through the light and settles on it].\nCamera: starts as a medium shot and moves straight forward, slow and even, until the subject fills most of the frame. No turn and no zoom.\nLight: [light: a bright, warm beam from a high window] falls across the front of the subject, so its shape and surface read clearly. The room behind stays dim but visible.\nSound: a quiet room, a faint creak of wood, no music.\nNo people, no lettering, no cuts."
+    },
+    {
+      "id": "aerial-reveal",
+      "preview": "aerial-reveal.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Aerial reveal",
+      "kind": "video",
+      "group": "Camera moves",
+      "target": "video-h3",
+      "goodFor": "An opening shot that shows where we are.",
+      "needs": "Nothing",
+      "tip": "Hide the big view behind something at the start, or there is nothing to reveal.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 10
+      },
+      "text": "The shot begins low over [foreground: dark pine treetops], close enough to fill the frame.\nOne move: the camera rises and glides forward over the last ridge at a steady speed and reveals [what is revealed: a still mountain lake with a tiny stone village on its shore].\nThe place is quiet. Only [small motion: thin smoke from one chimney] moves in the distance.\nLight: [time of day: just after sunrise, with low mist and long shadows].\nSound: soft wind and a few distant birds, no music.\nNo quick turns, no cuts, no aircraft in view, no lettering."
+    },
+    {
+      "id": "tracking-shot",
+      "preview": "tracking-shot.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Tracking shot",
+      "kind": "video",
+      "group": "Camera moves",
+      "target": "video-h3",
+      "goodFor": "Following someone or something as it moves.",
+      "needs": "Nothing",
+      "tip": "Keep to this one motion and one camera move.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "text": "[subject: A girl in a blue school coat] [action: runs along] [path: a narrow lane between whitewashed houses], from left to right.\nCamera: moves beside the subject at the same speed and the same distance, side view, at waist height, so the subject stays in the middle of the frame.\nThe background slides past with natural blur. The subject keeps the same clothes, size and direction the whole time.\nLight: [light: bright late afternoon sun with sharp shadows].\nSound: footsteps in time with the movement and light street noise, no music.\nNo cuts, no slow motion, no lettering."
+    },
+    {
+      "id": "title-card",
+      "preview": "title-card.jpg",
+      "previewModel": "Krea 2 Turbo",
+      "title": "Title card with exact words",
+      "kind": "image",
+      "group": "Pictures",
+      "target": "image-qwen",
+      "goodFor": "A thumbnail, a cover or an opening title with words you choose.",
+      "needs": "Nothing",
+      "tip": "Keep the title to a few words, and read every letter before you use the picture.",
+      "settings": {
+        "aspectRatio": "16:9"
+      },
+      "text": "A title card. In the center, in large [lettering style: bold condensed white capitals], the exact words \"[title: THE LAST FERRY]\".\nDirectly below, in one small thin line, the exact words \"[small line: a short film]\".\nBehind the words: [background: a dark sea at dusk with one distant light on the horizon], simple and slightly out of focus so the words are easy to read.\nStrong contrast between the words and the background, with even margins on all sides.\nFlat, straight on layout. No other words, letters, numbers or symbols anywhere."
+    },
+    {
+      "id": "hand-painted-anime",
+      "preview": "hand-painted-anime.jpg",
+      "previewModel": "Krea 2 Turbo",
+      "title": "Hand painted anime scene",
+      "kind": "image",
+      "group": "Styles",
+      "target": "image-sdxl",
+      "goodFor": "A soft illustrated scene for covers and story frames.",
+      "needs": "Nothing",
+      "tip": "Describe the paint, the lines and the shading. That carries the style better than a single label.",
+      "settings": {
+        "aspectRatio": "16:9"
+      },
+      "text": "[character: A boy with messy black hair and a canvas satchel] stands on [place: a grassy hill above a seaside town] and looks at [what they see: huge white summer clouds].\nHand painted animation background with visible brush texture, soft gouache clouds and small careful details in the grass and rooftops.\nThe character is drawn with clean thin ink lines and flat, simple shading.\nLight: [light: clear midday sun with cool blue shadows].\nWide view from slightly below, with the character small on the right third and a lot of open sky.\nFresh, gentle, slightly nostalgic colors. No lettering."
+    },
+    {
+      "id": "retro-home-video",
+      "preview": "retro-home-video.mp4",
+      "previewModel": "MiniMax H3",
+      "title": "Retro home video",
+      "kind": "video",
+      "group": "Styles",
+      "target": "video-h3",
+      "goodFor": "A clip that feels like an old family tape.",
+      "needs": "Nothing",
+      "tip": "The small flaws make it. Ask for the shake, the zoom and the color bleed by name.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "text": "Home video from [year: the early 1990s]: [scene: a backyard birthday party with paper hats and a folding table].\nOne action: [action: a small child blows out the candles and everyone claps].\nCamera: held by hand by someone in the family, a little shaky, with one slow and clumsy zoom toward the action.\nLook: soft low detail tape picture, slight color bleed, faint lines, washed out highlights, 4:3 picture shape inside the frame.\nLight: plain daylight, a bit too bright.\nSound: small microphone sound, clapping, laughter and wind, no music.\nNo date stamp, no lettering, no cuts."
+    }
+  ]
+}

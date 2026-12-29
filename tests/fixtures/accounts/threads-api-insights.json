@@ -1,0 +1,1 @@
+{ "data": [ { "name": "followers_count", "period": "day", "title": "followers_count", "description": "This is your total number of followers on Threads.", "total_value": { "value": 2140 }, "id": "1234567890/insights/followers_count/day" } ] }

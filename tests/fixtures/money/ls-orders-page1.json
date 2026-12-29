@@ -1,0 +1,9 @@
+{
+  "meta": { "page": { "currentPage": 1, "lastPage": 2, "perPage": 100, "total": 5 } },
+  "links": { "next": "https://api.lemonsqueezy.com/v1/orders?filter[store_id]=4242&page[number]=2&page[size]=100" },
+  "data": [
+    { "type": "orders", "id": "900001", "attributes": { "store_id": 4242, "identifier": "aaaa-1111", "order_number": 1001, "currency": "USD", "status": "paid", "total": 39900, "total_usd": 39900, "refunded_amount_usd": 0, "test_mode": false, "created_at": "2026-10-02T14:03:00.000000Z", "first_order_item": { "product_name": "Xport Studio", "variant_name": "Founding 100 Lifetime", "quantity": 1, "price": 39900 } } },
+    { "type": "orders", "id": "900002", "attributes": { "store_id": 4242, "identifier": "bbbb-2222", "order_number": 1002, "currency": "USD", "status": "paid", "total": 7900, "total_usd": 7900, "refunded_amount_usd": 0, "test_mode": false, "created_at": "2026-10-04T09:11:00.000000Z", "first_order_item": { "product_name": "Xport Studio", "variant_name": "Pro", "quantity": 1, "price": 7900 } } },
+    { "type": "orders", "id": "900003", "attributes": { "store_id": 4242, "identifier": "cccc-3333", "order_number": 1003, "currency": "USD", "status": "refunded", "total": 7900, "total_usd": 7900, "refunded_amount_usd": 7900, "test_mode": false, "created_at": "2026-10-06T18:40:00.000000Z", "first_order_item": { "product_name": "Xport Studio", "variant_name": "Pro", "quantity": 1, "price": 7900 } } }
+  ]
+}

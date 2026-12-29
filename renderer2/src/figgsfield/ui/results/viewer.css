@@ -1,0 +1,57 @@
+/* The viewer: the picture on the left, the side panel on the right, in a modal as large as the window. */
+.fg-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: transparent; color: var(--color-ink); }
+.fg-viewer[open] { animation: fg-view-fade 220ms var(--ease-out) backwards; }
+.fg-viewer::backdrop { background: rgb(0 0 0 / 0.86); backdrop-filter: blur(10px); animation: fg-view-fade 220ms var(--ease-out) backwards; }
+.fg-viewer[data-leaving], .fg-viewer[data-leaving]::backdrop { animation: fg-view-out 180ms var(--ease-out) forwards; }
+@keyframes fg-view-fade { from { opacity: 0; } }
+@keyframes fg-view-out { to { opacity: 0; } }
+
+.fg-view { display: flex; height: 100%; }
+:root .fg-root .fg-viewer .fg-view:focus-visible { outline: none; }
+.fg-view-stage { display: flex; flex: 1; min-width: 0; min-height: 0; padding: 24px; animation: fg-view-grow 340ms var(--ease-out) backwards; }
+@keyframes fg-view-grow { from { opacity: 0; transform: scale(0.97); } }
+
+/* The frame is as large as its shape fits: full width, or as wide as the full height allows. */
+.fg-view-fit { container-type: size; display: grid; place-items: center; flex: 1; min-width: 0; }
+.fg-view-frame { position: relative; width: min(100cqw, calc(100cqh * var(--w) / var(--h))); aspect-ratio: var(--w) / var(--h); overflow: hidden; border-radius: var(--radius-menu); box-shadow: var(--shadow-dialog); }
+.fg-view-frame > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fg-view-art::after { content: ""; position: absolute; inset: 0; background-image: var(--fg-grain); opacity: 0.4; mix-blend-mode: overlay; }
+
+/* ---- side panel */
+.fg-view-panel { position: relative; z-index: 1; display: flex; flex-direction: column; flex: none; width: 340px; margin: 12px 12px 12px 0; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-elevated); box-shadow: var(--shadow-dialog), var(--fg-lip); animation: fg-view-side 360ms var(--ease-out) backwards; }
+@keyframes fg-view-side { from { opacity: 0; transform: translateX(18px); } }
+.fg-view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 16px 16px 12px; border-bottom: 1px solid var(--color-line); }
+.fg-view-head > div { min-width: 0; }
+.fg-view-head h2 { overflow: hidden; font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.fg-view-head p { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-faint); }
+.fg-view-parts { display: flex; flex-direction: column; flex: 1; gap: 24px; min-height: 0; padding: 16px; }
+.fg-view-parts > * { flex: none; }
+.fg-view-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.fg-view-row > h3 { margin-right: auto; }
+.fg-view-took { color: var(--color-accent); }
+.fg-view-words { padding: 12px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; color: var(--color-dim); }
+
+.fg-view-facts { display: flex; flex-direction: column; gap: 8px; }
+.fg-view-facts > div { display: flex; justify-content: space-between; gap: 16px; }
+.fg-view-facts dt { flex: none; color: var(--color-faint); }
+.fg-view-facts dd { min-width: 0; overflow-wrap: anywhere; text-align: right; font-variant-numeric: tabular-nums; }
+
+.fg-view-foot { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--color-line); }
+.fg-view-foot > .fg-view-again { width: 100%; height: 40px; }
+.fg-view-foot > .fg-view-row { flex-wrap: nowrap; }
+.fg-view-unsaved { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-bad); }
+.fg-view-save { flex: 1; min-width: 0; }
+.fg-button.fg-view-save--failed { border-color: var(--fg-bad-line); background: var(--fg-bad-wash); color: var(--color-bad); }
+
+/* ---- Change this picture and Changed from */
+.fg-change-box { width: 100%; min-height: 72px; padding: 8px 12px; border: 1px solid var(--control-border); border-radius: var(--radius-control); background: var(--color-bg); resize: vertical; color: var(--color-ink); }
+.fg-change-box::placeholder { color: var(--color-faint); }
+/* The slider of the app is made for a page. Here its picture box is lower; its own height is set on the element. */
+.fg-changed-pair [data-testid="before-after"] > .relative > .overflow-auto { height: 260px !important; }
+
+@media (max-width: 768px) {
+  .fg-view { flex-direction: column; }
+  .fg-view-stage { padding: 16px 16px 0; }
+  .fg-view-panel { width: auto; max-height: 60%; margin: 12px; }
+  @keyframes fg-view-side { from { opacity: 0; transform: translateY(18px); } }
+}

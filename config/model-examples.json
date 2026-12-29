@@ -1,0 +1,37 @@
+{
+  "_comment": "Creator samples shipped with each model, and plain notes for engines with no output of their own (renderer2/src/lib/engineExamples.ts). The owner's own renders come from the personal pack (personal/model-examples.json) and win per engine. An example is shown only when its file exists.",
+  "version": 1,
+  "examples": {
+    "qwen-image": {
+      "source": "creator",
+      "type": "image",
+      "url": "file:///{MODELS_ROOT}/_model_browser/author_examples/qwen-image-2-1.png",
+      "model": "Qwen-Image 2.1",
+      "prompt": "Example from the Qwen-Image README (made by its authors)."
+    },
+    "brain": {
+      "source": "none",
+      "note": "Writes text, not pictures or video. Ask it something on Home to see what it does."
+    },
+    "vision": {
+      "source": "none",
+      "note": "Part of Post: it checks pictures and answers in words, no picture of its own."
+    },
+    "cutout": {
+      "source": "none",
+      "note": "Part of Wan 2.2 Animate, no output on its own: it marks where the person is."
+    },
+    "spare-llm": {
+      "source": "none",
+      "note": "Text models no page uses, so there is nothing to show."
+    },
+    "unused-addons": {
+      "source": "none",
+      "note": "Add-ons for engines that are not installed, no output on their own."
+    },
+    "helpers": {
+      "source": "none",
+      "note": "Part of the other engines (text readers and decoders), no output on their own."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "image-flux",
+  "label": "Image: Flux",
+  "group": "Image",
+  "order": 11,
+  "hint": "Natural sentences, exact details",
+  "detect": [
+    "image",
+    "photo",
+    "picture",
+    "still",
+    "portrait",
+    "poster",
+    "render",
+    "wallpaper",
+    "thumbnail background",
+    "illustration",
+    "shot of",
+    "photograph"
+  ],
+  "family": [
+    "flux",
+    "flux.1",
+    "flux dev",
+    "krea"
+  ],
+  "send": [
+    "studio"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Visual constraints"
+      ],
+      "when": "fireplace|fire\\b|jazz|cozy|cabin|lounge|ambience|candle|rain",
+      "maxChars": 1100
+    }
+  ],
+  "maxChars": 900,
+  "instructions": "Target: Flux. It follows natural language: write 2 to 4 clear sentences describing subject, setting, light, camera and style. Spell out any text that must appear, in quotes.",
+  "rules": [
+    "No tag soup and no weights like (word:1.2).",
+    "Describe what is there, not what is missing; Flux has no negative prompt."
+  ]
+}

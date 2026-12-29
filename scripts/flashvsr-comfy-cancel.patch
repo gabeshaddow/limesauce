@@ -1,0 +1,49 @@
+For ComfyUI_FlashVSR by smthemex, commit 153cf03: https://github.com/smthemex/ComfyUI_FlashVSR
+Licence of that project and of this patch: Apache-2.0. Changed by LimeSauce: Cancel works during a run, and ComfyUI
+gets real progress. Nothing else is changed.
+The added comments say "Mission Control", the old name of LimeSauce. Leave them as they are: upscaler.cjs checks
+the SHA-256 of the patched files, so a changed comment would make it refuse to run.
+
+diff --git a/flashvsr_plus/inference/runners/stream.py b/flashvsr_plus/inference/runners/stream.py
+index 08389f1..d220bd3 100644
+--- a/flashvsr_plus/inference/runners/stream.py
++++ b/flashvsr_plus/inference/runners/stream.py
+@@ -243,8 +243,14 @@ class StreamRunner(BaseRunner):
+             )
+         )
+         produced_frames = 0
++        # Mission Control local patch: cooperative Cancel and real ComfyUI progress.
++        import comfy.model_management
++        import comfy.utils
++        comfy_progress = comfy.utils.ProgressBar(max(1, process_count))
+         try:
+             for process_index, projection_chunk, frame_offset, last_chunk in chunks:
++                comfy.model_management.throw_exception_if_processing_interrupted()
++                comfy_progress.update_absolute(process_index, max(1, process_count))
+                 conditions = self._project_lq_chunk(
+                     projection_chunk,
+                     process_index,
+@@ -343,6 +349,7 @@ class StreamRunner(BaseRunner):
+                         input_stream.release_before(stop)
+                     del segment, decoded, decoder_lq, reference, segment_video
+                 state.chunk_index = process_index + 1
++                comfy_progress.update_absolute(process_index + 1, max(1, process_count))
+             if input_stream is not None:
+                 frames = input_stream.expanded_frames
+                 source_frames = frames
+diff --git a/flashvsr_plus_node.py b/flashvsr_plus_node.py
+index 00fb876..7f0282a 100644
+--- a/flashvsr_plus_node.py
++++ b/flashvsr_plus_node.py
+@@ -266,6 +266,11 @@ def decode_plus_latents(latent, vae, color_fix=False, fix_method="wavelet"):
+     try:
+         with torch.inference_mode():
+             while start < latents.shape[2]:
++                # Mission Control local patch: Cancel between tiny-decoder segments.
++                import comfy.model_management
++                import comfy.utils
++                comfy.model_management.throw_exception_if_processing_interrupted()
++                comfy.utils.ProgressBar(latents.shape[2]).update_absolute(start, latents.shape[2])
+                 end = min(start + 4, latents.shape[2])
+                 first = start == 0
+                 frame_start = 0 if first else 4 * start - 3

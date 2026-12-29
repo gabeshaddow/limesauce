@@ -1,0 +1,164 @@
+{
+ "id": "story-voice",
+ "name": "Story with a voice-over",
+ "genre": "story",
+ "accounts": [],
+ "description": "Calm sentence captions, B-roll every few seconds on the nouns, a low ambient bed under the voice and slow push-ins.",
+ "render": {
+  "pacing": {
+   "maxGap": 0.4,
+   "keepGap": 0.16,
+   "pad": 0.08,
+   "fillers": true
+  },
+  "hook": {
+   "coldOpen": false,
+   "title": true,
+   "titleSeconds": 2.5,
+   "maxLeadIn": 0.2
+  },
+  "emphasis": {
+   "per10s": 0.8,
+   "minGap": 3
+  },
+  "zooms": {
+   "mode": "emphasis",
+   "scales": [
+    1.07,
+    1.1
+   ],
+   "hold": 2.5,
+   "ease": 0.8,
+   "minGap": 3,
+   "maxPer10s": 1,
+   "kenBurns": 0.06
+  },
+  "captions": {
+   "style": "phrase",
+   "font": "Montserrat ExtraBold",
+   "size": 0.042,
+   "wordsPerLine": 3,
+   "positionPct": 62,
+   "uppercase": false,
+   "color": "#FFFFFF",
+   "highlight": "#FFFFFF",
+   "emphasisColor": "#FFD23F",
+   "emphasisScale": 108,
+   "stroke": 6,
+   "shadow": 2,
+   "profanity": true
+  },
+  "sfx": {
+   "onCuts": null,
+   "onZoom": null,
+   "onEmphasis": "tick",
+   "per10s": 0.3,
+   "minGap": 4,
+   "gainDb": -20
+  },
+  "music": {
+   "bed": true,
+   "volume": 0.08,
+   "duck": true,
+   "file": ""
+  },
+  "loudness": {
+   "I": -14,
+   "TP": -1.5
+  },
+  "ending": {
+   "type": "cta",
+   "ctaText": "Follow for part 2",
+   "ctaSeconds": 1.8
+  },
+  "finish": {
+   "look": "cool",
+   "sharpen": true,
+   "fps": 30,
+   "crf": 17
+  },
+  "broll": {
+   "enabled": true,
+   "every": 4,
+   "length": 1.4,
+   "dirs": []
+  },
+  "progressBar": true
+ },
+ "version": 1,
+ "targets": {
+  "firstWordAt": {
+   "lo": 0,
+   "hi": 0.053,
+   "median": 0
+  },
+  "hookSeconds": {
+   "lo": 1.3,
+   "hi": 4.8,
+   "median": 1.9
+  },
+  "cutsPer10s": {
+   "lo": 0.709,
+   "hi": 8.535,
+   "median": 3.34
+  },
+  "maxPause": {
+   "lo": 0.45,
+   "hi": 2.358,
+   "median": 0.58
+  },
+  "wpm": {
+   "lo": 151.5,
+   "hi": 240.6,
+   "median": 192.5
+  },
+  "punchInsPer10s": {
+   "lo": 1.013,
+   "hi": 6.523,
+   "median": 3.92
+  },
+  "captions.wordsOnScreen": {
+   "lo": 1,
+   "hi": 6,
+   "median": 2.75
+  },
+  "captions.positionPct": {
+   "lo": 53.2,
+   "hi": 85,
+   "median": 77.5
+  },
+  "captions.coverage": {
+   "lo": 0.162,
+   "hi": 0.917,
+   "median": 0.72
+  },
+  "sfxPer10s": {
+   "skip": true,
+   "why": "Not scored: on a hand check of 35 detected hits in the reference set (15 from the old rule, 20 from a YAMNet classifier) the hits were speech onsets, cuts and ambience bursts, not added effects, so the measured rate is not a real target (PHASE-CLIPS-VIRAL-EDIT.md, follow-up 2026-10-19).",
+   "lo": 0,
+   "hi": 0.765,
+   "median": 0.165
+  },
+  "lufs": {
+   "lo": -15,
+   "hi": -13,
+   "median": -14,
+   "note": "platform spec (YouTube, TikTok, Reels normalise near -14 LUFS)"
+  },
+  "truePeak": {
+   "hi": -1,
+   "note": "platform spec"
+  },
+  "duration": {
+   "lo": 15.57,
+   "hi": 141.06,
+   "median": 36.8
+  }
+ },
+ "targetOverrides": {},
+ "measured": {
+  "clips": 10,
+  "channels": 6,
+  "medianLufs": -12.7
+ }
+}

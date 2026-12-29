@@ -1,0 +1,4 @@
+# PDFs are binary (xref byte offsets break if line endings change on checkout).
+*.pdf binary
+# The face model must stay byte for byte the published file.
+*.onnx binary

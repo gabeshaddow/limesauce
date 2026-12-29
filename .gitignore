@@ -1,0 +1,26 @@
+node_modules/
+renderer2/node_modules/
+renderer2/dist/
+dist/
+.cache/
+__pycache__/
+*.log
+
+config/llm-keys.json
+config/*key*.txt
+config/money-keys.json
+
+# launch video: keep the plan, brief and share copy; ignore renders and work files
+brag-output/*
+!brag-output/brag-plan.md
+!brag-output/composition-brief.md
+!brag-output/share-copy.txt
+
+# v3: screenshot and run proof stays out of the repo
+proof/
+
+# v3: run outputs that were never tracked
+fireplace-pipeline/
+
+# launch pictures and clips are made locally
+brand/launch/

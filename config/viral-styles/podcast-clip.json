@@ -1,0 +1,158 @@
+{
+ "id": "podcast-clip",
+ "name": "Podcast clip",
+ "genre": "podcast",
+ "accounts": [
+  "Podcast quotes"
+ ],
+ "description": "Speaker-centred framing, uppercase karaoke captions that light up the spoken word, a subtle push on punchlines, the best line pulled to the front with a title bar.",
+ "render": {
+  "pacing": {
+   "maxGap": 0.3,
+   "keepGap": 0.14,
+   "pad": 0.06,
+   "fillers": true
+  },
+  "hook": {
+   "coldOpen": true,
+   "title": true,
+   "titleSeconds": 2.5,
+   "maxLeadIn": 0.2,
+   "minGain": 15
+  },
+  "emphasis": {
+   "per10s": 1,
+   "minGap": 2.5
+  },
+  "zooms": {
+   "mode": "emphasis",
+   "scales": [
+    1.06,
+    1.13
+   ],
+   "hold": 1.4,
+   "ease": 0.2,
+   "minGap": 3,
+   "maxPer10s": 1.4
+  },
+  "captions": {
+   "style": "karaoke",
+   "font": "Montserrat ExtraBold",
+   "size": 0.046,
+   "wordsPerLine": 3,
+   "positionPct": 64,
+   "uppercase": true,
+   "color": "#FFFFFF",
+   "highlight": "#FFE600",
+   "emphasisColor": "#FFE600",
+   "emphasisScale": 115,
+   "stroke": 8,
+   "shadow": 2,
+   "profanity": true
+  },
+  "sfx": {
+   "onCuts": null,
+   "onZoom": null,
+   "onEmphasis": "pop",
+   "per10s": 0.4,
+   "minGap": 3,
+   "gainDb": -16,
+   "enabled": false
+  },
+  "music": {
+   "bed": false
+  },
+  "loudness": {
+   "I": -14,
+   "TP": -1.5
+  },
+  "ending": {
+   "type": "hard"
+  },
+  "finish": {
+   "look": "clean",
+   "sharpen": true,
+   "fps": 30,
+   "crf": 17
+  },
+  "broll": {
+   "enabled": false
+  }
+ },
+ "version": 1,
+ "targets": {
+  "firstWordAt": {
+   "lo": 0,
+   "hi": 0,
+   "median": 0
+  },
+  "hookSeconds": {
+   "lo": 0.95,
+   "hi": 4.7,
+   "median": 2.4
+  },
+  "cutsPer10s": {
+   "lo": 3.015,
+   "hi": 7.361,
+   "median": 5.035
+  },
+  "maxPause": {
+   "lo": 0.608,
+   "hi": 2.759,
+   "median": 0.74
+  },
+  "wpm": {
+   "lo": 191.5,
+   "hi": 233.6,
+   "median": 204
+  },
+  "punchInsPer10s": {
+   "lo": 0,
+   "hi": 3.109,
+   "median": 1.385
+  },
+  "captions.wordsOnScreen": {
+   "lo": 2,
+   "hi": 3.2,
+   "median": 3
+  },
+  "captions.positionPct": {
+   "lo": 55.6,
+   "hi": 75,
+   "median": 67
+  },
+  "captions.coverage": {
+   "lo": 0.581,
+   "hi": 0.921,
+   "median": 0.755
+  },
+  "sfxPer10s": {
+   "skip": true,
+   "why": "Not scored: on a hand check of 35 detected hits in the reference set (15 from the old rule, 20 from a YAMNet classifier) the hits were speech onsets, cuts and ambience bursts, not added effects, so the measured rate is not a real target (PHASE-CLIPS-VIRAL-EDIT.md, follow-up 2026-10-19).",
+   "lo": 0,
+   "hi": 0.5,
+   "median": 0
+  },
+  "lufs": {
+   "lo": -15,
+   "hi": -13,
+   "median": -14,
+   "note": "platform spec (YouTube, TikTok, Reels normalise near -14 LUFS)"
+  },
+  "truePeak": {
+   "hi": -1,
+   "note": "platform spec"
+  },
+  "duration": {
+   "lo": 18.89,
+   "hi": 83.6,
+   "median": 43.05
+  }
+ },
+ "targetOverrides": {},
+ "measured": {
+  "clips": 10,
+  "channels": 4,
+  "medianLufs": -16.1
+ }
+}

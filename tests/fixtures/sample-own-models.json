@@ -1,0 +1,1292 @@
+{
+ "version": 1,
+ "about": "Made-up models for the tests, in the shape of the optional model-presets.json in the app data folder. No real community model is named here.",
+ "models": {
+  "sample_ink_anima.safetensors": {
+   "role": "lora",
+   "family": "anima",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "scheduler",
+    "width",
+    "height",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_base_anima.safetensors"
+   ],
+   "preferredBase": "sample_base_anima.safetensors",
+   "textEncoder": {
+    "name": "qwen_3_06b_base.safetensors",
+    "clipType": "stable_diffusion"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "@sampleink"
+   ],
+   "sampler": "euler_ancestral",
+   "scheduler": "unverified",
+   "steps": 30,
+   "cfg": 4,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.68,
+   "negative": "blurry, low quality",
+   "loraStrength": "unverified",
+   "style": "anime",
+   "verified": false,
+   "promptPrefix": "@sampleink"
+  },
+  "sample_toy_ltx25.safetensors": {
+   "role": "lora",
+   "family": "ltx",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests"
+   },
+   "unverified": [
+    "textEncoder",
+    "vae",
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"
+   ],
+   "preferredBase": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+   "textEncoder": "unverified",
+   "vae": "unverified",
+   "triggerWords": [
+    "toyword"
+   ],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 1.76,
+   "negative": "blurry, low quality",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_analog_qwen21.safetensors": {
+   "role": "lora",
+   "family": "qwen-image",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests"
+   },
+   "unverified": [
+    "textEncoder",
+    "vae",
+    "width",
+    "height",
+    "negative",
+    "loraStrength",
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg"
+   ],
+   "loraLoader": "LoraLoader",
+   "compatibleBases": [],
+   "preferredBase": null,
+   "textEncoder": "unverified",
+   "vae": "unverified",
+   "triggerWords": [],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 1.5,
+   "negative": "unverified",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_retro_minimaxh3.safetensors": {
+   "role": "lora",
+   "family": "minimax-h3",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "aspect": "made up for the tests",
+    "loraStrength": "made up for the tests"
+   },
+   "unverified": [
+    "cfg",
+    "width",
+    "height",
+    "negative"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_full_minimaxh3.safetensors",
+    "sample_big_minimaxh3_int8.safetensors",
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+   ],
+   "preferredBase": "sample_full_minimaxh3.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [],
+   "sampler": "er_sde",
+   "scheduler": "beta",
+   "steps": 8,
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 1.33,
+   "negative": "unverified",
+   "loraStrength": 0.96,
+   "style": null,
+   "verified": false
+  },
+  "sample_house_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "preferredBase": "creator examples ran on Krea 2 Turbo",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "loraStrength": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "krea2_turbo_fp8_scaled.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "houseword"
+   ],
+   "sampler": "euler",
+   "scheduler": "simple",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.6,
+   "negative": null,
+   "loraStrength": 1,
+   "style": null,
+   "verified": false
+  },
+  "sample_realistic_sd15.safetensors": {
+   "role": "base",
+   "family": "sd15",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "width": "made up for the tests",
+    "height": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [],
+   "loader": "CheckpointLoaderSimple",
+   "textEncoder": "built-in",
+   "vae": "built-in",
+   "triggerWords": [],
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "steps": 21,
+   "cfg": 5,
+   "width": 512,
+   "height": 768,
+   "aspect": 0.67,
+   "negative": "blurry, low quality",
+   "style": "photo",
+   "verified": true
+  },
+  "sample_creature_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "preferredBase": "creator examples ran on Krea 2 Turbo",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "width": "made up for the tests",
+    "height": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests"
+   },
+   "unverified": [
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "krea2_turbo_fp8_scaled.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "creatureword"
+   ],
+   "sampler": "euler",
+   "scheduler": "simple",
+   "steps": 8,
+   "cfg": 1,
+   "width": 832,
+   "height": 1216,
+   "aspect": 0.68,
+   "negative": null,
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_film_minimaxh3.safetensors": {
+   "role": "lora",
+   "family": "minimax-h3",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "loraStrength": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "negative"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_full_minimaxh3.safetensors",
+    "sample_big_minimaxh3_int8.safetensors",
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+   ],
+   "preferredBase": "sample_full_minimaxh3.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "negative": "unverified",
+   "loraStrength": 0.7,
+   "style": null,
+   "verified": false
+  },
+  "sample_full_minimaxh3.safetensors": {
+   "role": "base",
+   "family": "minimax-h3",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "steps": "made up for the tests",
+    "aspect": "made up for the tests"
+   },
+   "unverified": [
+    "scheduler",
+    "cfg",
+    "width",
+    "height",
+    "negative"
+   ],
+   "loader": "UNETLoader",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [],
+   "sampler": "euler",
+   "scheduler": "unverified",
+   "steps": 12,
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.67,
+   "negative": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_drama_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "preferredBase": "creator examples ran on Krea 2 Turbo",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "loraStrength": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "krea2_turbo_fp8_scaled.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "dramaword"
+   ],
+   "sampler": "euler",
+   "scheduler": "beta",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.67,
+   "negative": null,
+   "loraStrength": 1,
+   "style": "photo",
+   "verified": false
+  },
+  "sample_photo_sd15.safetensors": {
+   "role": "base",
+   "family": "sd15",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "width": "made up for the tests",
+    "height": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [],
+   "loader": "CheckpointLoaderSimple",
+   "textEncoder": "built-in",
+   "vae": "built-in",
+   "triggerWords": [],
+   "sampler": "dpmpp_2m",
+   "scheduler": "karras",
+   "steps": 35,
+   "cfg": 7,
+   "width": 512,
+   "height": 768,
+   "aspect": 0.67,
+   "negative": "blurry, low quality",
+   "style": "photo",
+   "verified": true
+  },
+  "sample_portrait_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "preferredBase": "creator examples ran on Krea 2 Turbo",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "krea2_turbo_fp8_scaled.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "portraitword"
+   ],
+   "sampler": "er_sde",
+   "scheduler": "simple",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.75,
+   "negative": null,
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_soft_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "preferredBase": "creator examples ran on Krea 2 Turbo",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "loraStrength": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "krea2_turbo_fp8_scaled.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "softword"
+   ],
+   "sampler": "er_sde",
+   "scheduler": "simple",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.75,
+   "negative": null,
+   "loraStrength": 1,
+   "style": null,
+   "verified": false
+  },
+  "sample_girl_illustrious.safetensors": {
+   "role": "lora",
+   "family": "illustrious",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "width": "made up for the tests",
+    "height": "made up for the tests",
+    "aspect": "made up for the tests",
+    "loraStrength": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "negative"
+   ],
+   "loraLoader": "LoraLoader",
+   "compatibleBases": [
+    "sample_base_illustrious.safetensors"
+   ],
+   "preferredBase": "sample_base_illustrious.safetensors",
+   "textEncoder": "built-in",
+   "vae": "built-in",
+   "triggerWords": [
+    "samplegirl"
+   ],
+   "sampler": "euler_ancestral",
+   "scheduler": "karras",
+   "steps": 25,
+   "cfg": 5,
+   "width": 896,
+   "height": 1152,
+   "aspect": 0.78,
+   "negative": "unverified",
+   "loraStrength": 1,
+   "style": "anime",
+   "verified": false,
+   "promptPrefix": "samplegirl"
+  },
+  "sample_edit_ltx25.safetensors": {
+   "role": "lora",
+   "family": "ltx",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests"
+   },
+   "unverified": [
+    "textEncoder",
+    "vae",
+    "scheduler",
+    "width",
+    "height",
+    "negative",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"
+   ],
+   "preferredBase": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+   "textEncoder": "unverified",
+   "vae": "unverified",
+   "triggerWords": [],
+   "sampler": "euler",
+   "scheduler": "unverified",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.75,
+   "negative": "unverified",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_fantasy Krea-2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "sample_mix_krea2_int8.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "fantasy Krea-2word"
+   ],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.75,
+   "negative": null,
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_big_minimaxh3_int8.safetensors": {
+   "role": "base",
+   "family": "minimax-h3",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "aspect": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "negative"
+   ],
+   "loader": "UNETLoader",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.74,
+   "negative": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_pov_minimaxh3.safetensors": {
+   "role": "lora",
+   "family": "minimax-h3",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "negative",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_full_minimaxh3.safetensors",
+    "sample_big_minimaxh3_int8.safetensors",
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+   ],
+   "preferredBase": "sample_full_minimaxh3.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [
+    "smpov"
+   ],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "negative": "unverified",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false,
+   "promptPrefix": "smpov"
+  },
+  "sample_mix_krea2_int8.safetensors": {
+   "role": "base",
+   "family": "krea2",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height"
+   ],
+   "loader": "UNETLoader",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [],
+   "sampler": "euler_ancestral",
+   "scheduler": "beta",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.67,
+   "negative": null,
+   "style": null,
+   "verified": false
+  },
+  "sample_motion_repair_minimaxh3.safetensors": {
+   "role": "lora",
+   "family": "minimax-h3",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "negative",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_full_minimaxh3.safetensors",
+    "sample_big_minimaxh3_int8.safetensors",
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+   ],
+   "preferredBase": "sample_full_minimaxh3.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "negative": "unverified",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_cartoon_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "sample_mix_krea2_int8.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "cartoonword"
+   ],
+   "sampler": "euler",
+   "scheduler": "beta",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.66,
+   "negative": null,
+   "loraStrength": "unverified",
+   "style": "anime",
+   "verified": false
+  },
+  "sample_speech_minimaxh3.safetensors": {
+   "role": "lora",
+   "family": "minimax-h3",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "steps": "made up for the tests",
+    "aspect": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "cfg",
+    "width",
+    "height",
+    "negative",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_full_minimaxh3.safetensors",
+    "sample_big_minimaxh3_int8.safetensors",
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+   ],
+   "preferredBase": "sample_full_minimaxh3.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": 30,
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.57,
+   "negative": "unverified",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_paint_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "preferredBase": "creator examples ran on Krea 2 Turbo",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "width": "made up for the tests",
+    "height": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "loraStrength": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "krea2_turbo_fp8_scaled.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [
+    "samplepaint, paint style"
+   ],
+   "sampler": "euler",
+   "scheduler": "simple",
+   "steps": 8,
+   "cfg": 1,
+   "width": 1024,
+   "height": 1536,
+   "aspect": 0.67,
+   "negative": null,
+   "loraStrength": 0.9,
+   "loraStrengthRange": [
+    0.8,
+    1
+   ],
+   "style": "anime",
+   "verified": true,
+   "promptPrefix": "samplepaint, paint style"
+  },
+  "sample_base_illustrious.safetensors": {
+   "role": "base",
+   "family": "illustrious",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "width": "made up for the tests",
+    "height": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [],
+   "loader": "CheckpointLoaderSimple",
+   "textEncoder": "built-in",
+   "vae": "built-in",
+   "triggerWords": [],
+   "sampler": "euler",
+   "scheduler": "normal",
+   "steps": 30,
+   "cfg": 5,
+   "width": 832,
+   "height": 1216,
+   "aspect": 0.68,
+   "negative": "blurry, low quality",
+   "style": "anime",
+   "verified": true
+  },
+  "sample_faceswap_minimaxh3.safetensors": {
+   "role": "lora",
+   "family": "minimax-h3",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height",
+    "negative",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_full_minimaxh3.safetensors",
+    "sample_big_minimaxh3_int8.safetensors",
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+   ],
+   "preferredBase": "sample_full_minimaxh3.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "clipType": "minimax"
+   },
+   "vae": "minimax_h3_video_vae_fp16.safetensors",
+   "triggerWords": [
+    "faceswapword"
+   ],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "negative": "unverified",
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  },
+  "sample_turbo_anima.safetensors": {
+   "role": "lora",
+   "family": "anima",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "loraStrength": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height",
+    "negative"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "sample_base_anima.safetensors"
+   ],
+   "preferredBase": "sample_base_anima.safetensors",
+   "textEncoder": {
+    "name": "qwen_3_06b_base.safetensors",
+    "clipType": "stable_diffusion"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [],
+   "sampler": "er_sde",
+   "scheduler": "beta",
+   "steps": 16,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.68,
+   "negative": "unverified",
+   "loraStrength": 1,
+   "style": "anime",
+   "verified": false
+  },
+  "sample_base_krea2_fp8.safetensors": {
+   "role": "base",
+   "family": "krea2",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "sampler",
+    "scheduler",
+    "steps",
+    "cfg",
+    "width",
+    "height"
+   ],
+   "loader": "UNETLoader",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [],
+   "sampler": "unverified",
+   "scheduler": "unverified",
+   "steps": "unverified",
+   "cfg": "unverified",
+   "width": "unverified",
+   "height": "unverified",
+   "negative": null,
+   "style": "photo",
+   "verified": false
+  },
+  "sample_base_anima.safetensors": {
+   "role": "base",
+   "family": "anima",
+   "sources": {
+    "loader": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "scheduler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests",
+    "style": "made up for the tests"
+   },
+   "unverified": [
+    "width",
+    "height"
+   ],
+   "loader": "UNETLoader",
+   "textEncoder": {
+    "name": "qwen_3_06b_base.safetensors",
+    "clipType": "stable_diffusion"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [],
+   "sampler": "er_sde",
+   "scheduler": "simple",
+   "steps": 30,
+   "cfg": 4,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.78,
+   "negative": "blurry, low quality",
+   "style": "anime",
+   "verified": false
+  },
+  "sample_fashion_krea2.safetensors": {
+   "role": "lora",
+   "family": "krea2",
+   "sources": {
+    "compatibleBases": "made up for the tests",
+    "textEncoder": "made up for the tests",
+    "vae": "made up for the tests",
+    "triggerWords": "made up for the tests",
+    "sampler": "made up for the tests",
+    "steps": "made up for the tests",
+    "cfg": "made up for the tests",
+    "aspect": "made up for the tests",
+    "negative": "made up for the tests"
+   },
+   "unverified": [
+    "scheduler",
+    "width",
+    "height",
+    "loraStrength"
+   ],
+   "loraLoader": "LoraLoaderModelOnly",
+   "compatibleBases": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "sample_mix_krea2_int8.safetensors",
+    "sample_base_krea2_fp8.safetensors"
+   ],
+   "preferredBase": "sample_mix_krea2_int8.safetensors",
+   "textEncoder": {
+    "name": "qwen3vl_4b_fp8_scaled.safetensors",
+    "clipType": "krea2"
+   },
+   "vae": "qwen_image_vae.safetensors",
+   "triggerWords": [],
+   "sampler": "euler",
+   "scheduler": "unverified",
+   "steps": 8,
+   "cfg": 1,
+   "width": "unverified",
+   "height": "unverified",
+   "aspect": 0.57,
+   "negative": null,
+   "loraStrength": "unverified",
+   "style": null,
+   "verified": false
+  }
+ },
+ "show": {
+  "sample_pov_minimaxh3.safetensors": {
+   "label": "MiniMax H3 · sample camera add-on",
+   "line": "Shoots from the viewer's own eyes. Use the word smpov.",
+   "section": "Motion and camera add-ons"
+  }
+ },
+ "route": {
+  "sample_edit_ltx25.safetensors": {
+   "partOf": "Sample swap",
+   "blocker": "Part of the sample swap. No LimeSauce page runs it yet."
+  }
+ },
+ "effects": {
+  "first-person-h3": {
+   "model": "sample_pov_minimaxh3.safetensors",
+   "previewRecordId": "civitai:1111111111111111111111111111111111111111111111111111111111111111:101:2222222222222222222222222222222222222222222222222222222222222222",
+   "defaultPrompt": "smpov, walking through a warm room at night",
+   "tips": "Keep the word smpov in the prompt."
+  },
+  "genjitsu": {
+   "model": "sample_realistic_sd15.safetensors",
+   "previewRecordId": "civitai:3333333333333333333333333333333333333333333333333333333333333333:102:4444444444444444444444444444444444444444444444444444444444444444"
+  },
+  "natural-speech-h3": {
+   "model": "sample_speech_minimaxh3.safetensors"
+  }
+ },
+ "stills": [
+  "sample_realistic_sd15.safetensors"
+ ],
+ "motionRepair": "sample_motion_repair_minimaxh3.safetensors",
+ "chatModel": "sample-chat-27b"
+}

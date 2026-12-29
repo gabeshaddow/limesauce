@@ -1,0 +1,14 @@
+mission_control_downloads:
+  base_path: {MODELS_ROOT}
+  checkpoints: .
+  loras: .
+  diffusion_models: .
+# Expose the Qwen-Image-2.1 diffusers tree's text encoder + VAE so ComfyUI's
+# CLIPLoader / VAELoader can load them (the transformer is already exposed via
+# diffusion_models above). Required for the first-frame edit.
+# Pre-change backup: scratch/comfy-model-paths.yaml.bak-*.
+qwen_image_2_1:
+  text_encoders: |
+    {MODELS_ROOT}/Models/Qwen-Image-2.1/text_encoder
+  vae: |
+    {MODELS_ROOT}/Models/Qwen-Image-2.1/vae

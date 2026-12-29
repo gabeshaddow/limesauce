@@ -1,0 +1,9 @@
+{
+ "about": "One rule set for the Create prompt linter, read by prompt-lint.cjs (main) and renderer2/src/lib/promptLint.ts (Create box). The words that fight a model's look come from config/model-presets.json styleWords; this file says what overrides them. Tests: tests/prompt-lint.test.cjs and renderer2/tests/promptLint.test.ts run the same cases in tests/fixtures/prompt-lint-cases.json.",
+ "negationScopes": ["avoid", "negative prompt", "negative", "exclude", "do not include", "don't include", "never include", "not wanted", "nothing like"],
+ "negationCues": ["no", "not", "without", "never", "avoid", "avoiding", "non", "anti", "instead of", "rather than", "free of", "minus", "zero", "don't", "do not"],
+ "intent": {
+  "drawn": ["illustrated", "illustration", "anime", "anime-style", "anime style", "manga", "lo-fi", "lofi", "lo fi", "painted", "painting", "paint", "watercolor", "watercolour", "gouache", "oil painting", "artwork", "cartoon", "toon", "cel shading", "cel-shaded", "comic", "drawing", "drawn", "hand-drawn", "sketch", "2d", "digital art", "pixel art", "ghibli", "stylized", "stylised", "chibi", "vector art", "ink"],
+  "photo": ["photo", "photograph", "photography", "photorealistic", "photo-realistic", "photorealism", "raw photo", "dslr", "hyperrealistic", "realistic", "real life", "live action"]
+ }
+}

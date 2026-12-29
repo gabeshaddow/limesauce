@@ -1,0 +1,71 @@
+[
+  {
+    "id": "scrapling",
+    "label": "Web page to text",
+    "repo": "D4Vinci/Scrapling",
+    "path": "{AGENT_APPS}/Scrapling",
+    "type": "cli",
+    "url": null,
+    "port": null,
+    "description": "Opens a web page and gives you just its words.",
+    "blocker": "Works on ordinary pages. A page that only shows its text inside a full browser, or that blocks automated readers, is not supported yet."
+  },
+  {
+    "id": "openshorts",
+    "label": "OpenShorts",
+    "repo": "mutonby/openshorts",
+    "path": "{AGENT_APPS}/openshorts",
+    "type": "local-web",
+    "url": "http://127.0.0.1:18745/#app",
+    "port": 18745,
+    "description": "Finds the best moments in a long video and cuts them into short clips. It runs on your own PC.",
+    "blocker": "OpenShorts is not running. Start it on this PC, then try again.",
+    "models": [
+      "yolov8n.pt"
+    ]
+  },
+  {
+    "id": "youtube-pipeline",
+    "label": "Voice and caption engine",
+    "repo": "gustav0thethird/youtube-pipeline",
+    "path": "{AGENT_APPS}/youtube-pipeline",
+    "type": "cli",
+    "url": null,
+    "port": null,
+    "description": "Reads a script out loud and writes captions for it, all on your own PC.",
+    "blocker": "The voice and caption engine has no page of its own. Open YouTube, then Captions."
+  },
+  {
+    "id": "ai-thumbnail-pro",
+    "label": "Thumbnail: title text",
+    "repo": "ulnit/ai-thumbnail-pro",
+    "path": "{AGENT_APPS}/ai-thumbnail-pro",
+    "type": "cli",
+    "url": null,
+    "port": null,
+    "description": "Type a title and get a picture with big, bold words. It runs on your own PC.",
+    "blocker": null
+  },
+  {
+    "id": "thumbgen-ais",
+    "label": "Thumbnail: with your face",
+    "repo": "jordicor/youtube_thumbnail_generator_with_AIs",
+    "path": "{AGENT_APPS}/youtube_thumbnail_generator_with_AIs",
+    "type": "repository",
+    "url": null,
+    "port": null,
+    "description": "Finds the best picture of your face in a video and puts your title on it.",
+    "blocker": null
+  },
+  {
+    "id": "postiz",
+    "label": "Postiz",
+    "repo": "gitroomhq/postiz-app",
+    "path": null,
+    "type": "local-web",
+    "url": "http://localhost:4007/",
+    "port": 4007,
+    "description": "A free program that sends your posts to your social accounts. Your sign-ins stay inside it.",
+    "blocker": "Postiz is not running. Start it on this PC, then try again. If it is new here, make your Postiz account and connect your channels first."
+  }
+]

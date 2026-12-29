@@ -1,0 +1,324 @@
+{
+  "_about": "Creative Studio Effects tab templates. Each one is a saved recipe over an engine local-models.cjs already runs. engine: image | h3 | wan | wan22-animate (anything else is shown but blocked). model: exact catalog filename, official models only. find: the kind of model an effect wants instead (words in the name or title, addOn, style; says = what a card asks for when there is none); a person's own model-presets.json can name the exact file by effect id. inputs: prompt | image | video | audio (required); optional: inputs the form offers but does not require. previewRecordId: civitai:<model file sha256>:<versionId>:<media content sha256>, one verified creator example for this preset's own model, shown when you have no run of your own yet. exampleGlob: newest match is the card example, else the newest successful Studio run with the same model and the same kind of inputs; {COMFY_OUTPUT} is the ComfyUI output folder. Validated against the live catalog at load (studio-cards.cjs validatePresets).",
+  "_photoLooks": "Shown first in Effects. Each one changes one photo with Qwen-Image 2.1 (studio-cards.cjs photoLooks). instruction is tested wording and is sent as written. titleText is the part of it the Title box replaces. preview is a real result in config/look-previews, made from before.jpg, a made-up person.",
+  "photoLooks": [
+    {
+      "id": "look-toy-figure",
+      "name": "Toy in a box",
+      "description": "You as a small collectible figure, still in its box on a desk.",
+      "instruction": "Turn the person into a small collectible toy figure standing inside a clear plastic and cardboard toy box on a desk. Glossy painted plastic, visible joints, small accessories beside it in the box. Keep the same person, face, hair and expression.",
+      "preview": "toy-figure.jpg"
+    },
+    {
+      "id": "look-building-blocks",
+      "name": "Building blocks",
+      "description": "You as a little building block figure with a printed face.",
+      "instruction": "Turn the person into a small building block toy minifigure with a cylinder head, printed face, claw hands and blocky legs, standing on a plastic studded base, toy photography, close up. Keep the same hair color, outfit colors and expression.",
+      "tips": "It may drop what the person is holding."
+    },
+    {
+      "id": "look-cartoon-3d",
+      "name": "3D cartoon",
+      "description": "You as a character in a 3D animated family film.",
+      "instruction": "Remake the whole picture as a frame from a 3D computer animated family film. The person becomes a fully computer generated cartoon character: oversized head, large round eyes, small simplified nose, smooth stylized skin without pores, chunky sculpted curls and simplified clothes. The street becomes a stylized colorful 3D animated set with soft global light. Nothing in the picture looks like a photograph. Keep the pose, outfit colors, beard and smile recognizable.",
+      "preview": "cartoon-3d.jpg"
+    },
+    {
+      "id": "look-clay",
+      "name": "Clay film",
+      "description": "You and the whole scene, made of clay by hand.",
+      "instruction": "Remake the whole picture as a handmade stop motion clay film. Everything is made of plasticine: the person, clothes, cup, street, cars and buildings. Thick rounded shapes, simple bead eyes, chunky rolled clay curls, visible thumbprints and small dents, miniature set with soft studio light. Nothing in the picture looks like a photograph. Keep the pose, outfit colors, beard and smile recognizable.",
+      "preview": "clay.jpg"
+    },
+    {
+      "id": "look-anime",
+      "name": "Anime",
+      "description": "Your photo redrawn as a hand painted anime film frame.",
+      "instruction": "Redraw the picture as a hand painted Japanese anime film frame with clean line art, soft cel shading and a painted background. Keep the same person, face, hair and expression.",
+      "preview": "anime.jpg"
+    },
+    {
+      "id": "look-comic",
+      "name": "Comic book",
+      "description": "Your photo redrawn as a comic panel with thick ink lines and flat color.",
+      "instruction": "Redraw the whole picture as a bold comic book panel: thick black ink outlines, flat bright colors, halftone dots in the shadows and dramatic lighting. No speech bubbles and no text. Keep the same person, hair, pose and expression.",
+      "preview": "comic.jpg"
+    },
+    {
+      "id": "look-movie-poster",
+      "name": "Movie poster",
+      "description": "You as the hero of a dramatic movie poster, with a title of your choice.",
+      "instruction": "Turn the picture into a dramatic movie poster. The person is the hero, large in the frame, strong rim light, moody painted sky, smoke, and the title \"THE LAST LIGHT\" in big letters at the bottom. Keep the same person, face, hair and expression.",
+      "preview": "movie-poster.jpg",
+      "titleText": "THE LAST LIGHT"
+    },
+    {
+      "id": "look-flash-photo",
+      "name": "90s flash photo",
+      "description": "Your photo as if taken at night on a disposable camera.",
+      "instruction": "Make it look like a 1990s disposable camera photo taken at night: harsh direct flash on the person, background falling into darkness, warm faded colors with a slight green cast, heavy film grain, soft focus and dark corners. No text, numbers or date stamp anywhere. Keep the same person, face, hair and expression.",
+      "preview": "flash-photo.jpg"
+    },
+    {
+      "id": "look-instant-photo",
+      "name": "Instant photo",
+      "description": "Your photo as a white bordered instant print on a wooden table.",
+      "instruction": "Make it a real instant photo print with a thick white border, wider at the bottom, lying on a wooden table. The photo has soft faded colors, low contrast and a gentle light leak. Keep the same person, face, hair and expression.",
+      "preview": "instant-photo.jpg"
+    }
+  ],
+  "presets": [
+    {
+      "id": "motion-swap",
+      "name": "Motion Swap",
+      "category": "Swap and replace",
+      "description": "Put the person from your photo into a video: they copy its exact motion, framing and background.",
+      "engine": "wan22-animate",
+      "model": "wan2.2_animate_14B_bf16.safetensors",
+      "inputs": [
+        "video",
+        "image"
+      ],
+      "optional": [
+        "prompt"
+      ],
+      "inputLabels": {
+        "video": "Source video (the motion to copy)",
+        "image": "Photo of the new person"
+      },
+      "defaultPrompt": "The person from the reference photo performs the exact motion of the source video. Keep the background, lighting, camera and timing of the source video.",
+      "settings": {
+        "aspectRatio": "9:16",
+        "duration": 5
+      },
+      "exampleGlob": [],
+      "tips": "Use a clear, front-facing photo and a source clip with one person. Runs at 384px on this card and takes a long time (14B model)."
+    },
+    {
+      "id": "genjutsu-local",
+      "name": "Genjutsu: your scene, new characters",
+      "category": "Swap and replace",
+      "description": "Keep your scene, camera and sound, and swap the person in it for the character in your photo. Local version of the Genjutsu workflow.",
+      "engine": "wan22-animate",
+      "model": "wan2.2_animate_14B_bf16.safetensors",
+      "inputs": [
+        "video",
+        "image"
+      ],
+      "optional": [
+        "prompt"
+      ],
+      "inputLabels": {
+        "video": "Your scene (clip with one person)",
+        "image": "Photo of the new character"
+      },
+      "defaultPrompt": "Replace the entire original person, including face, hair, clothing and body, with the character from the reference image. Keep the scene, background, lighting, camera path, framing, motion, timing and lip movement exactly as in the source video.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "exampleGlob": [],
+      "tips": "Runs Wan 2.2 Animate character replacement on this PC instead of the paid Enhancor Seedance step, and keeps the clip's original audio. No depth or SAM prep needed: the engine finds the person itself. One centered person works best. Long render (14B model)."
+    },
+    {
+      "id": "character-swap-h3",
+      "name": "Character Swap H3",
+      "category": "Swap and replace",
+      "description": "Swap the whole character in a clip for the person in your reference image, keeping pose and camera.",
+      "engine": "h3",
+      "model": "h3_character_swap_pro4500_1000.safetensors",
+      "makerExample": "minimax-h3-ref2va",
+      "inputs": [
+        "video",
+        "image"
+      ],
+      "optional": [
+        "prompt"
+      ],
+      "inputLabels": {
+        "video": "Source video",
+        "image": "Replacement character"
+      },
+      "defaultPrompt": "Replace the person in the video with the person from the reference image. Keep the original pose, motion, timing, camera path, framing, lighting and background exactly as in the source. The replacement keeps natural skin texture and a consistent identity across all frames. No new people, no text, no logos. Use <Video 1> as the source motion and scene; use <Picture 1> as the replacement character identity.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "exampleGlob": [
+        "{COMFY_OUTPUT}/swap_*.mp4"
+      ],
+      "tips": "Works best with one person in frame."
+    },
+    {
+      "id": "face-swap-h3",
+      "name": "Face Swap H3",
+      "category": "Swap and replace",
+      "description": "Change only the face in a video to the face from your photo; body, motion and scene stay.",
+      "engine": "h3",
+      "find": {
+        "addOn": true,
+        "words": "face[\\s_-]?swap",
+        "says": "a face swap add-on for MiniMax H3. Look for one in Models"
+      },
+      "inputs": [
+        "video",
+        "image"
+      ],
+      "optional": [
+        "prompt"
+      ],
+      "inputLabels": {
+        "video": "Video with the face to change",
+        "image": "Photo of the new face"
+      },
+      "defaultPrompt": "Replace the face of the person in <Video 1> with the face from <Picture 1>. Keep expression, head motion, hair, body, lighting and background unchanged.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "exampleGlob": [],
+      "tips": "Use a sharp, well-lit face photo."
+    },
+    {
+      "id": "genjitsu",
+      "name": "Real-life Remake",
+      "category": "Make image",
+      "description": "Turn an anime frame, illustration or drawing into a photoreal still with the same pose and layout.",
+      "engine": "image",
+      "find": {
+        "addOn": false,
+        "style": "photo",
+        "words": "realis|realvis|photo|juggernaut",
+        "says": "a realistic picture model (SD 1.5 or SDXL). Look for one in Models"
+      },
+      "inputs": [
+        "image"
+      ],
+      "optional": [
+        "prompt"
+      ],
+      "inputLabels": {
+        "image": "Drawing, anime frame or illustration"
+      },
+      "defaultPrompt": "RAW photo of a real person, photorealistic, natural skin texture with pores, real hair, real fabric, real-world lighting, 35mm photograph, sharp focus, same pose, outfit colors and composition as the reference",
+      "settings": {
+        "aspectRatio": "1:1"
+      },
+      "exampleGlob": [],
+      "tips": "Uses a realistic model on your image at 0.55 strength, so layout stays and the look becomes real. Still images only; a clip version needs a realism video model."
+    },
+    {
+      "id": "fireplace-loop",
+      "name": "Fireplace Ambience Loop",
+      "category": "Make video",
+      "description": "Bring a cozy room still to life: locked camera, only fire, rain, candles and steam move.",
+      "engine": "h3",
+      "model": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "find": {
+        "addOn": true,
+        "words": "motion[\\s_-]*(repair|fix|continuity)"
+      },
+      "inputs": [
+        "image"
+      ],
+      "optional": [
+        "prompt"
+      ],
+      "inputLabels": {
+        "image": "Room still with a fireplace"
+      },
+      "defaultPrompt": "Animate the supplied image as a calm ambience scene. Preserve its exact composition, crop, visual style, textures, architecture, and object positions. Lock the camera throughout. Solid objects stay stationary. Animate only the existing fireplace, rain on existing windows, candle flames, subtle localized light variation, and a barely visible wisp above existing coffee. Fire forms in small independent tongues between and behind logs, curls slowly, tapers, fades, and reforms elsewhere. Keep logs, embers, room geometry, exposure and flame size consistent. Rain moves slowly down glass; city buildings remain still. No added people, cats, traffic, text or logos. Create a 15-second candidate suitable for a seamless loop; the join must be checked after export.",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 15
+      },
+      "exampleGlob": [
+        "{COMFY_OUTPUT}/fireplace/*.mp4"
+      ],
+      "tips": "Uses a reusable prompt written for jazz ambience scenes. A motion repair add-on is used when one is on this PC: it keeps the flames from jittering. The photo is a reference image, not a locked first frame, so check the loop join after export."
+    },
+    {
+      "id": "first-person-h3",
+      "name": "First-person camera move",
+      "category": "Motion and camera",
+      "description": "Shoot the scene from the viewer's own eyes: a handheld first-person (POV) camera.",
+      "engine": "h3",
+      "model": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "find": {
+        "addOn": true,
+        "words": "(^|[^a-z])pov([^a-z]|$)|first[\\s_-]?person"
+      },
+      "inputs": [
+        "prompt"
+      ],
+      "optional": [
+        "image"
+      ],
+      "inputLabels": {
+        "image": "Optional reference (scene or person)"
+      },
+      "defaultPrompt": "first-person perspective pov video, walking slowly through a warm lamp-lit apartment at night, hands visible at the bottom of frame, natural handheld sway",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "exampleGlob": [],
+      "tips": "A first-person add-on is used when one is on this PC. Say where the person walks and what the hands do."
+    },
+    {
+      "id": "natural-speech-h3",
+      "name": "Natural talking face",
+      "category": "Motion and camera",
+      "description": "Make a person on camera talk with natural lip, jaw and face movement instead of stiff mouthing.",
+      "engine": "h3",
+      "model": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "find": {
+        "addOn": true,
+        "words": "speech|talking|lip[\\s_-]?sync"
+      },
+      "inputs": [
+        "prompt"
+      ],
+      "optional": [
+        "image"
+      ],
+      "inputLabels": {
+        "image": "Optional photo of the speaker"
+      },
+      "defaultPrompt": "close-up of a person speaking calmly to camera, natural lip and jaw movement, subtle blinks and eyebrow motion, soft window light, static camera",
+      "settings": {
+        "aspectRatio": "9:16",
+        "duration": 5
+      },
+      "exampleGlob": [],
+      "tips": "Works best for one face, close-up."
+    },
+    {
+      "id": "nostalgic-cinema-h3",
+      "name": "Old film look",
+      "category": "Style",
+      "description": "Give a video the feel of an old film: warm grade, soft grain and vintage cinema framing.",
+      "engine": "h3",
+      "model": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "find": {
+        "addOn": true,
+        "words": "retro|nostalgi|vintage|old[\\s_-]?film"
+      },
+      "inputs": [
+        "prompt"
+      ],
+      "optional": [
+        "image"
+      ],
+      "defaultPrompt": "nostalgic old film look, a couple dancing slowly in a dim jazz bar, warm tungsten light, soft film grain, gentle camera drift",
+      "settings": {
+        "aspectRatio": "16:9",
+        "duration": 5
+      },
+      "exampleGlob": [
+        "{COMFY_OUTPUT}/retro/*.mp4"
+      ],
+      "tips": "An old film add-on is used when one is on this PC."
+    }
+  ]
+}

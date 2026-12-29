@@ -1,0 +1,6 @@
+[
+ {"src":"installer/sidebar.html","w":164,"h":314,"wait":900,"outs":[{"file":"installer/sidebar.png","w":164,"h":314}]},
+ {"src":"installer/header.html","w":150,"h":57,"wait":900,"outs":[{"file":"installer/header.png","w":150,"h":57}]},
+ {"src":"banner/banner.html","w":1280,"h":640,"wait":900,"outs":[{"file":"banner/readme-banner.png","w":1280,"h":640}]},
+ {"src":"splash/splash.html","w":800,"h":500,"wait":1300,"outs":[{"file":"splash/splash-frame.png","w":800,"h":500}]}
+]

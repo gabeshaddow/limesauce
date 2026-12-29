@@ -1,0 +1,227 @@
+{
+  "name": "command-center-route-aliases",
+  "version": 1,
+  "railMax": 8,
+  "destinations": [
+    { "id": "home", "label": "Home", "hint": "Ask for anything, or pick up where you left off.", "sections": [] },
+    {
+      "id": "create",
+      "label": "Create",
+      "hint": "Pick what you want to make.",
+      "sections": ["clips", "editor", "broll", "upscale", "lyrics"]
+    },
+    {
+      "id": "higgsfield",
+      "label": "Figgsfield",
+      "hint": "Make pictures and videos.",
+      "sections": []
+    },
+    { "id": "music", "label": "Music", "hint": "Make songs and sounds.", "sections": [] },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "hint": "Small helpers for your files and links.",
+      "sections": ["post"]
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "hint": "Everything you made or saved.",
+      "sections": ["outputs", "projects", "models", "knowledge", "kits"]
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "hint": "Find out what to make next.",
+      "sections": ["outliers", "trends", "competitors", "ideas", "scripts", "captions", "helpers", "channels", "seo", "rank", "comments", "coach"]
+    },
+    {
+      "id": "control",
+      "label": "Activity",
+      "hint": "What is running, and what waits for you.",
+      "sections": ["activity", "needs", "schedule", "health"]
+    }
+  ],
+  "legacyRailIds": [
+    "home",
+    "projects",
+    "studio",
+    "clips",
+    "upscale",
+    "editor",
+    "post",
+    "studioiq",
+    "fleet",
+    "money",
+    "opportunities",
+    "memory",
+    "tools",
+    "models",
+    "kits",
+    "music",
+    "faceless"
+  ],
+  "aliases": {
+    "home": { "destination": "home" },
+    "create": {
+      "destination": "create",
+      "tabs": {
+        "music": { "destination": "music" },
+        "tools": { "destination": "tools" },
+        "faceless": { "destination": "create" },
+        "cinematics": { "destination": "create" }
+      }
+    },
+    "library": { "destination": "library", "tabs": { "post": { "destination": "tools", "section": "post" } } },
+    "youtube": {
+      "destination": "youtube",
+      "tabs": {
+        "overview": { "destination": "youtube" },
+        "keywords": { "destination": "youtube" },
+        "tools": { "destination": "youtube", "section": "helpers" },
+        "channel": { "destination": "youtube", "section": "channels" },
+        "ranks": { "destination": "youtube", "section": "rank" }
+      }
+    },
+    "projects": { "destination": "library", "section": "projects" },
+    "control": { "destination": "control" },
+
+    "studio": {
+      "destination": "higgsfield",
+      "tabs": {
+        "create": { "destination": "higgsfield" },
+        "assets": { "destination": "library", "section": "outputs" },
+        "effects": { "destination": "higgsfield" },
+        "shots": { "destination": "higgsfield" },
+        "jobs": { "destination": "higgsfield" },
+        "models": { "destination": "library", "section": "models" },
+        "files": { "destination": "library", "section": "knowledge" },
+        "notes": { "destination": "library", "section": "knowledge" }
+      }
+    },
+    "clips": { "destination": "create", "section": "clips" },
+    "cinematics": { "destination": "create" },
+    "upscale": { "destination": "create", "section": "upscale" },
+    "editor": { "destination": "create", "section": "editor" },
+    "lyrics": { "destination": "create", "section": "lyrics" },
+    "music": { "destination": "music" },
+    "freevideo": { "destination": "higgsfield" },
+    "easyvideo": { "destination": "higgsfield" },
+    "faceless": { "destination": "create" },
+    "broll": { "destination": "create", "section": "broll" },
+    "tools": { "destination": "tools" },
+
+    "outputs": { "destination": "library", "section": "outputs" },
+    "models": { "destination": "library", "section": "models" },
+    "memory": { "destination": "library", "section": "knowledge" },
+    "kits": { "destination": "library", "section": "kits" },
+
+    "studioiq": {
+      "destination": "youtube",
+      "tabs": {
+        "keywords": { "destination": "youtube" },
+        "ideas": { "destination": "youtube", "section": "ideas" },
+        "outliers": { "destination": "youtube", "section": "outliers" },
+        "trends": { "destination": "youtube", "section": "trends" },
+        "competitors": { "destination": "youtube", "section": "competitors" },
+        "channels": { "destination": "youtube", "section": "channels" },
+        "seo": { "destination": "youtube", "section": "seo" },
+        "rank": { "destination": "youtube", "section": "rank" },
+        "comments": { "destination": "youtube", "section": "comments" },
+        "scripts": { "destination": "youtube", "section": "scripts" },
+        "captions": { "destination": "youtube", "section": "captions" },
+        "coach": { "destination": "youtube", "section": "coach" },
+        "tools": { "destination": "youtube", "section": "helpers" },
+        "channel": { "destination": "youtube", "section": "channels" },
+        "ranks": { "destination": "youtube", "section": "rank" }
+      }
+    },
+
+    "post": { "destination": "tools", "section": "post" },
+    "money": { "destination": "library", "section": "projects" },
+    "opportunities": { "destination": "library", "section": "projects" },
+    "xport": { "destination": "music" },
+
+    "fleet": { "destination": "control" },
+    "agents": { "destination": "control" },
+    "activity": { "destination": "control", "section": "activity" },
+    "needs": { "destination": "control", "section": "needs" },
+    "integrations": { "destination": "control", "section": "health" },
+    "health": { "destination": "control", "section": "health" },
+    "automations": { "destination": "control", "section": "schedule" },
+    "schedule": { "destination": "control", "section": "schedule" },
+
+    "knowledge": { "destination": "library", "section": "knowledge" },
+    "outliers": { "destination": "youtube", "section": "outliers" },
+    "trends": { "destination": "youtube", "section": "trends" },
+    "competitors": { "destination": "youtube", "section": "competitors" },
+    "ideas": { "destination": "youtube", "section": "ideas" },
+    "scripts": { "destination": "youtube", "section": "scripts" },
+    "captions": { "destination": "youtube", "section": "captions" },
+    "helpers": { "destination": "youtube", "section": "helpers" },
+    "channels": { "destination": "youtube", "section": "channels" },
+    "seo": { "destination": "youtube", "section": "seo" },
+    "rank": { "destination": "youtube", "section": "rank" },
+    "comments": { "destination": "youtube", "section": "comments" },
+    "coach": { "destination": "youtube", "section": "coach" },
+
+    "higgsfield": { "destination": "higgsfield" },
+    "figgsfield": { "destination": "higgsfield" },
+    "creative-studio": { "destination": "higgsfield" },
+    "mission": { "destination": "home", "hidden": true }
+  },
+  "places": {
+    "home": { "keywords": "chat prompt today next accounts" },
+    "create": { "keywords": "make video recipes do it all for me new start template templates" },
+    "higgsfield": { "keywords": "higgsfield image video generate composer effects shots text to video picture photo pictures ai art draw animate style lora draw thumbnail" },
+    "music": { "keywords": "song cover lyrics audio track sound effects beat instrumental sing" },
+    "tools": { "keywords": "downloader gif shrink prompt library apps convert" },
+    "library": { "keywords": "files models notes kits people my stuff my things your things collection downloads folder" },
+    "youtube": { "keywords": "keywords search ideas research niche overview best ideas what to make next studio iq" },
+    "control": { "keywords": "control activity jobs queue running agents system this pc" },
+
+    "clips": { "label": "Clips", "hint": "Cut a long video into short ones.", "keywords": "shorts vertical captions cut moments reels tiktok subtitles podcast long video clipper remove logo watermark words my looks saved look follow face" },
+    "editor": { "label": "Editor", "hint": "Cut and join your videos.", "keywords": "timeline trim split cut text captions music export video editor join crop cut video merge subtitles add text" },
+    "broll": { "label": "Free clips and photos", "hint": "Find free videos and photos to use.", "keywords": "b-roll broll b roll stock footage photos free video pexels" },
+    "upscale": { "label": "Make it sharper", "hint": "Make a picture or video clearer and bigger.", "keywords": "upscale upscaler sharper sharpen bigger 4k enhance resize larger quality hd blurry clearer resolution" },
+    "lyrics": { "label": "Lyric videos", "hint": "Put moving words on your song.", "keywords": "lyrics lyric video song captions karaoke subtitles template words on screen" },
+
+    "outputs": { "label": "My stuff", "hint": "Everything you made, in one place.", "keywords": "outputs output my stuff files gallery renders made finished my videos my pictures history" },
+    "models": { "label": "Models", "hint": "The brains that make your pictures and sounds.", "keywords": "checkpoints add-ons civitai download get models lora loras style styles look checkpoint" },
+    "knowledge": { "label": "Notes", "hint": "Read your notes and ask them questions.", "keywords": "knowledge notes obsidian vault memory ask my brain chat" },
+    "kits": { "label": "People", "hint": "A singer, a client or a channel you make things for.", "keywords": "kits kit person people client singer channel face voice brand presets avatar logo character" },
+
+    "outliers": { "label": "Breakout videos", "hint": "Videos that did much better than normal.", "keywords": "outliers viral breaking out hits" },
+    "ideas": { "label": "Idea list", "hint": "Every video idea you have, in one list.", "keywords": "ideas what to make next saved liked" },
+    "helpers": { "label": "Title and tag tools", "hint": "Get titles and tags, and check your video.", "keywords": "tools title lab tag suggest translate check upload thumbnail words embed browser add-on season" },
+    "coach": { "label": "Ask the coach", "hint": "Ask anything about your channel.", "keywords": "coach advice question help grow" },
+    "channels": { "label": "My channels", "hint": "See how your channel is doing.", "keywords": "audit subscribers views analytics" },
+    "competitors": { "label": "Competitors", "hint": "See what works for other channels.", "keywords": "rivals channels compare" },
+    "comments": { "label": "Comments", "hint": "Read and sort comments on your videos.", "keywords": "reply replies drafts answer audience" },
+    "rank": { "label": "Search rank", "hint": "See where your videos show up in search.", "keywords": "rank tracker position ranking search" },
+    "scripts": { "label": "Scripts", "hint": "Write and keep video scripts.", "keywords": "outline hook write" },
+    "seo": { "label": "Fix my videos", "hint": "See which videos need a better title or tags.", "keywords": "video seo title tags description score" },
+    "captions": { "label": "Captions and titles", "hint": "Get the words of a video, and a title.", "keywords": "srt subtitles title description tags caption transcript transcribe" },
+    "trends": { "label": "Trends", "hint": "See what is rising on YouTube.", "keywords": "trending rising popular" },
+
+    "projects": { "label": "Projects", "hint": "One song or video, from idea to finished.", "keywords": "release song series timeline next step" },
+
+    "activity": { "label": "Running", "hint": "What is being made now, and what is done.", "keywords": "activity jobs queue running cancel" },
+    "needs": { "label": "Waiting for you", "hint": "Things that need your OK.", "keywords": "needs me need review approve inbox" },
+    "schedule": { "label": "Agents", "hint": "Helpers that do jobs for you.", "keywords": "agents and schedule scheduled jobs run now pause" },
+    "health": { "label": "Is it working?", "hint": "See if everything works, and fix it.", "keywords": "health working check services gpu disk usage restart integrations fix slow broken not working update updates computer" },
+
+    "post": { "label": "Schedule post", "hint": "Get your posts ready and pick a time.", "keywords": "post delivery accounts schedule drafts publish upload tiktok instagram youtube shorts caption" },
+    "quick-songs": { "label": "Quick song", "of": "music", "route": "music?tab=quick", "hint": "A full song in about a minute.", "keywords": "quick songs fast song ace-step" },
+    "sound-effects": { "label": "Sound effects", "of": "music", "route": "music?tab=sfx", "hint": "A few words become a sound, like rain or footsteps.", "keywords": "sfx sound effect noise rain foley" },
+    "xport-studio": { "label": "Xport Studio", "of": "music", "route": "music?tab=xport", "hint": "Xport's free music tools.", "keywords": "xport voice stems vocals tools" },
+    "text-to-video": { "label": "Text to video", "of": "higgsfield", "route": "higgsfield?tab=textvideo", "hint": "Say what happens and get a short video.", "keywords": "easy video make a video words to video minimax freevideo picture to video" },
+    "effects": { "label": "Effects", "of": "higgsfield", "route": "higgsfield?tab=effects", "hint": "Ready-made looks for your photo or video.", "keywords": "photo looks toy cartoon clay anime comic poster" },
+    "describe": { "label": "Describe", "of": "higgsfield", "route": "higgsfield?tab=shots", "hint": "Turn a picture into words.", "keywords": "describe picture prompt from picture shots" },
+    "history": { "label": "History", "of": "higgsfield", "route": "higgsfield?tab=jobs", "hint": "Everything you made here before.", "keywords": "studio jobs and history runs failed" }
+  },
+  "recordPrefixes": {
+    "project": { "destination": "library" }
+  },
+  "fallback": { "destination": "home" }
+}

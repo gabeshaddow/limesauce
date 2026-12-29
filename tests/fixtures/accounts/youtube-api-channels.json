@@ -1,0 +1,3 @@
+{ "kind": "youtube#channelListResponse", "pageInfo": { "totalResults": 1, "resultsPerPage": 5 },
+  "items": [ { "kind": "youtube#channel", "id": "UCexampleexampleexample0", "snippet": { "title": "Example Maker", "customUrl": "@examplemaker", "thumbnails": { "default": { "url": "https://yt3.ggpht.com/example=s88-c-k-c0x00ffffff-no-rj" }, "medium": { "url": "https://yt3.ggpht.com/example=s240-c-k-c0x00ffffff-no-rj" } } },
+    "statistics": { "viewCount": "1234567", "subscriberCount": "8230", "hiddenSubscriberCount": false, "videoCount": "142" } } ] }

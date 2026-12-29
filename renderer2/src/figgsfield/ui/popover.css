@@ -1,0 +1,31 @@
+/* Windows over the prompt bar. usePopover sets where: --fg-pop-x from the left of the bar's column, --fg-pop-y from its bottom. */
+.fg-popover {
+  --fg-pop-w: 216px;
+  /* What is left of the window above the trigger. */
+  --fg-pop-room: max(160px, 100vh - 190px - var(--fg-pop-y, 120px) - 32px);
+  position: absolute;
+  bottom: calc(var(--fg-pop-y, 120px) + 8px);
+  left: max(0px, min(var(--fg-pop-x, 0px), 100% - var(--fg-pop-w)));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--fg-pop-w), 100%);
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-elevated);
+  box-shadow: var(--fg-lip), var(--shadow-dialog);
+  transform-origin: left bottom;
+  animation: fg-popover-in 220ms var(--ease-out) both;
+}
+@keyframes fg-popover-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
+.fg-popover--list { padding: 12px 8px 8px; max-height: min(56vh, 452px, var(--fg-pop-room)); }
+.fg-popover--list :is(.fg-field-head, .fg-field-hint) { padding: 0 8px; }
+.fg-popover--slider { --fg-pop-w: 268px; padding: 16px; overflow-y: auto; max-height: min(50vh, 420px, var(--fg-pop-room)); }
+.fg-popover--wide { --fg-pop-w: 560px; max-height: min(64vh, 540px, var(--fg-pop-room)); }
+/* The two big ones stand in the middle of the page and may be wider than the bar. Each says its own width. */
+.fg-popover--stage { left: 50%; translate: -50% 0; transform-origin: center bottom; }
+@media (max-width: 640px) {
+  .fg-popover:not(.fg-popover--stage) { left: 0; width: 100%; }
+  .fg-popover--wide { max-height: min(58vh, 460px, var(--fg-pop-room)); }
+}

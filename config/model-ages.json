@@ -1,0 +1,402 @@
+{
+  "_about": "How old each family of picture and video models is, and how it does against other models you can run at home. Read by renderer2/src/lib/modelAge.ts. standing: top, good, older or unknown. bases: the base names Civitai and the catalog use, matched exactly. files: how a file with no base name is recognised. official: the start of the file names of the family itself; anything else is a version somebody built on it. within: a special kind of that other family. released is a day, or a month when the day is not known. When you check the ratings again, change checkedOn too.",
+  "checkedOn": "2026-12-27",
+  "families": [
+    {
+      "id": "qwen-image",
+      "name": "Qwen-Image 2.1",
+      "makes": "image",
+      "released": "2026-09-20",
+      "standing": "top",
+      "why": "On the Arena board, where people vote for the better picture, it is first among models you can download. Another test puts it third. It can also change a picture you already have.",
+      "newer": "Qwen-Image-2.1-Turbo, a faster version (Oct 2026)",
+      "bases": [
+        "Qwen 2.1",
+        "Qwen Image 2.1"
+      ],
+      "files": "(^|[^a-z0-9])qwen[-_. ]*(image)?[-_. ]*2[-_. ]?1(?![0-9])",
+      "official": "qwen[-_ ]image[-_ ]2[._]?1",
+      "sources": [
+        "https://raw.githubusercontent.com/QwenLM/Qwen-Image-2.1/main/README.md",
+        "https://www.marktechpost.com/2026/09/21/alibaba-qwen-releases-qwen-image-2-1/",
+        "https://pinggy.io/blog/best_free_open_source_ai_image_generators_to_self_host/",
+        "https://arena.ai/leaderboard/image/text-to-image",
+        "https://artificialanalysis.ai/image/leaderboard/text-to-image/open-weights"
+      ]
+    },
+    {
+      "id": "qwen-image-1",
+      "name": "Qwen-Image (first version)",
+      "makes": "image",
+      "released": "2025-08-04",
+      "standing": "older",
+      "why": "Newer versions have replaced it. One test puts it 21st out of 24 models you can download.",
+      "newer": "Qwen-Image 2.1 (Sep 2026)",
+      "bases": [],
+      "files": "^qwen[-_]image([-_](bf16|fp16|fp8|int8|nf4|e4m3fn|scaled))*\\.(safetensors|gguf)$",
+      "official": "qwen[-_]image",
+      "sources": [
+        "https://raw.githubusercontent.com/QwenLM/Qwen-Image/main/README.md",
+        "https://huggingface.co/Qwen/Qwen-Image",
+        "https://artificialanalysis.ai/image/leaderboard/text-to-image/open-weights"
+      ]
+    },
+    {
+      "id": "krea2",
+      "name": "Krea 2",
+      "makes": "image",
+      "released": "2026-06-22",
+      "standing": "good",
+      "why": "Still a solid picture model, but newer ones beat it. On the Arena board, where people vote for the better picture, Krea 2 Turbo has 1115 points and Qwen-Image 2.1 has 1227.",
+      "bases": [
+        "Krea 2",
+        "Krea 2 Turbo"
+      ],
+      "files": "(^|[^a-z0-9])krea[-_. ]?2(?![0-9])",
+      "official": "krea[-_]?2([-_](turbo|raw))?",
+      "sources": [
+        "https://www.krea.ai/blog/k2-open-source",
+        "https://venturebeat.com/technology/enterprise-grade-ai-image-generation-in-2-seconds-is-here-krea-2-raw-and-turbo-available-as-open-weights-under-custom-license",
+        "https://huggingface.co/krea/Krea-2-Turbo",
+        "https://arena.ai/leaderboard/image/text-to-image"
+      ]
+    },
+    {
+      "id": "zimage",
+      "name": "Z-Image",
+      "makes": "image",
+      "released": "2026-01-27",
+      "standing": "good",
+      "why": "You can still use it, but it is no longer near the front. Its faster sister was the top model you could download in December 2025 and is now 19th out of 24. This one is not on that list.",
+      "bases": [
+        "ZImageBase",
+        "Z-Image Base"
+      ],
+      "files": "(^|[^a-z0-9])z[-_ ]?image[-_ ]?base|^z[-_]image([-_](bf16|fp16|fp8|int8))*\\.",
+      "official": "z[-_]?image([-_]base)?",
+      "sources": [
+        "https://raw.githubusercontent.com/Tongyi-MAI/Z-Image/main/README.md",
+        "https://comfyui-wiki.com/en/news/2026-01-28-alibaba-z-image-base-release",
+        "https://gigazine.net/gsc_news/en/20260128-z-image-image-generation-ai/",
+        "https://artificialanalysis.ai/image/leaderboard/text-to-image/open-weights"
+      ]
+    },
+    {
+      "id": "anima",
+      "name": "Anima",
+      "makes": "image",
+      "released": "2026-05-14",
+      "standing": "good",
+      "only": "anime",
+      "why": "For anime and drawings only. It is the newest anime model this app knows and it still gets updates, but the guides we read do not put it above NoobAI or Illustrious.",
+      "newer": "Anima-Turbo v1.2b, a faster version of the same model (Dec 2026)",
+      "bases": [
+        "Anima",
+        "Anima Turbo"
+      ],
+      "files": "(^|[^a-z])anima([^a-z]|$)",
+      "official": "anima([-_]base)?([-_]v?1([._]0)?)?",
+      "sources": [
+        "https://huggingface.co/circlestone-labs/Anima/commits/main",
+        "https://www.gigazine.net/gsc_news/en/20260515-anima-image-generation-ai/",
+        "https://insiderllm.com/guides/best-anime-stylized-checkpoints-local-image-generation/",
+        "https://localaimaster.com/blog/best-local-anime-image-model",
+        "https://airmore.ai/ai-review/local-anime-ai-image-models-comparison",
+        "https://lilting.ch/en/articles/wai-anima-anima-ecosystem-evolution"
+      ]
+    },
+    {
+      "id": "illustrious",
+      "name": "Illustrious XL",
+      "makes": "image",
+      "released": "2024-09",
+      "standing": "good",
+      "only": "anime",
+      "why": "For anime and drawings only. It is built on a model from 2023, but guides from August to December 2026 still recommend it because people made so many versions and styles for it.",
+      "newer": "Illustrious XL v2.0 (Apr 2025)",
+      "bases": [
+        "Illustrious"
+      ],
+      "files": "(^|[^a-z])illustrious",
+      "official": "illustrious[-_ ]?xl[-_ ]?(early[-_ ]release[-_ ]?)?v0([._]?1)?",
+      "sources": [
+        "https://civitai.com/models/795765",
+        "https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0",
+        "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0",
+        "https://localaimaster.com/blog/best-local-anime-image-model",
+        "https://airmore.ai/ai-review/local-anime-ai-image-models-comparison",
+        "https://insiderllm.com/guides/best-anime-stylized-checkpoints-local-image-generation/"
+      ]
+    },
+    {
+      "id": "noobai",
+      "name": "NoobAI-XL",
+      "makes": "image",
+      "released": "2024-11-03",
+      "standing": "good",
+      "only": "anime",
+      "why": "For anime only. A guide from December 2026 calls it the best anime model of its kind, but it is a finished model from 2024 and gets no more updates.",
+      "newer": "NoobAI-XL V-Pred 1.0, its last version (Dec 2024)",
+      "bases": [
+        "NoobAI"
+      ],
+      "files": "(^|[^a-z])noob[-_ ]?ai",
+      "official": "noobai[-_ ]?xl[-_ ]?v?1[._]0",
+      "sources": [
+        "https://civitai.com/models/833294",
+        "https://huggingface.co/Laxhar/noobai-XL-1.0",
+        "https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0",
+        "https://insiderllm.com/guides/best-anime-stylized-checkpoints-local-image-generation/",
+        "https://localaimaster.com/blog/best-local-anime-image-model"
+      ]
+    },
+    {
+      "id": "pony",
+      "name": "Pony Diffusion V6 XL",
+      "makes": "image",
+      "released": "2024-01",
+      "standing": "older",
+      "why": "It led anime and cartoon pictures through most of 2024 and now ranks behind NoobAI. It is still worth using for cartoon and furry art, and many add-ons exist for it.",
+      "newer": "Pony V7 (Oct 2025). Add-ons for V6 do not work with it",
+      "bases": [
+        "Pony"
+      ],
+      "files": "(^|[^a-z])pony[-_ ]?(diffusion)?[-_ ]?v6",
+      "official": "pony[-_ ]?diffusion[-_ ]?v6[-_ ]?xl([-_]v6startwiththisone)?",
+      "sources": [
+        "https://civitai.com/models/257749/pony-diffusion-v6-xl",
+        "https://huggingface.co/purplesmartai/pony-v7-base",
+        "https://insiderllm.com/guides/best-anime-stylized-checkpoints-local-image-generation/",
+        "https://airmore.ai/ai-review/local-anime-ai-image-models-comparison"
+      ]
+    },
+    {
+      "id": "sdxl",
+      "name": "Stable Diffusion XL",
+      "makes": "image",
+      "released": "2023-07-26",
+      "standing": "older",
+      "why": "It is from 2023 and is not on the current list of models you can download. Most people use the newer versions others built on it.",
+      "newer": "Stable Diffusion 3.5 (Oct 2024)",
+      "bases": [
+        "SDXL 1.0",
+        "SDXL 1.0 LCM",
+        "SDXL Lightning",
+        "SDXL Hyper",
+        "SDXL Turbo"
+      ],
+      "files": "(^|[^a-z0-9])sd[-_ ]?xl([^a-z0-9]|$)",
+      "official": "sd[-_]?xl[-_]base[-_]1[._]0",
+      "sources": [
+        "https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement",
+        "https://en.wikipedia.org/wiki/Stable_Diffusion",
+        "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+        "https://artificialanalysis.ai/image/leaderboard/text-to-image/open-weights"
+      ]
+    },
+    {
+      "id": "sd15",
+      "name": "Stable Diffusion 1.5",
+      "makes": "image",
+      "released": "2022-10-20",
+      "standing": "older",
+      "why": "It is the oldest kind here, over four years old. Its good side is that it is small and runs on weak graphics cards.",
+      "newer": "Stable Diffusion XL (Jul 2023)",
+      "bases": [
+        "SD 1.5",
+        "SD 1.5 LCM",
+        "SD 1.5 Hyper"
+      ],
+      "files": "(^|[^a-z0-9])(sd[-_ ]?1[-_. ]?5|v1[-_]5)(?![0-9])",
+      "official": "v1[-_]5[-_]pruned([-_]emaonly)?",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stable_Diffusion",
+        "https://aiwiki.ai/wiki/stable_diffusion_1_5",
+        "https://www.qbitai.com/2022/10/38780.html",
+        "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
+      ]
+    },
+    {
+      "id": "minimax-h3",
+      "name": "MiniMax H3",
+      "makes": "video",
+      "released": "2026-08-03",
+      "standing": "top",
+      "why": "Two big public boards both put it first among video models you can download.",
+      "bases": [
+        "MiniMax H3"
+      ],
+      "files": "(^|[^a-z0-9])(minimax[-_ ]?)?h3(?![a-z0-9]|[-_ ]?image)",
+      "official": "minimax[-_]?h3([-_](ref2va|fl2va))?",
+      "sources": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3/commits/main",
+        "https://rits.shanghai.nyu.edu/ai/minimax-ships-h3-weights-with-the-us-and-eu-excluded/",
+        "https://arena.ai/leaderboard/image-to-video",
+        "https://artificialanalysis.ai/video/leaderboard/text-to-video?open-weights=true",
+        "https://pinggy.io/blog/best_video_generation_ai_models/"
+      ]
+    },
+    {
+      "id": "vdn-minimax-h3",
+      "name": "OpenVDN",
+      "makes": "video",
+      "released": "2026-09-06",
+      "standing": "unknown",
+      "within": "minimax-h3",
+      "why": "It is a faster version of MiniMax H3. Only its own makers say it looks almost the same, and we found no other test.",
+      "bases": [],
+      "files": "(^|[^a-z0-9])vdn[-_ ]?(minimax[-_ ]?)?h3",
+      "official": "vdn[-_ ]?(minimax[-_ ]?)?h3",
+      "sources": [
+        "https://raw.githubusercontent.com/OpenVDN/vdn-minimax-h3/main/README.md",
+        "https://huggingface.co/OpenVDN/vdn-minimax-h3",
+        "https://aiweekly.co/alerts/openvdns-vdn-minimax-h3-generates-144s-of-768p-in-1123s",
+        "https://studio.aifilms.ai/blog/freevideo-minimax-h3-pika-h3-flex-open-source-video"
+      ]
+    },
+    {
+      "id": "ltx-2.5",
+      "name": "LTX 2.5",
+      "makes": "video",
+      "released": "2026-08-11",
+      "standing": "good",
+      "why": "It is the best video model you can download that is not built on MiniMax H3, and it makes sound too. It scores far below H3: about 933 points against 1162.",
+      "bases": [
+        "LTXV 2.5",
+        "LTX 2.5",
+        "LTX 2.5 (filename)"
+      ],
+      "files": "(^|[^a-z0-9])ltxv?[-_ ]?2[-_. ]?5(?![0-9])",
+      "official": "ltx[-_]2[._]5([-_]22b)?",
+      "sources": [
+        "https://raw.githubusercontent.com/Lightricks/LTX-Video/main/README.md",
+        "https://venturebeat.com/technology/ltx-2-5-can-generate-a-10-second-ai-video-from-an-image-in-just-6-8-seconds-on-nvidia-superchips-and-its-open-weights",
+        "https://artificialanalysis.ai/video/leaderboard/text-to-video?open-weights=true",
+        "https://magichour.ai/blog/best-open-source-ai-video-generation-models",
+        "https://insiderllm.com/guides/local-ai-video-generation/"
+      ]
+    },
+    {
+      "id": "ltx-video",
+      "name": "LTX-Video",
+      "makes": "video",
+      "released": "2024-11-21",
+      "standing": "older",
+      "why": "Its own makers say LTX 2.5 replaces it.",
+      "newer": "LTX 2.5 (Aug 2026)",
+      "bases": [
+        "LTXV"
+      ],
+      "files": "(^|[^a-z0-9])ltx[-_ ]?v(ideo)?[-_ ].*0[._]9",
+      "official": "ltx[-_]video[-_]2b[-_]v0[._]9",
+      "sources": [
+        "https://raw.githubusercontent.com/Lightricks/LTX-Video/main/README.md",
+        "https://itsfoss.com/news/open-source-ai-video-lightricks/",
+        "https://en.wikipedia.org/wiki/LTX_(text-to-video_model)"
+      ]
+    },
+    {
+      "id": "wan-2.2",
+      "name": "Wan 2.2",
+      "makes": "video",
+      "released": "2025-07-28",
+      "standing": "good",
+      "why": "It is over a year old and behind the leaders. It is still the newest normal Wan model you can download, and a guide from December 2026 recommends it first for home PCs.",
+      "bases": [
+        "Wan Video 2.2 I2V-A14B",
+        "Wan Video 2.2 T2V-A14B",
+        "Wan Video 2.2 TI2V-5B",
+        "Wan 2.2"
+      ],
+      "files": "(^|[^a-z])wan[-_. ]*(video)?[-_. ]*2[-_. ]?2(?![0-9])",
+      "official": "wan2[._]2[-_](i2v|t2v|ti2v)([-_](high|low)[-_]noise)?([-_]a?(14b|5b))?",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2",
+        "https://www.alibabacloud.com/en/press-room/alibaba-releases-wan2-2-to-uplift-cinematic",
+        "https://insiderllm.com/guides/local-ai-video-generation/",
+        "https://pinggy.io/blog/best_video_generation_ai_models/",
+        "https://huggingface.co/Wan-AI"
+      ]
+    },
+    {
+      "id": "wan-2.2-animate",
+      "name": "Wan 2.2 Animate",
+      "makes": "video",
+      "released": "2025-09-19",
+      "standing": "good",
+      "within": "wan-2.2",
+      "why": "It still does the job. Newer models, Wan-Animate-2 and SCAIL 2, beat it in tests run by the people who made them.",
+      "newer": "Wan-Animate-2 (Aug 2026)",
+      "bases": [],
+      "files": "(^|[^a-z])wan.*animate(?![a-z])",
+      "official": "wan2[._]2[-_]animate([-_]14b)?",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2",
+        "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/commits/main",
+        "https://pandaily.com/tongyi-wan-animate-2-character-animation-open-source-aug2026",
+        "https://arxiv.org/abs/2608.06009",
+        "https://arxiv.org/html/2606.10804"
+      ]
+    },
+    {
+      "id": "scail-2",
+      "name": "SCAIL 2",
+      "makes": "video",
+      "released": "2026-06-09",
+      "standing": "top",
+      "only": "moving a character",
+      "within": "wan-2.1",
+      "why": "Only for moving or swapping a character. It is one of the two newest strong models for that. A comparison from August 2026 found no winner between it and Wan-Animate-2.",
+      "bases": [],
+      "files": "(^|[^a-z0-9])scail[-_ ]?2(?![0-9])",
+      "official": "wan2[._]1([-_]14b)?[-_]scail[-_]2",
+      "sources": [
+        "https://github.com/zai-org/SCAIL-2",
+        "https://huggingface.co/zai-org/SCAIL-2/commits/main",
+        "https://www.seedance.tv/blog/wan-animate-2-vs-scail-2",
+        "https://arxiv.org/html/2606.10804"
+      ]
+    },
+    {
+      "id": "wan-2.1-vace",
+      "name": "Wan 2.1 VACE",
+      "makes": "video",
+      "released": "2025-05-14",
+      "standing": "older",
+      "within": "wan-2.1",
+      "why": "It is from before Wan 2.2. Newer models copy movement better in a test by the makers of SCAIL 2.",
+      "newer": "Wan 2.2 (Jul 2025), but it cannot do every job this one does",
+      "bases": [],
+      "files": "(^|[^a-z])vace([^a-z]|$)",
+      "official": "wan2[._]1[-_]vace([-_](14b|1[._]3b))?",
+      "sources": [
+        "https://github.com/ali-vilab/VACE",
+        "https://github.com/Wan-Video/Wan2.1",
+        "https://arxiv.org/html/2606.10804"
+      ]
+    },
+    {
+      "id": "wan-2.1",
+      "name": "Wan 2.1",
+      "makes": "video",
+      "released": "2025-02-25",
+      "standing": "older",
+      "why": "Wan 2.2 replaced it five months later.",
+      "newer": "Wan 2.2 (Jul 2025)",
+      "bases": [
+        "Wan Video 1.3B t2v",
+        "Wan Video 14B t2v",
+        "Wan Video 14B i2v 480p",
+        "Wan Video 14B i2v 720p",
+        "Wan 2.1"
+      ],
+      "files": "(^|[^a-z])wan[-_. ]*(video)?[-_. ]*2[-_. ]?1(?![0-9])",
+      "official": "wan2[._]1[-_](i2v|t2v)([-_](480p|720p))?([-_](14b|1[._]3b))?",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.1",
+        "https://home.alibabagroup.com/document-1831486012178563072",
+        "https://insiderllm.com/guides/local-ai-video-generation/"
+      ]
+    }
+  ]
+}

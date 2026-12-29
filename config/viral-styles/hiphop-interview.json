@@ -1,0 +1,155 @@
+{
+ "id": "hiphop-interview",
+ "name": "Hip hop interview",
+ "genre": "hiphop",
+ "accounts": [],
+ "description": "Gritty grade, bold capital captions, a bass hit on the key lines, quick jump cuts and a hard punch-in on the punchline.",
+ "render": {
+  "pacing": {
+   "maxGap": 0.25,
+   "keepGap": 0.1,
+   "pad": 0.05,
+   "fillers": true
+  },
+  "hook": {
+   "coldOpen": true,
+   "title": true,
+   "titleSeconds": 2,
+   "maxLeadIn": 0.15,
+   "minGain": 12
+  },
+  "emphasis": {
+   "per10s": 1.8,
+   "minGap": 1.6
+  },
+  "zooms": {
+   "mode": "emphasis",
+   "scales": [
+    1.07,
+    1.12
+   ],
+   "hold": 0.9,
+   "ease": 0,
+   "minGap": 1.8,
+   "maxPer10s": 2
+  },
+  "captions": {
+   "style": "pop",
+   "font": "Anton",
+   "size": 0.058,
+   "wordsPerLine": 2,
+   "positionPct": 62,
+   "uppercase": true,
+   "color": "#FFFFFF",
+   "highlight": "#FFE600",
+   "emphasisColor": "#FF3B3B",
+   "emphasisScale": 125,
+   "stroke": 9,
+   "shadow": 3,
+   "profanity": true
+  },
+  "sfx": {
+   "onCuts": "whoosh",
+   "onZoom": null,
+   "onEmphasis": "bassdrop",
+   "per10s": 0.8,
+   "minGap": 1.5,
+   "gainDb": -10
+  },
+  "music": {
+   "bed": false
+  },
+  "loudness": {
+   "I": -14,
+   "TP": -1.5
+  },
+  "ending": {
+   "type": "loop"
+  },
+  "finish": {
+   "look": "gritty",
+   "sharpen": true,
+   "fps": 30,
+   "crf": 17
+  },
+  "broll": {
+   "enabled": false
+  }
+ },
+ "version": 1,
+ "targets": {
+  "firstWordAt": {
+   "lo": 0,
+   "hi": 0.062,
+   "median": 0
+  },
+  "hookSeconds": {
+   "lo": 2.1,
+   "hi": 10.45,
+   "median": 5
+  },
+  "cutsPer10s": {
+   "lo": 1.87,
+   "hi": 10.701,
+   "median": 4.7
+  },
+  "maxPause": {
+   "lo": 1.468,
+   "hi": 6.727,
+   "median": 2.92
+  },
+  "wpm": {
+   "lo": 97.8,
+   "hi": 209.3,
+   "median": 125.5
+  },
+  "punchInsPer10s": {
+   "lo": 0.351,
+   "hi": 7.99,
+   "median": 2.03
+  },
+  "captions.wordsOnScreen": {
+   "lo": 1,
+   "hi": 2.2,
+   "median": 2
+  },
+  "captions.positionPct": {
+   "lo": 25.9,
+   "hi": 81.3,
+   "median": 66
+  },
+  "captions.coverage": {
+   "lo": 0.198,
+   "hi": 0.671,
+   "median": 0.475
+  },
+  "sfxPer10s": {
+   "skip": true,
+   "why": "Not scored: on a hand check of 35 detected hits in the reference set (15 from the old rule, 20 from a YAMNet classifier) the hits were speech onsets, cuts and ambience bursts, not added effects, so the measured rate is not a real target (PHASE-CLIPS-VIRAL-EDIT.md, follow-up 2026-10-19).",
+   "lo": 0,
+   "hi": 1.246,
+   "median": 0.03
+  },
+  "lufs": {
+   "lo": -15,
+   "hi": -13,
+   "median": -14,
+   "note": "platform spec (YouTube, TikTok, Reels normalise near -14 LUFS)"
+  },
+  "truePeak": {
+   "hi": -1,
+   "note": "platform spec"
+  },
+  "duration": {
+   "lo": 22.27,
+   "hi": 179.15,
+   "median": 59.05
+  }
+ },
+ "targetOverrides": {},
+ "measured": {
+  "clips": 10,
+  "channels": 5,
+  "medianLufs": -14.5
+ }
+}

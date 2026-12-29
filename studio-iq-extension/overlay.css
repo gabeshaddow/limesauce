@@ -1,0 +1,11 @@
+.siq-panel { margin: 12px 0; padding: 12px 14px; border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; background: rgba(15, 18, 24, 0.92); color: #e6e8ee; font: 13px/1.4 system-ui, sans-serif; }
+.siq-head { margin-bottom: 8px; } .siq-head b { color: #22d3ee; }
+.siq-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.siq-stat { padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; }
+.siq-label { font-size: 11px; color: #8a90a0; } .siq-value { font-size: 15px; font-weight: 600; }
+.siq-faint { color: #8a90a0; font-size: 12px; } .siq-ok { color: #4ade80; } .siq-warn { color: #fbbf24; } .siq-bad { color: #f87171; }
+.siq-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.siq-tag { font-size: 11px; padding: 1px 6px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 6px; color: #c8ccd6; }
+.siq-btn { margin-left: 6px; font: 12px system-ui; padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(34, 211, 238, 0.5); background: transparent; color: #22d3ee; cursor: pointer; }
+.siq-badge { display: inline-block; margin-top: 4px; font: 11px system-ui; padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(34, 211, 238, 0.5); color: #0e7490; background: rgba(34, 211, 238, 0.08); }
+@media (prefers-reduced-motion: reduce) { .siq-panel, .siq-badge { transition: none; } }

@@ -1,0 +1,5 @@
+Order Number,Created At,Status,Customer Email,Product Name,Variant Name,Subtotal,Total,Refunded Amount
+1001,2026-10-02 14:03:00,paid,a@example.com,Xport Studio,Founding 100 Lifetime,399.00,399.00,0
+1002,2026-10-04 09:11:00,paid,b@example.com,Xport Studio,Pro,79.00,79.00,0
+1003,2026-10-06 18:40:00,refunded,c@example.com,Xport Studio,Pro,79.00,79.00,79.00
+1004,2026-10-07 10:00:00,pending,d@example.com,Xport Studio,Pro,79.00,79.00,0

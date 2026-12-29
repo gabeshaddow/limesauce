@@ -1,0 +1,13 @@
+{
+  "about": "Shared by the Figgsfield page (renderer2/src/figgsfield/core) and the chat (chat-tools.cjs), so both send the same thing.",
+  "seamlessLoop": "Seamless loop: the video must loop perfectly with no visible seam. The final frame must be identical to the opening frame (same composition, framing, camera position, lighting and overall brightness), so the clip plays on repeat and the end returns exactly to the start.",
+  "shapes": {
+    "image": ["1:1", "4:3", "3:4", "16:9", "9:16", "2:3", "3:2"],
+    "video": ["16:9", "9:16", "1:1"]
+  },
+  "seconds": {
+    "h3": { "min": 5, "max": 15, "default": 5 },
+    "wan": { "min": 3, "max": 8, "default": 5 },
+    "photo": { "min": 3, "max": 5, "default": 5 }
+  }
+}

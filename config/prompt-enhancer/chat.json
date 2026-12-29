@@ -1,0 +1,35 @@
+{
+  "id": "chat",
+  "label": "Chat or research",
+  "group": "Chat",
+  "order": 40,
+  "hint": "A clear question with context and the answer shape",
+  "detect": [
+    "what",
+    "why",
+    "how",
+    "research",
+    "explain",
+    "compare",
+    "find out",
+    "should i",
+    "ideas"
+  ],
+  "family": [],
+  "send": [
+    "brain",
+    "agents"
+  ],
+  "vault": [
+    {
+      "note": "writing-style",
+      "maxChars": 300
+    }
+  ],
+  "maxChars": 900,
+  "instructions": "Target: a question for an assistant or a research agent. Rewrite it so it states the goal, the context that matters, constraints, and the shape of the answer wanted (list, table, steps, length).",
+  "rules": [
+    "Keep it one paragraph plus at most 3 bullet constraints.",
+    "Ask for sources when facts are needed."
+  ]
+}

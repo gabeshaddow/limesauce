@@ -1,0 +1,58 @@
+/* Music > Songs: layout only. Colours, type, buttons, inputs, tabs and cards come from the app's own
+   tokens and shared classes (tokens.css, index.css), so Music reads as the rest of LimeSauce in both themes. */
+.mus { height: 100%; overflow-y: auto; scrollbar-gutter: stable; position: relative; z-index: 10; }
+.mus-inner { width: 100%; max-width: 1280px; margin: 0; padding: var(--space-6) var(--space-6) var(--space-12); display: flex; flex-direction: column; gap: var(--space-4); }
+.mus-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+@media (min-width: 1280px) { .mus-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.mus-col { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.mus-card { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); }
+.mus-labelrow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.mus-opt { font-weight: 400; color: var(--color-faint); }
+.mus-help { display: block; font-size: var(--text-caption); color: var(--color-faint); line-height: var(--text-caption--line-height); }
+.mus-input { width: 100%; padding-top: var(--space-2); padding-bottom: var(--space-2); line-height: 1.5; resize: vertical; }
+select.mus-input { resize: none; }
+.mus-input--score { font-family: var(--font-mono); font-size: var(--text-caption); line-height: var(--text-caption--line-height); white-space: pre; }
+.mus-check { display: flex; align-items: flex-start; gap: var(--space-3); padding: 8px var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-bg); cursor: pointer; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-ink); transition: border-color var(--duration-fast) var(--ease-out); }
+.mus-check:hover { border-color: var(--color-line-strong); }
+.mus-check input { margin-top: 2px; width: 16px; height: 16px; }
+.mus-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.mus-range { width: 100%; cursor: pointer; }
+.mus-plans { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.mus-more { align-self: flex-start; }
+.mus-moregrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-menu); }
+.mus-cover { display: flex; flex-direction: column; gap: var(--space-2); }
+.mus-cover-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+.mus-cover-name { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mus-note { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: color-mix(in srgb, var(--color-accent) 10%, var(--color-elevated)); border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent); font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-ink); }
+.mus-generate { min-height: var(--control-lg); }
+.mus-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.mus-score { display: flex; flex-direction: column; gap: var(--space-2); }
+.mus-meta { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); }
+.mus-progress { display: flex; flex-direction: column; gap: var(--space-2); }
+.mus-progress-track { position: relative; height: 6px; border-radius: var(--radius-pill); background: var(--color-elevated); overflow: hidden; }
+.mus-progress-fill { height: 100%; border-radius: var(--radius-pill); background: var(--action-fill); transition: width .3s var(--ease-out); }
+/* No step known yet: a piece of a third runs through the bar. */
+.mus-progress-fill--indeterminate { width: 33.3%; animation: mus-run 1300ms ease-in-out infinite; }
+@keyframes mus-run { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.mus-progress-text { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); font-variant-numeric: tabular-nums; }
+.mus-error { padding: 8px var(--space-3); border-radius: var(--radius-control); border: 1px solid color-mix(in srgb, var(--color-bad) 45%, transparent); background: color-mix(in srgb, var(--color-bad) 8%, var(--color-surface)); color: var(--color-ink); font-size: var(--text-caption); line-height: var(--text-caption--line-height); }
+.mus-now-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.mus-audio { width: 100%; }
+.mus-now-wave { height: 72px; border-radius: var(--radius-control); }
+.mus-row-wave { flex: 0 0 72px; width: 72px; height: 32px; border-radius: var(--radius-sm); }
+.mus-now-style { font-size: var(--text-body); color: var(--color-ink); line-height: var(--text-body--line-height); }
+.mus-history { display: flex; flex-direction: column; gap: var(--space-2); }
+.mus-empty { font-size: var(--text-body); color: var(--color-dim); line-height: var(--text-body--line-height); }
+.mus-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.mus-row-item { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-surface); }
+.mus-row-item[data-active] { border-color: color-mix(in srgb, var(--color-accent) 45%, transparent); }
+/* Playing: three bars that swing, each a little after the one before. */
+.mus-eq { display: flex; align-items: end; justify-content: center; gap: 2px; height: 14px; }
+.mus-eq i { --late: 0ms; width: 3px; height: 65%; border-radius: 1px; background: var(--color-accent); transform-origin: bottom; animation: mus-swing 450ms ease-in-out var(--late) infinite alternate; }
+.mus-eq i + i { --late: 150ms; height: 100%; }
+.mus-eq i + i + i { --late: 300ms; height: 50%; }
+@keyframes mus-swing { from { transform: scaleY(.35); } to { transform: none; } }
+.mus-row-style { flex: 1 1 140px; min-width: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mus-row-time { flex: 0 0 auto; font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-faint); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .mus-eq i, .mus-progress-fill--indeterminate { animation: none; } }
+:root[data-motion="static"] .mus-eq i, :root[data-motion="static"] .mus-progress-fill--indeterminate { animation: none; }

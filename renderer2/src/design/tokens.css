@@ -1,0 +1,197 @@
+/* LimeSauce design tokens: the single source of truth for color, type, spacing, radius, depth and motion.
+   Dark is the default; light is an intentional second theme, not an inversion. Every text/background pair
+   below is checked for WCAG AA by tests/design-tokens.test.ts. Components only use these tokens (through
+   the Tailwind names in @theme or the var() names); no other file defines raw palette values. */
+/* Geist and Geist Mono (SIL OFL 1.1, @fontsource-variable). Latin and Latin Extended only, upright only, shipped as files (not inlined). */
+@font-face { font-family: 'Geist Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Geist Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Geist Mono Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Geist Mono Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* Space Grotesk (SIL OFL 1.1, picked from Fontshare's open-source shelf, shipped via @fontsource-variable). Display voice only: titles, section heads, big numbers. */
+@font-face { font-family: 'Space Grotesk Variable'; font-style: normal; font-display: swap; font-weight: 300 700; src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk Variable'; font-style: normal; font-display: swap; font-weight: 300 700; src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@theme {
+  /* Type scale (docs/v3/DESIGN.md): also generates text-micro ... text-display utilities, each with its own line height
+     on the 4 px grid. Line heights are ratios so a bigger child inside keeps its own rhythm. */
+  --text-micro: 11px; --text-micro--line-height: calc(16 / 11);
+  --text-caption: 12px; --text-caption--line-height: calc(16 / 12);
+  --text-body: 13px; --text-body--line-height: calc(20 / 13);
+  --text-section: 15px; --text-section--line-height: calc(20 / 15);
+  --text-lead: 15px; --text-lead--line-height: calc(24 / 15);
+  --text-heading: 18px; --text-heading--line-height: calc(24 / 18);
+  --text-title: 24px; --text-title--line-height: calc(32 / 24);
+  --text-stat: 32px; --text-stat--line-height: calc(40 / 32);
+  --text-headline: 32px; --text-headline--line-height: calc(40 / 32);
+  --text-display: 40px; --text-display--line-height: calc(48 / 40);
+  --font-sans: "Geist Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Geist Variable", "Segoe UI Variable Display", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Canvas and surfaces: near-black with a hint of green, so lime reads as part of the room. */
+  --color-bg: #07090a;
+  --color-surface: #101315;
+  --color-elevated: #1a1e20;
+  --color-line: #262b2e;
+  --color-line-strong: #6a7378;
+  --color-ink: #f1f4ef;
+  --color-dim: #b5bcb6;
+  --color-faint: #959d97;
+
+  /* The one accent: lime. 500 is the fill (buttons, progress, active nav), 300 the text tint on dark. */
+  --color-accent: #b6ff3b;
+  --color-accent2: var(--color-accent);
+  --color-lime-300: #c8ff6e;
+  --color-lime-400: #b6ff3b;
+  --color-lime-500: #a3ff12;
+  --color-lime-700: #4d7c0f;
+  --color-lime-900: #1d3006;
+  --color-teal-glow: #0f766e;
+
+  /* Brand: the LimeSauce wordmark colours, from the logo. Only the logo uses these. */
+  --color-brand-lime: #b4fe02;
+  --color-brand-sauce: #f8faee;
+
+  /* Status: ok is mint (kept apart from lime), warn amber, bad red. Red is also the "something is running" dot. */
+  --color-ok: #5ee6b0;
+  --color-warn: #f6bd57;
+  --color-bad: #ff7a6b;
+  --color-live: #ff3b30;
+  --color-working: #2fe36b; /* the blinking light on a tab with work going on */
+}
+
+:root {
+  color-scheme: dark;
+
+  /* The one spacing scale (docs/v3/DESIGN.md): 2 4 8 12 16 24 32 40 48 64. */
+  --space-05: 2px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  /* One height per control size, so a field and the button beside it always match. */
+  --control-sm: 28px; --control-md: 32px; --control-lg: 40px;
+
+  /* Type scale (px). Numbers use Geist Mono with tabular figures. */
+
+  /* Corners: 4 tags, 8 controls and pictures, 12 menus and boxes inside a card, 16 cards and windows. */
+  --radius-xs: 4px; --radius-sm: 8px; --radius-control: 8px; --radius-menu: 12px; --radius-panel: 16px; --radius-card: 16px; --radius-pill: 999px;
+
+  /* Glass: a slightly lighter surface than the canvas, hairline border, faint top highlight, blur. */
+  --glass-bg: color-mix(in srgb, #15191b 72%, transparent);
+  --glass-bg-strong: color-mix(in srgb, #181c1e 88%, transparent);
+  --glass-border: rgb(255 255 255 / 0.07);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --glass-blur: 18px;
+
+  /* Depth. */
+  --shadow-sm: 0 2px 4px #0306041f;
+  --shadow-card: 0 1px 2px #03060433, 0 12px 32px #03060440;
+  --shadow-overlay: 0 8px 24px #03060438, 0 24px 64px #03060438;
+  --shadow-dialog: 0 16px 48px #03060452, 0 32px 88px #03060452;
+  --glow-lime: 0 0 0 1px color-mix(in srgb, var(--color-lime-500) 55%, transparent), 0 0 28px color-mix(in srgb, var(--color-lime-500) 22%, transparent);
+
+  /* Motion: 150 to 250 ms, ease-out. */
+  --duration-fast: 150ms; --duration-normal: 200ms; --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Primary action: lime fill, near-black ink, with a subtle top bevel (the one Y2K touch on buttons). */
+  --action-fill: var(--color-lime-500);
+  --action-hover: #b4ff45;
+  --action-ink: #0b1400;
+  --action-bevel: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(0 0 0 / 0.18);
+
+  --focus-ring: var(--color-lime-400);
+  /* Primary gloss: a glossy shine, kept to a faint top-down lift on the lime fill. */
+  --action-gloss: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%);
+  /* Pointer spotlight on cards you can click (one authored effect, see index.css). */
+  --spot: color-mix(in oklab, var(--color-lime-500) 18%, transparent);
+  --spot-edge: color-mix(in oklab, var(--color-lime-500) 45%, transparent);
+  /* Chrome (rail, header, menus) is the only glass; content cards are solid. */
+  --chrome-bg: color-mix(in srgb, #0c0f10 70%, transparent);
+  --control-border: var(--color-line-strong);
+  --control-disabled-bg: var(--color-elevated);
+  --control-disabled-ink: var(--color-dim);
+  /* Data viz (validated with the dataviz skill: one hue, monotone, light end >= 2:1 on surface). */
+  --heat-0: var(--color-elevated);
+  --heat-1: #3f6812;
+  --heat-2: #5f9618;
+  --heat-3: #8fd123;
+  --heat-4: #c8ff6e;
+  --viz-bar: var(--color-lime-500);
+  --viz-bar-dim: color-mix(in srgb, var(--color-ink) 40%, var(--color-surface));
+  --viz-track: color-mix(in srgb, var(--color-lime-500) 14%, var(--color-elevated));
+  --viz-grid: var(--color-line);
+  --gauge-from: var(--color-lime-300);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f3f5f0;
+  --color-surface: #ffffff;
+  --color-elevated: #e8ece4;
+  --color-line: #d9ded4;
+  --color-line-strong: #737c70;
+  --color-ink: #141810;
+  --color-dim: #454d42;
+  --color-faint: #5a6356;
+  /* Light mode text and accents use the deeper lime so they stay readable on white. */
+  --color-accent: #497510;
+  /* The wordmark on light: the lime darkened just enough to pass WCAG AA (5.0:1 on the page, 5.5:1 on white), Sauce near black. */
+  --color-brand-lime: #437600;
+  --color-brand-sauce: #141810;
+  /* The lime's cut edge and rind are near white; a hairline keeps its outline on a light surface. */
+  --brand-mark-edge: drop-shadow(0 0 0.6px rgb(20 40 0 / 0.55));
+  --color-ok: #17704a;
+  --color-warn: #8a5a00;
+  --color-bad: #b3261e;
+  --color-live: #d92d20;
+  --color-working: #16a34a;
+
+  --glass-bg: color-mix(in srgb, #ffffff 78%, transparent);
+  --glass-bg-strong: color-mix(in srgb, #ffffff 92%, transparent);
+  --glass-border: rgb(20 24 16 / 0.08);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
+
+  --shadow-sm: 0 2px 4px #1418100f;
+  --shadow-card: 0 1px 2px #14181012, 0 12px 32px #1418100f;
+  --shadow-overlay: 0 8px 24px #1418101a, 0 24px 64px #1418101a;
+  --shadow-dialog: 0 16px 48px #14181024, 0 32px 88px #14181024;
+  --glow-lime: 0 0 0 1px color-mix(in srgb, var(--color-lime-700) 45%, transparent), 0 0 24px color-mix(in srgb, var(--color-lime-500) 28%, transparent);
+
+  --action-fill: var(--color-lime-700);
+  --action-hover: #436c0c;
+  --action-ink: #ffffff;
+  --action-bevel: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.16);
+
+  --focus-ring: var(--color-lime-700);
+  --action-gloss: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 55%);
+  --spot: color-mix(in oklab, var(--color-lime-500) 16%, transparent);
+  --spot-edge: color-mix(in oklab, var(--color-lime-700) 45%, transparent);
+  --chrome-bg: color-mix(in srgb, #f7f9f4 74%, transparent);
+  --heat-0: var(--color-elevated);
+  --heat-1: #86bf35;
+  --heat-2: #66a116;
+  --heat-3: #4d7c0f;
+  --heat-4: #2f5208;
+  --viz-bar: var(--color-lime-700);
+  --gauge-from: #66a116;
+  --viz-bar-dim: color-mix(in srgb, var(--color-ink) 50%, var(--color-surface));
+  --viz-track: color-mix(in srgb, var(--color-lime-700) 14%, var(--color-elevated));
+}
+
+/* tweakcn / shadcn bridge: the variable names tweakcn exports, mapped onto ours, so a component or theme
+   from 21st.dev, shadcn, Magic UI, Kokonut or Aceternity drops in without restyling. */
+:root {
+  --background: var(--color-bg); --foreground: var(--color-ink);
+  --card: var(--color-surface); --card-foreground: var(--color-ink);
+  --popover: var(--color-surface); --popover-foreground: var(--color-ink);
+  --primary: var(--action-fill); --primary-foreground: var(--action-ink);
+  --secondary: var(--color-elevated); --secondary-foreground: var(--color-ink);
+  --muted: var(--color-elevated); --muted-foreground: var(--color-dim);
+  --accent: var(--color-elevated); --accent-foreground: var(--color-ink);
+  --destructive: var(--color-bad); --border: var(--color-line); --input: var(--control-border); --ring: var(--focus-ring);
+  --radius: var(--radius-control);
+  --chart-1: var(--heat-4); --chart-2: var(--heat-3); --chart-3: var(--heat-2); --chart-4: var(--heat-1); --chart-5: var(--color-faint);
+  --sidebar: var(--chrome-bg); --sidebar-foreground: var(--color-ink); --sidebar-primary: var(--action-fill); --sidebar-primary-foreground: var(--action-ink); --sidebar-border: var(--color-line); --sidebar-ring: var(--focus-ring);
+}

@@ -1,0 +1,37 @@
+{
+  "id": "yt-title",
+  "label": "YouTube title",
+  "group": "YouTube",
+  "order": 60,
+  "hint": "Mood + setting + genre + use case, 40 to 70 characters",
+  "detect": [
+    "title",
+    "youtube",
+    "yt",
+    "video title",
+    "upload"
+  ],
+  "family": [],
+  "send": [
+    "brain"
+  ],
+  "vault": [
+    {
+      "note": "*YouTube Packaging",
+      "sections": [
+        "Working approach"
+      ],
+      "maxChars": 900
+    },
+    {
+      "note": "writing-style",
+      "maxChars": 300
+    }
+  ],
+  "maxChars": 100,
+  "instructions": "Target: one YouTube title. Pattern that works for ambience channels: readable mood or setting + truthful genre + one use case, 40 to 70 characters. Use a pipe or comma to join parts.",
+  "rules": [
+    "No clickbait, no all caps, no 4K unless the input says it is 4K.",
+    "Use a month, season or place word when the input has one."
+  ]
+}

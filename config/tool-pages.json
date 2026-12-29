@@ -1,0 +1,13 @@
+{
+  "_comment": "Local apps that are really a page of LimeSauce. They are not tool cards: the Tools list and the palette leave them out, and an old link to one (#/tools?tool=<id>) opens the page named here. Their records stay (local-tools.cjs), so the page can still check and open the app.",
+  "pages": {
+    "comfy": "higgsfield",
+    "openshorts": "clips",
+    "youtube-pipeline": "youtube?tab=captions",
+    "captions": "youtube?tab=captions",
+    "postiz": "post",
+    "xport": "music",
+    "ai-thumbnail-pro": "tools?tool=thumbnail",
+    "thumbgen-ais": "tools?tool=thumbnail"
+  }
+}

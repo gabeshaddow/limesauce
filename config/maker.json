@@ -1,0 +1,16 @@
+{
+  "about": "The maker's public presence. Shown on the first-run welcome (re-openable from the profile menu > Set up LimeSauce). coffeeUrl is the coffee cup in the top bar, and x is also the follow card in Music > Xport Studio. follow is the list in Credits, beside the coffee button. taste is the prompt site the Figgsfield prompt builder comes from, with the name shown there. name, github, x and coffeeUrl are optional and only shown when set; starUrl is only shown when set — a repo must actually be public before it is linked, or the star button would 404. The funnel is always free and dismissible: no account, no payment, no paywall.",
+  "name": "",
+  "github": "gabeshaddow",
+  "starUrl": "https://github.com/gabeshaddow/limesauce",
+  "coffeeUrl": "https://buymeacoffee.com/gabeshaddow",
+  "x": "xportaudio",
+  "taste": { "name": "Gabe Shaddow", "url": "https://gabeshaddow.com/taste/" },
+  "follow": [
+    { "place": "YouTube", "handle": "@GabeShaddow", "url": "https://www.youtube.com/@GabeShaddow" },
+    { "place": "TikTok", "handle": "@booyahkawshaw", "url": "https://www.tiktok.com/@booyahkawshaw" },
+    { "place": "Instagram", "handle": "@gabeshaddow", "url": "https://www.instagram.com/gabeshaddow/" },
+    { "place": "Xport on X", "handle": "@xportaudio", "url": "https://x.com/xportaudio" },
+    { "place": "Xport on Instagram", "handle": "@xport.audio", "url": "https://www.instagram.com/xport.audio/" }
+  ]
+}

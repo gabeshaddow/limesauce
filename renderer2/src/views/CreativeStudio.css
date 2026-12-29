@@ -1,0 +1,21 @@
+/* The box the Figgsfield page lives in, behind the other tabs of Creative Studio. The page fills it and never asks for the window's height. */
+.fg-host { position: relative; height: 100%; overflow: hidden; background: var(--color-bg); }
+.fg-host > .fg-root { height: 100%; }
+
+/* Hardware bars */
+/* Tucked behind the "This PC" button in the page's top row. */
+.hw { position: relative; }
+.hw-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: 300px; padding: 16px;
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-menu);
+  background: var(--color-elevated); box-shadow: var(--shadow-overlay);
+}
+.hw-rows { display: grid; gap: 8px; }
+.hw-row { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 12px; font-size: var(--text-caption); line-height: var(--text-caption--line-height); }
+.hw-label { color: var(--color-dim); font-weight: 500; }
+.hw-track { height: 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-ink) 10%, var(--color-elevated)); overflow: hidden; }
+.hw-fill { display: block; height: 100%; border-radius: inherit; transition: width 0.6s var(--ease-out); }
+.hw-fill--warm { background: var(--color-accent); }
+.hw-fill--cool { background: color-mix(in srgb, var(--color-accent) 45%, #3fb8a0); }
+.hw-value { color: var(--color-dim); font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .hw-fill { transition: none; } }

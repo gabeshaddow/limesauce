@@ -1,0 +1,73 @@
+{
+  "_readme": "What is compiled into the JASSUB wasm files, read from the JASSUB repository at the commit that published this exact version (its lib submodules, Dockerfile and the libraries' own licence files). When jassub is updated, collect-licences.cjs stops until this file and the texts beside it match the new version.",
+  "version": "2.5.21",
+  "commit": "816f1dc536e9bface9bef82f7c214690b81aaee3",
+  "source": "https://github.com/ThaUnknown/jassub/tree/816f1dc536e9bface9bef82f7c214690b81aaee3",
+  "archive": "https://registry.npmjs.org/jassub/-/jassub-2.5.21.tgz",
+  "parts": [
+    {
+      "name": "libass",
+      "source": "https://github.com/libass/libass/tree/9898004a39f79efee6d690a5ba145a93c0b70482",
+      "licence": "ISC",
+      "text": "jassub/libass.txt"
+    },
+    {
+      "name": "FriBidi",
+      "source": "https://github.com/fribidi/fribidi/tree/68162babff4f39c4e2dc164a5e825af93bda9983",
+      "licence": "LGPL-2.1-or-later",
+      "copyright": [
+        "Copyright (C) 2004 Sharif FarsiWeb, Inc",
+        "Copyright (C) 2001, 2002, 2004, 2005 Behdad Esfahbod",
+        "Copyright (C) 1999, 2000, 2017 Dov Grobgeld"
+      ],
+      "text": "LGPL-2.1.txt"
+    },
+    {
+      "name": "FreeType",
+      "source": "https://gitlab.freedesktop.org/freetype/freetype/-/tree/0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+      "licence": "FTL (LimeSauce uses it under the FreeType License)",
+      "note": "Portions of this software are copyright The FreeType Project (https://freetype.org). All rights reserved.",
+      "text": "jassub/freetype.txt"
+    },
+    {
+      "name": "HarfBuzz",
+      "source": "https://github.com/harfbuzz/harfbuzz/tree/30485ee8c3d43c553afb9d78b9924cb71c8d2f19",
+      "licence": "MIT-Modern-Variant (Old MIT)",
+      "text": "jassub/harfbuzz.txt"
+    },
+    {
+      "name": "Brotli",
+      "source": "https://github.com/google/brotli/tree/028fb5a23661f123017c060daa546b55cf4bde29",
+      "licence": "MIT",
+      "text": "jassub/brotli.txt"
+    },
+    {
+      "name": "Emscripten",
+      "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12",
+      "licence": "MIT or NCSA",
+      "text": "jassub/emscripten.txt"
+    },
+    {
+      "name": "musl (the C library Emscripten builds in)",
+      "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12/system/lib/libc/musl",
+      "licence": "MIT",
+      "text": "jassub/musl.txt"
+    },
+    {
+      "name": "libc++ (the C++ library Emscripten builds in)",
+      "source": "https://github.com/emscripten-core/emscripten/tree/6.0.12/system/lib/libcxx",
+      "licence": "Apache-2.0 with LLVM exceptions",
+      "text": "jassub/libcxx.txt"
+    },
+    {
+      "name": "Liberation Sans (the spare caption font, default.woff2)",
+      "source": "https://github.com/liberationfonts/liberation-fonts",
+      "licence": "OFL-1.1",
+      "copyright": [
+        "Digitized data copyright (c) 2010 Google Corporation.",
+        "Copyright (c) 2012 Red Hat, Inc."
+      ],
+      "text": "OFL-1.1.txt"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "caption",
+  "label": "Social caption",
+  "group": "Social",
+  "order": 70,
+  "hint": "Hook first line, short, one call to action",
+  "detect": [
+    "caption",
+    "tiktok",
+    "instagram",
+    "reel",
+    "short",
+    "post",
+    "tweet",
+    "x post",
+    "hook"
+  ],
+  "family": [],
+  "send": [
+    "brain"
+  ],
+  "vault": [
+    {
+      "note": "writing-style",
+      "maxChars": 300
+    }
+  ],
+  "maxChars": 400,
+  "instructions": "Target: a short social caption for TikTok, Reels or Shorts. First line is a hook that works alone. Then one or two short lines. End with one call to action and 3 to 5 relevant hashtags.",
+  "rules": [
+    "Under 220 characters before the hashtags.",
+    "No fake urgency."
+  ]
+}

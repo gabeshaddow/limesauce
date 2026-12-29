@@ -1,0 +1,160 @@
+{
+ "id": "hormozi-education",
+ "name": "Clear teaching",
+ "genre": "business",
+ "accounts": [],
+ "description": "Sentence-case captions about three words at a time with a yellow keyword, a few strong punch-ins on key lines, a quiet music bed, rare sound hits and zero dead air.",
+ "render": {
+  "pacing": {
+   "maxGap": 0.22,
+   "keepGap": 0.08,
+   "pad": 0.04,
+   "fillers": true
+  },
+  "hook": {
+   "coldOpen": true,
+   "title": true,
+   "titleSeconds": 2.2,
+   "maxLeadIn": 0.1,
+   "minGain": 12
+  },
+  "emphasis": {
+   "per10s": 2.2,
+   "minGap": 1.4
+  },
+  "zooms": {
+   "mode": "emphasis",
+   "scales": [
+    1.1,
+    1.19
+   ],
+   "hold": 1.2,
+   "ease": 0,
+   "minGap": 1.6,
+   "maxPer10s": 1
+  },
+  "captions": {
+   "style": "karaoke",
+   "font": "Montserrat ExtraBold",
+   "size": 0.052,
+   "wordsPerLine": 3,
+   "positionPct": 53,
+   "uppercase": false,
+   "color": "#FFFFFF",
+   "highlight": "#FFE600",
+   "emphasisColor": "#FFE600",
+   "emphasisScale": 130,
+   "stroke": 10,
+   "shadow": 3,
+   "emoji": false,
+   "profanity": true
+  },
+  "sfx": {
+   "onCuts": null,
+   "onZoom": null,
+   "onEmphasis": "pop",
+   "per10s": 0.3,
+   "minGap": 0.9,
+   "gainDb": -9
+  },
+  "music": {
+   "bed": true,
+   "volume": 0.06,
+   "duck": true,
+   "file": ""
+  },
+  "loudness": {
+   "I": -14,
+   "TP": -1.5
+  },
+  "ending": {
+   "type": "loop"
+  },
+  "finish": {
+   "look": "clean",
+   "sharpen": true,
+   "denoise": false,
+   "fps": 30,
+   "crf": 17
+  },
+  "broll": {
+   "enabled": false
+  }
+ },
+ "version": 1,
+ "targets": {
+  "firstWordAt": {
+   "lo": 0,
+   "hi": 0.114,
+   "median": 0
+  },
+  "hookSeconds": {
+   "lo": 1.09,
+   "hi": 3.13,
+   "median": 2.45
+  },
+  "cutsPer10s": {
+   "lo": 0.324,
+   "hi": 3.521,
+   "median": 1.495
+  },
+  "maxPause": {
+   "lo": 0.578,
+   "hi": 2.203,
+   "median": 0.78
+  },
+  "wpm": {
+   "lo": 177.8,
+   "hi": 246.3,
+   "median": 220.5
+  },
+  "punchInsPer10s": {
+   "lo": 0,
+   "hi": 1.055,
+   "median": 0.255
+  },
+  "captions.wordsOnScreen": {
+   "lo": 2,
+   "hi": 5.3,
+   "median": 3
+  },
+  "captions.positionPct": {
+   "lo": 47,
+   "hi": 70.4,
+   "median": 53
+  },
+  "captions.coverage": {
+   "lo": 0.732,
+   "hi": 0.944,
+   "median": 0.83
+  },
+  "sfxPer10s": {
+   "skip": true,
+   "why": "Not scored: on a hand check of 35 detected hits in the reference set (15 from the old rule, 20 from a YAMNet classifier) the hits were speech onsets, cuts and ambience bursts, not added effects, so the measured rate is not a real target (PHASE-CLIPS-VIRAL-EDIT.md, follow-up 2026-10-19).",
+   "lo": 0,
+   "hi": 0.223,
+   "median": 0.055
+  },
+  "lufs": {
+   "lo": -15,
+   "hi": -13,
+   "median": -14,
+   "note": "platform spec (YouTube, TikTok, Reels normalise near -14 LUFS)"
+  },
+  "truePeak": {
+   "hi": -1,
+   "note": "platform spec"
+  },
+  "duration": {
+   "lo": 25.43,
+   "hi": 146.76,
+   "median": 57
+  }
+ },
+ "targetOverrides": {},
+ "measured": {
+  "clips": 10,
+  "channels": 4,
+  "medianLufs": -16.1
+ }
+}

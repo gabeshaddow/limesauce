@@ -1,0 +1,47 @@
+{
+  "id": "image-sdxl",
+  "label": "Image: SDXL",
+  "group": "Image",
+  "order": 10,
+  "hint": "Comma separated tags, weights, a negative prompt",
+  "detect": [
+    "image",
+    "photo",
+    "picture",
+    "still",
+    "portrait",
+    "poster",
+    "render",
+    "wallpaper",
+    "thumbnail background",
+    "illustration",
+    "shot of",
+    "photograph"
+  ],
+  "family": [
+    "sdxl",
+    "juggernaut",
+    "sd1.5",
+    "realistic vision"
+  ],
+  "send": [
+    "studio"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Visual constraints"
+      ],
+      "when": "fireplace|fire\\b|jazz|cozy|cabin|lounge|ambience|candle|rain",
+      "maxChars": 1100
+    }
+  ],
+  "negative": true,
+  "maxChars": 600,
+  "instructions": "Target: a Stable Diffusion XL style checkpoint. These models read short comma separated phrases best, most important first: subject, setting, lighting, lens and camera, composition, mood, quality words.",
+  "rules": [
+    "Put the subject first. 40 to 75 words. Use photographic words (35mm, f/2.8, soft window light) for real photos.",
+    "Put people, text, logos and artefacts to avoid in the negative prompt, not in the prompt."
+  ]
+}

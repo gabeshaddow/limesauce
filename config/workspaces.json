@@ -1,0 +1,44 @@
+[
+  {
+    "id": "music",
+    "label": "Music Generator",
+    "color": "#7c5cff",
+    "folder": "{MODELS_ROOT}/Music Generator",
+    "note": "Song + voice production: YuE2-3B, Xport Studio.",
+    "pins": [
+      {
+        "name": "YuE2-3B (Hugging Face)",
+        "url": "https://huggingface.co/m-a-p/YuE2-3B"
+      },
+      {
+        "name": "Spotify",
+        "url": "https://open.spotify.com"
+      },
+      {
+        "name": "YouTube (reference tracks)",
+        "url": "https://www.youtube.com"
+      }
+    ]
+  },
+  {
+    "id": "models",
+    "label": "Models",
+    "color": "#58a6ff",
+    "folder": "{MODELS_ROOT}/Models",
+    "note": "Your model files.",
+    "pins": [
+      {
+        "name": "Hugging Face (explore)",
+        "url": "https://huggingface.co"
+      },
+      {
+        "name": "YourunAI (source)",
+        "url": "https://www.yourunai.com"
+      },
+      {
+        "name": "GitHub Models",
+        "url": "https://github.com/models"
+      }
+    ]
+  }
+]

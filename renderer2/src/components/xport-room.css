@@ -1,0 +1,54 @@
+/* Xport Studio content inside Music: the tool cards, promo and the after-song line.
+   Styled with the app's own tokens (tokens.css) and shared classes, so it follows the theme like every other page. */
+.xport-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-faint); }
+.xport-dot.is-on { background: var(--color-ok); }
+
+.xport-promo { position: relative; display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4); margin-top: var(--space-2); border-radius: var(--radius-card); border: 1px solid var(--glass-border); background: var(--color-surface); box-shadow: var(--glass-highlight); }
+.xport-promo > div { flex: 1 1 220px; }
+.xport-promo-head { font-family: var(--font-display); font-weight: 600; font-size: var(--text-section); line-height: var(--text-section--line-height); color: var(--color-ink); }
+.xport-promo-sub { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); margin-top: 2px; }
+.xport-code { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; font-family: var(--font-mono); font-size: var(--text-caption); line-height: var(--text-caption--line-height); letter-spacing: 0.06em; padding: 0 12px; border-radius: var(--radius-sm); border: 1px dashed var(--color-line-strong); color: var(--color-ink); background: var(--color-bg); cursor: pointer; }
+.xport-code:hover { border-color: var(--color-accent); }
+
+.xport-tools { margin-top: var(--space-6); }
+.xport-h2 { font-family: var(--font-display); font-size: var(--text-section); line-height: var(--text-section--line-height); font-weight: 600; color: var(--color-ink); margin-bottom: var(--space-3); }
+.xport-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: var(--space-4); }
+.xport-card { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-panel); border: 1px solid var(--glass-border); background: var(--color-surface); box-shadow: var(--glass-highlight); transition: box-shadow var(--duration-slow) var(--ease-out), border-color var(--duration-slow) var(--ease-out); }
+.xport-card.is-flash { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent); }
+.xport-card-title { font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: 600; color: var(--color-ink); }
+.xport-card-line { font-size: var(--text-caption); color: var(--color-dim); line-height: var(--text-caption--line-height); }
+.xport-card-note { font-size: var(--text-caption); color: var(--color-faint); line-height: var(--text-caption--line-height); }
+.xport-chip { font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 600; padding: 2px 8px; border-radius: var(--radius-xs); border: 1px solid var(--color-line); color: var(--color-dim); background: var(--color-surface); white-space: nowrap; }
+.xport-chip.is-pro { color: var(--color-ink); border-color: color-mix(in srgb, var(--color-accent) 45%, transparent); }
+
+.xport-link { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
+.xport-link:hover { color: var(--color-ink); }
+.xport-x { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-sm); color: var(--color-dim); background: none; border: none; cursor: pointer; }
+.xport-promo .xport-x { position: absolute; top: 8px; right: 8px; }
+.xport-x:hover { color: var(--color-ink); background: var(--color-elevated); }
+.xport-link:focus-visible, .xport-x:focus-visible, .xport-code:focus-visible, .xport-seg button:focus-visible, .xport-demo-voice:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.xport-fallback { display: flex; flex-direction: column; gap: var(--space-2); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-line); }
+.xport-file { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.xport-seg { display: inline-flex; height: var(--control-sm); border: 1px solid var(--color-line); border-radius: var(--radius-sm); overflow: hidden; }
+.xport-seg button { font-family: var(--font-mono); font-size: var(--text-caption); line-height: var(--text-caption--line-height); padding: 0 8px; background: none; border: none; color: var(--color-dim); cursor: pointer; }
+.xport-seg button:hover { color: var(--color-ink); }
+.xport-seg button[aria-pressed='true'] { background: color-mix(in srgb, var(--color-accent) 16%, var(--color-elevated)); color: var(--color-ink); font-weight: 600; }
+.xport-num { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); display: inline-flex; align-items: center; gap: 4px; }
+.xport-num input { width: 52px; min-height: var(--control-sm); font-family: var(--font-mono); font-size: var(--text-caption); line-height: var(--text-caption--line-height); padding: 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--control-border); background: var(--color-bg); color: var(--color-ink); }
+.xport-ok { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-ink); display: flex; gap: var(--space-2); align-items: center; }
+.xport-err { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-bad); }
+.xport-mono { font-family: var(--font-mono); }
+
+.xport-touch { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-caption); line-height: var(--text-caption--line-height); }
+.xport-touch-sub { color: var(--color-dim); }
+.xport-about { margin-top: var(--space-4); font-size: var(--text-caption); color: var(--color-faint); line-height: var(--text-caption--line-height); max-width: 68ch; }
+
+.xport-demo { display: flex; flex-direction: column; gap: 8px; margin: var(--space-1) 0; padding: var(--space-3); border-radius: var(--radius-menu); background: var(--color-elevated); }
+.xport-demo-label { font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 600; color: var(--color-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.xport-demo .xport-link { color: var(--color-dim); }
+.xport-demo .xport-link.is-on { color: var(--color-ink); text-decoration-thickness: 2px; }
+.xport-demo-voice { min-height: var(--control-sm); font-size: var(--text-caption); line-height: var(--text-caption--line-height); padding: 2px 8px; border-radius: var(--radius-pill); border: 1px solid var(--color-line-strong); background: var(--color-surface); color: var(--color-ink); cursor: pointer; font-family: inherit; }
+.xport-demo-voice:hover { border-color: var(--color-accent); }
+.xport-demo-voice.is-original { border-style: dashed; }
+.xport-demo-voice.is-playing { background: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface)); border-color: var(--color-accent); }

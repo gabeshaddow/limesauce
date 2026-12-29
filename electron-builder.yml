@@ -1,0 +1,91 @@
+# The Windows installer. Build it with: npm run dist   ->   dist/LimeSauce-Setup-<version>.exe
+# Nothing here publishes or uploads: `publish: null` and the npm script both say so.
+appId: com.limesauce.app   # same id as app.setAppUserModelId in main.js
+productName: LimeSauce
+copyright: Copyright (c) 2026 Xport Audio. Free for noncommercial use.
+directories:
+  output: dist
+  buildResources: brand
+# Python and PowerShell run files straight from this folder, and helper scripts start as plain Node,
+# so the app ships as normal files, not packed into one archive.
+asar: false
+npmRebuild: false
+publish: null
+# A list of what ships, not a list of what to leave out: a new private file never gets in by accident.
+# tests/installer-files.test.cjs checks that everything the code opens is on this list.
+files:
+  - package.json
+  - main.js
+  - preload.js
+  - "*.cjs"
+  - faceless-srt.py
+  - faceless-voice.py
+  - loop-flow.py
+  - thumb-compose.py
+  - thumb-layout.py
+  - thumb-ocr.ps1
+  - THIRD-PARTY-NOTICES.md
+  # Made by scripts/collect-licences.cjs, which "npm run build:ui" runs.
+  - THIRD-PARTY-LICENSES.txt
+  - LICENSE.md
+  - config/**/*
+  - "!config/*key*"
+  - "!config/llm-keys.json"
+  # A person's own song list from an older version.
+  - "!config/lyrics-tracks.json"
+  - assets/**/*
+  - "!assets/brand/limesauce-logo-source.webp"
+  - "!assets/brand/limesauce-lime-cutout.png"
+  - "!assets/style-demo/**"   # a drawn test clip, only the tests read it
+  - brand/final/icon.ico
+  - brand/final/icon-48.png
+  - brand/final/icon-512.png
+  - clips-jobs/**/*
+  - hyperframes-templates/**/*
+  - inpaint/**/*
+  - local-models/**/*
+  - media-kit/**/*
+  - studio-iq-extension/**/*
+  - renderer2/dist/**/*
+  - renderer2/src/lib/modelEngines.ts
+  - scripts/daily-note.cjs
+  - scripts/lyric-analyze.py
+  - scripts/character-sheet-compose.py
+  - scripts/script-library-whisper.py
+  - scripts/clipper/**/*
+  - scripts/prompt-evolve/**/*
+  - scripts/yue2/**/*
+  - scripts/viral/analyze.py
+  - scripts/viral/diarize.py
+  - scripts/viral/measure.py
+  - scripts/viral/speakers.py
+  - scripts/viral/words.py
+  - scripts/viral/font-em.py
+  - scripts/viral/ocr-boxes.ps1
+  - scripts/viral/requirements-captions.txt
+  - "!**/__pycache__/**"
+# The screens are in English only, so the other 54 language packs of the window (about 45 MB) stay out.
+electronLanguages:
+  - en-US
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: brand/final/icon.ico
+nsis:
+  license: brand/licence.txt              # the page people agree to; the same words as LICENSE.md
+  artifactName: LimeSauce-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false                      # installs for this user, no admin prompt
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LimeSauce
+  installerIcon: brand/final/icon.ico
+  uninstallerIcon: brand/final/icon.ico
+  installerSidebar: brand/installer/sidebar.bmp
+  uninstallerSidebar: brand/installer/sidebar.bmp
+  installerHeader: brand/installer/header.bmp
+  deleteAppDataOnUninstall: false        # settings, jobs and accounts stay unless the user deletes them

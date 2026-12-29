@@ -1,0 +1,195 @@
+{
+  "about": "Test fixtures only. These four task templates shipped in config/templates.json until the ship pass slop cut (2026-12-18), when they were removed because each repeated a Create card. The task adapter tests still use them to exercise the engine (input types, source checks, prefill).",
+  "templates": [
+    {
+      "id": "tpl:song-from-style",
+      "name": "Song from a style",
+      "task": "music",
+      "summary": "Input: a music style (a warm default is filled in). Output: a full song from the local Music Generator.",
+      "target": {
+        "capabilityId": "music.make"
+      },
+      "requiredInputs": [
+        {
+          "name": "style",
+          "type": "text",
+          "label": "Music style"
+        }
+      ],
+      "defaults": {
+        "style": "warm late-night jazz, brushed drums, upright bass, soft piano, instrumental"
+      },
+      "example": {
+        "origin": "Music",
+        "type": "audio",
+        "kind": "song"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "No approved song is registered as an example yet; own outputs are not shown as template examples."
+      }
+    },
+    {
+      "id": "tpl:upscale-media",
+      "name": "Upscale an image or video",
+      "task": "upscale",
+      "summary": "Input: an image or video you select. Output: a higher-resolution copy; the original file is kept.",
+      "target": {
+        "capabilityId": "upscale.media"
+      },
+      "requiredInputs": [
+        {
+          "name": "media",
+          "type": "image|video",
+          "label": "an image or video"
+        }
+      ],
+      "optionalInputs": [
+        {
+          "name": "scale",
+          "type": "number",
+          "label": "Scale"
+        }
+      ],
+      "defaults": {},
+      "example": {
+        "origin": "Creative Studio",
+        "type": "video",
+        "match": "upscal|seedvr|flashvsr"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "No approved before/after pair is registered as an example yet."
+      }
+    },
+    {
+      "id": "tpl:lyric-motion-card",
+      "name": "Lyric motion card",
+      "task": "design",
+      "summary": "Input: a song you select and its lyrics. Output: an animated lyric card rendered from the local lyric-video template.",
+      "target": {
+        "capabilityId": "hyperframes.render"
+      },
+      "requiredInputs": [
+        {
+          "name": "template",
+          "type": "text",
+          "label": "Motion template"
+        }
+      ],
+      "optionalInputs": [
+        {
+          "name": "data",
+          "type": "object",
+          "label": "Song and lyrics"
+        }
+      ],
+      "defaults": {
+        "template": "lyric-video"
+      },
+      "example": {
+        "origin": "Mission Control",
+        "type": "video",
+        "match": "lyric"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "No approved lyric card is registered as an example yet."
+      }
+    },
+    {
+      "extends": "recipe:long-to-shorts",
+      "task": "clips",
+      "summary": "Input: a long video link or file you select. Output: captioned vertical Shorts and an unposted draft per platform.",
+      "example": {
+        "origin": "Clips",
+        "type": "video",
+        "kind": "clip"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "Recipes have no model gallery; examples come from approved project outputs only."
+      }
+    },
+    {
+      "id": "tpl:thumbnail-from-frame",
+      "name": "Thumbnail from a frame",
+      "task": "thumbnail",
+      "summary": "Input: a video or still you select plus optional title text. Output: a readable thumbnail image, scored for clarity.",
+      "target": {
+        "capabilityId": "thumb.make"
+      },
+      "requiredInputs": [
+        {
+          "name": "asset",
+          "type": "video|image",
+          "label": "a video or still"
+        }
+      ],
+      "optionalInputs": [
+        {
+          "name": "text",
+          "type": "text",
+          "label": "Title text"
+        }
+      ],
+      "defaults": {},
+      "example": {
+        "origin": "Faceless",
+        "type": "image",
+        "match": "thumb"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "No approved thumbnail is registered as an example yet."
+      }
+    }
+  ],
+  "presetOverlays": [
+    {
+      "extends": "preset:genjitsu",
+      "task": "image",
+      "summary": "Input: an anime frame, illustration or drawing you select. Output: a photoreal still with the same pose and layout.",
+      "preview": {
+        "fromPreset": true
+      }
+    },
+    {
+      "extends": "preset:first-person-h3",
+      "task": "video",
+      "summary": "Input: the default scene prompt (optional reference image). Output: a handheld first-person POV video clip.",
+      "preview": {
+        "fromPreset": true
+      }
+    },
+    {
+      "extends": "preset:motion-swap",
+      "task": "video",
+      "summary": "Input: a source video and a photo you select. Output: the photo's person performing the video's exact motion.",
+      "example": {
+        "origin": "Creative Studio",
+        "type": "video",
+        "match": "(^|_)swap"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "Wan 2.2 Animate has no exact-hash Civitai gallery record in the local cache."
+      }
+    },
+    {
+      "extends": "preset:natural-speech-h3",
+      "task": "video",
+      "summary": "Input: the default talking-person prompt (optional reference image). Output: a clip with natural lip, jaw and face movement.",
+      "example": {
+        "origin": "Creative Studio",
+        "type": "video",
+        "match": "speech|talk"
+      },
+      "preview": {
+        "recordId": null,
+        "reason": "The creator gallery for this LoRA is cached as unavailable; no safe example to show."
+      }
+    }
+  ],
+  "aboutPresetOverlays": "The four studio-preset overlays that config/templates.json carried until ship pass stage 3. They reached no screen. Kept so the overlay rules stay tested; preview { fromPreset: true } means: read previewRecordId from the made-up personal file sample-own-models.json."
+}

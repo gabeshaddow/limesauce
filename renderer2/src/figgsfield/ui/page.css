@@ -1,0 +1,26 @@
+/* The page itself: the first loading, the page without a model, and Undo. */
+.fg-page-wait { display: flex; align-items: center; justify-content: center; gap: 12px; height: 100%; color: var(--color-faint); }
+
+/* ---- no models yet */
+.fg-none { display: grid; height: 100%; padding: 72px 24px 24px; }
+.fg-none-box { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 544px; margin: auto; text-align: center; animation: fg-none-in 420ms var(--ease-out) both; }
+@keyframes fg-none-in { from { opacity: 0; transform: translateY(10px); } }
+.fg-none h2 { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: 600; text-wrap: balance; }
+.fg-none-text { max-width: 42ch; overflow-wrap: anywhere; text-wrap: balance; color: var(--color-faint); }
+.fg-first-model { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+.fg-first-model span { font-weight: 500; opacity: 0.8; }
+/* As strong as this has to be: index.css gives every main button its corners. */
+:root .fg-root .fg-button.fg-first-model { height: 40px; border-radius: var(--radius-pill); }
+.fg-none-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 4px; }
+.fg-none-links button { min-height: 24px; font-size: var(--text-caption); line-height: var(--text-caption--line-height); text-decoration: underline; text-underline-offset: 2px; color: var(--color-dim); }
+.fg-none-links button:hover { color: var(--color-ink); }
+.fg-none-links button:disabled { text-decoration: none; color: var(--color-faint); }
+
+/* ---- undo */
+.fg-undo { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 16px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius-menu); background: var(--color-elevated); box-shadow: var(--fg-lip), var(--shadow-overlay); pointer-events: auto; animation: fg-undo-in 220ms var(--ease-out) both; }
+@keyframes fg-undo-in { from { opacity: 0; transform: translateY(8px); } }
+.fg-undo-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fg-undo-line { position: absolute; inset: auto 0 0; height: 2px; background: var(--color-accent); transform-origin: left; animation: fg-undo-run 6s linear forwards; }
+@keyframes fg-undo-run { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .fg-undo-line { display: none; } }
+:root[data-motion="static"] .fg-undo-line { display: none; }

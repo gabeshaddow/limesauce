@@ -1,0 +1,105 @@
+{
+  "comfy": {
+    "plain": "Make images and videos with the AI models on this PC. Nothing leaves the machine.",
+    "give": "A text prompt, or a photo/clip to transform",
+    "get": "PNG images or MP4 clips in the ComfyUI output folder",
+    "steps": [
+      "Pick a workflow (image, video, face swap, audio to video)",
+      "Type the prompt or drop a reference",
+      "Queue it. Results appear in Studio and in {COMFY_ROOT}/output"
+    ],
+    "example": [
+      "{COMFY_ROOT}/output/Studio_*.mp4",
+      "{COMFY_ROOT}/output/Studio_*.png"
+    ]
+  },
+  "xport": {
+    "plain": "Stem splitting, voice conversion, key/BPM, cleanup, all offline.",
+    "give": "An audio file (song, vocal, sample)",
+    "get": "Stems, converted vocals, cleaned audio, analysis",
+    "steps": [
+      "Start the Xport local service (port 7741)",
+      "Open it here",
+      "Drop a track and pick a tool"
+    ],
+    "example": [
+      "{HOME}/xport-studio-v2/**/screenshot*.png",
+      "{HOME}/xport-studio-v2/docs/**/*.png",
+      "{DESKTOP}/Xport/**/*.png"
+    ]
+  },
+  "scrapling": {
+    "plain": "Get just the words of a web page.",
+    "give": "The link of a page",
+    "get": "The page's readable text (first 20k characters)",
+    "steps": [
+      "Paste the link of a page",
+      "Run",
+      "Copy the text or feed it to another tool"
+    ]
+  },
+  "openshorts": {
+    "plain": "Turns a long video into short vertical clips with captions, ready for TikTok, Reels, Shorts.",
+    "give": "A long video (interview, podcast, performance)",
+    "get": "Several captioned 9:16 clips",
+    "steps": [
+      "Open",
+      "Upload the long video",
+      "Pick the moments it finds, export"
+    ],
+    "example": [
+      "{AGENT_APPS}/openshorts/demo-openshorts.mp4"
+    ]
+  },
+  "youtube-pipeline": {
+    "plain": "Reads a script out loud and writes captions, all on this PC.",
+    "give": "A plain-text script",
+    "get": "An MP4 with voiceover, stock b-roll and captions",
+    "steps": [
+      "Write or generate a script",
+      "Run the pipeline",
+      "Review the MP4, then publish via Content"
+    ],
+    "example": [
+      "{AGENT_APPS}/youtube-pipeline/output/*.mp4",
+      "{AGENT_APPS}/youtube-pipeline/**/*.mp4"
+    ]
+  },
+  "ai-thumbnail-pro": {
+    "plain": "Type your words and get a big, bold picture for your video.",
+    "give": "The words, and a photo if you like",
+    "get": "A PNG thumbnail",
+    "steps": [
+      "Type the words",
+      "Pick a colour or add a photo",
+      "Press Make my thumbnail"
+    ],
+    "example": [
+      "{HOME}/Downloads/Mission Control/Thumbnails/*/thumbnail.png"
+    ]
+  },
+  "thumbgen-ais": {
+    "plain": "Drop a video of you. It finds the moment you look best and puts your words on it.",
+    "give": "A video of you, and the words",
+    "get": "A thumbnail picture, and the two next best moments",
+    "steps": [
+      "Drop a video of you",
+      "Type the words",
+      "Press Make my thumbnail"
+    ],
+    "example": [
+      "{HOME}/Downloads/Mission Control/Thumbnails/*/thumbnail.png"
+    ]
+  },
+  "postiz": {
+    "plain": "Your own social media scheduler on this PC. Schedule post sends your approved posts and drafts here, and Postiz holds the platform logins.",
+    "give": "Approved posts from Schedule post (or posts you write in Postiz itself)",
+    "get": "Drafts and scheduled posts on your connected accounts, with their status",
+    "steps": [
+      "Open it and create your admin account (first time only)",
+      "Settings > Add channel for each platform (each needs its developer app first)",
+      "Settings > Public API: copy the key into POSTIZ_API_KEY in the Hermes .env"
+    ],
+    "example": []
+  }
+}

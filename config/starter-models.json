@@ -1,0 +1,9 @@
+{
+ "about": "First picture models offered to someone who has none. Each one is a single file the Studio can load by itself (the same rule as civitai-store.cjs checkpointFit). Size, licence and pictures come live from Civitai when the list is shown; sizeMB is only used in the first button's words. Checked against the public Civitai API on 2026-12-24.",
+ "models": [
+  { "modelId": 4384, "versionId": 128713, "name": "DreamShaper 8", "sizeMB": 2034, "good": "Photos, drawings and fantasy. Small and quick.", "first": true },
+  { "modelId": 4201, "versionId": 130072, "name": "Realistic Vision 5.1", "sizeMB": 2034, "good": "Photos of people and places. Small and quick." },
+  { "modelId": 133005, "versionId": 1759168, "name": "Juggernaut XL", "sizeMB": 6776, "good": "Sharper, bigger photos. Wants a graphics card with 8 GB or more." },
+  { "modelId": 795765, "versionId": 889818, "name": "Illustrious XL", "sizeMB": 6617, "good": "Anime and drawings. Has the most styles to add. Wants 8 GB or more." }
+ ]
+}

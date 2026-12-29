@@ -1,0 +1,8 @@
+@font-face { font-family: 'LS Geist'; src: url('../renderer2/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; }
+body { background: #07090a; color: #f1f4ef; font-family: 'LS Geist', system-ui, sans-serif; position: relative; }
+.halftone { position: absolute; inset: 0; background-image: radial-gradient(rgb(163 255 18 / .10) 1.1px, transparent 1.6px); background-size: 8px 8px; }
+.bloom { position: absolute; border-radius: 50%; background: #a3ff12; filter: blur(70px); opacity: .22; }
+.wm { font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: #f8faee; }
+.wm b { color: #b4fe02; font-weight: 800; }

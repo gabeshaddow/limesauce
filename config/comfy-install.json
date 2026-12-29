@@ -1,0 +1,16 @@
+{
+  "_readme": "The ComfyUI builds LimeSauce can fetch when a person presses the button (comfy-install.cjs). ComfyUI is an outside program, never part of LimeSauce. bytes and sha256 were read from the GitHub release API on 2026-12-26. unpacked, files and longest (the longest path inside, in letters) were read from the list inside each archive. To move to a newer version change all of them together, and check that folder is still the one top folder in the archive.",
+  "version": "0.50.0",
+  "released": "2026-12-23",
+  "licence": "GPL 3.0",
+  "licenceUrl": "https://github.com/Comfy-Org/ComfyUI/blob/v0.50.0/LICENSE",
+  "source": "ComfyUI on GitHub",
+  "sourceUrl": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+  "folder": "ComfyUI_windows_portable",
+  "builds": [
+    { "id": "nvidia", "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia.7z", "bytes": 1970315900, "sha256": "ee186ed7678eba4ce4afde6c1d4c0ff8eff708043fa7bf926c2bdb28e7b59f1d", "unpacked": 4535225384, "files": 71703, "longest": 160 },
+    { "id": "nvidia-older", "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia_cu126.7z", "bytes": 1861634192, "sha256": "13708eed38230bd4da56f689d46dea0e9308dcf487381baff997553f46b5d309", "unpacked": 5710086941, "files": 71703, "longest": 160 },
+    { "id": "amd", "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_amd.7z", "bytes": 1587621825, "sha256": "e225d57f159956f0625d7118ce92f6a370e01d71751b7440c55cb3ed8baf7563", "unpacked": 6282686164, "files": 76776, "longest": 191 },
+    { "id": "intel", "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_intel.7z", "bytes": 1403003776, "sha256": "85404bb9242ed73f56c0eef7eb67f766433632744ecd93bfbb4789f6a146bbc7", "unpacked": 5442517587, "files": 74413, "longest": 159 }
+  ]
+}

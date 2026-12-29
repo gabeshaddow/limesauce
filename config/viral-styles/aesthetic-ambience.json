@@ -1,0 +1,129 @@
+{
+ "id": "aesthetic-ambience",
+ "name": "Calm and slow",
+ "genre": "ambience",
+ "accounts": [],
+ "description": "No captions or one calm line, slow motion feel, a slow push-in and a seamless loop seam back to the first frame.",
+ "render": {
+  "pacing": {
+   "enabled": false
+  },
+  "hook": {
+   "enabled": false
+  },
+  "emphasis": {
+   "per10s": 0
+  },
+  "zooms": {
+   "mode": "emphasis",
+   "scales": [
+    1
+   ],
+   "kenBurns": 0.08,
+   "maxPer10s": 0
+  },
+  "captions": {
+   "enabled": false,
+   "style": "none"
+  },
+  "sfx": {
+   "enabled": false
+  },
+  "music": {
+   "bed": false
+  },
+  "loudness": {
+   "I": -14,
+   "TP": -1.5
+  },
+  "ending": {
+   "type": "loop"
+  },
+  "finish": {
+   "look": "warm",
+   "sharpen": false,
+   "denoise": true,
+   "fps": 30,
+   "crf": 16
+  },
+  "broll": {
+   "enabled": false
+  }
+ },
+ "version": 1,
+ "targets": {
+  "firstWordAt": {
+   "lo": 0,
+   "hi": 0,
+   "median": 0
+  },
+  "hookSeconds": {
+   "lo": 1.7,
+   "hi": 1.7,
+   "median": 1.7
+  },
+  "cutsPer10s": {
+   "lo": 0,
+   "hi": 10.975,
+   "median": 0
+  },
+  "maxPause": {
+   "lo": 0,
+   "hi": 0,
+   "median": 0
+  },
+  "wpm": {
+   "lo": 241,
+   "hi": 241,
+   "median": 241
+  },
+  "punchInsPer10s": {
+   "lo": 0,
+   "hi": 5.494,
+   "median": 0
+  },
+  "captions.wordsOnScreen": {
+   "lo": 1,
+   "hi": 5.6,
+   "median": 2
+  },
+  "captions.positionPct": {
+   "lo": 25.2,
+   "hi": 77.2,
+   "median": 60
+  },
+  "captions.coverage": {
+   "lo": 0,
+   "hi": 0.73,
+   "median": 0.025
+  },
+  "sfxPer10s": {
+   "skip": true,
+   "why": "Not scored: on a hand check of 35 detected hits in the reference set (15 from the old rule, 20 from a YAMNet classifier) the hits were speech onsets, cuts and ambience bursts, not added effects, so the measured rate is not a real target (PHASE-CLIPS-VIRAL-EDIT.md, follow-up 2026-10-19).",
+   "lo": 0,
+   "hi": 0.631,
+   "median": 0
+  },
+  "lufs": {
+   "lo": -15,
+   "hi": -13,
+   "median": -14,
+   "note": "platform spec (YouTube, TikTok, Reels normalise near -14 LUFS)"
+  },
+  "truePeak": {
+   "hi": -1,
+   "note": "platform spec"
+  },
+  "duration": {
+   "lo": 9.93,
+   "hi": 41.91,
+   "median": 18.55
+  }
+ },
+ "targetOverrides": {},
+ "measured": {
+  "clips": 10,
+  "channels": 5,
+  "medianLufs": -15.25
+ }
+}

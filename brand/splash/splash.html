@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LimeSauce</title><style>html,body{margin:0;background:#07090a}</style></head>
+<body>
+<div class="ls-boot" role="status" aria-label="Cooking the sauce">
+  <img class="ls-boot-mark" src="../final/limesauce-mark.svg" width="120" height="120" alt="" aria-hidden="true" />
+  <p class="ls-boot-word" aria-hidden="true"><b>Lime</b>Sauce</p>
+  <p class="ls-boot-text">Cooking the sauce...</p>
+</div>
+<style>
+  .ls-boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #07090a; color: #f1f4ef; font: 500 14px/1.4 'Geist Variable', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.01em; }
+  .ls-boot::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgb(180 254 2 / .07) 1px, transparent 1.4px); background-size: 7px 7px; -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%); mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%); }
+  .ls-boot-mark { width: 120px; height: 120px; margin-bottom: 6px; filter: drop-shadow(0 0 26px rgb(180 254 2 / .26)); animation: ls-boot-bob 2.4s ease-in-out infinite; }
+  .ls-boot-word { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: #f8faee; }
+  .ls-boot-word b { font-weight: inherit; color: #b4fe02; }
+  .ls-boot-text { margin: 0; color: #c7cec4; }
+  @keyframes ls-boot-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-2deg); } }
+  html[data-boot-theme="light"] .ls-boot { background: #f3f5f0; color: #141810; }
+  html[data-boot-theme="light"] .ls-boot-mark { filter: drop-shadow(0 0 0.6px rgb(20 40 0 / .55)); }
+  html[data-boot-theme="light"] .ls-boot-word { color: #141810; }
+  html[data-boot-theme="light"] .ls-boot-word b { color: #437600; }
+  html[data-boot-theme="light"] .ls-boot-text { color: #3d4636; }
+  @media (prefers-reduced-motion: reduce) { .ls-boot-mark { animation: none; } }
+</style>
+</body></html>

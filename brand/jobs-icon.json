@@ -1,0 +1,9 @@
+[
+ {"src":"final/icon.svg","w":1024,"h":1024,"outs":[{"file":"final/icon-1024.png","w":1024,"h":1024}]},
+ {"src":"final/icon.svg","w":512,"h":512,"outs":[
+  {"file":"final/icon-512.png","w":512,"h":512},{"file":"final/icon-256.png","w":256,"h":256},{"file":"final/icon-128.png","w":128,"h":128},
+  {"file":"final/icon-64.png","w":64,"h":64},{"file":"final/icon-48.png","w":48,"h":48},{"file":"final/icon-32.png","w":32,"h":32}]},
+ {"src":"final/icon-small.svg","w":512,"h":512,"outs":[{"file":"final/icon-24.png","w":24,"h":24}]},
+ {"src":"final/icon-tiny.svg","w":512,"h":512,"outs":[{"file":"final/icon-16.png","w":16,"h":16}]},
+ {"src":"final/limesauce-mark.svg","w":1024,"h":1024,"outs":[{"file":"final/limesauce-mark-1024.png","w":1024,"h":1024},{"file":"final/limesauce-mark-512.png","w":512,"h":512}]}
+]

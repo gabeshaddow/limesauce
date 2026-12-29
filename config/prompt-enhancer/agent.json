@@ -1,0 +1,35 @@
+{
+  "id": "agent",
+  "label": "Agent task",
+  "group": "Agent",
+  "order": 50,
+  "hint": "Goal, inputs, steps, output, done when",
+  "detect": [
+    "agent",
+    "task",
+    "automate",
+    "job",
+    "scrape",
+    "monitor",
+    "every day",
+    "cron",
+    "pipeline",
+    "research agent"
+  ],
+  "family": [],
+  "send": [
+    "agents"
+  ],
+  "vault": [
+    {
+      "note": "writing-style",
+      "maxChars": 300
+    }
+  ],
+  "maxChars": 1100,
+  "instructions": "Target: a job for an autonomous agent. Rewrite as: Goal (one line), Inputs (what it has), Steps (3 to 6), Output (exact file or note and format), Done when (a checkable test), Do not (limits: no posting, no spending, no messages to people).",
+  "rules": [
+    "Always include the Do not line with no posting, spending or messaging people.",
+    "Plain labelled lines, no markdown headings."
+  ]
+}

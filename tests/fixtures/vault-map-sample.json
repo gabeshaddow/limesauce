@@ -1,0 +1,11 @@
+{
+ "folders": [
+  { "dir": "0 Home", "purpose": "Start page and current focus: Current Priorities.", "use": "Read Current Priorities first. Never rewrite priorities.", "topics": ["priorities", "focus", "goal", "now", "today"] },
+  { "dir": "2 Business", "purpose": "Businesses: products, live pricing, offers and rules.", "use": "Source of truth for prices and offers. Quote the note and its date.", "topics": ["business", "price", "pricing", "offer", "xport", "studio", "label"] },
+  { "dir": "3 Projects", "purpose": "One note per project, with status and next steps.", "use": "Read for status and next steps. Agents write only in the agent subfolders.", "topics": ["project", "campaign", "launch", "podcast"] },
+  { "dir": "5 Decisions", "purpose": "Decisions and their history.", "use": "Check here before suggesting something already decided.", "topics": ["decision", "decided", "setup", "hermes setup", "local model", "rule"] },
+  { "dir": "Agents", "purpose": "The agent area: findings, logs and day notes.", "use": "Agents write here.", "topics": ["findings", "what worked", "agent", "log"] },
+  { "dir": "Inbox", "purpose": "Captures from the Capture box.", "use": "Captures are the owner's. Agents never write here except tests.", "topics": ["inbox", "capture"] }
+ ],
+ "subfolderNotes": { "3 Projects/Idea Engine/": "idea notes and the Idea Ledger" }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "video-ltx",
+  "label": "Video: LTX",
+  "group": "Video",
+  "order": 21,
+  "hint": "One detailed paragraph in time order",
+  "detect": [
+    "video",
+    "clip",
+    "animate",
+    "animation",
+    "loop",
+    "motion",
+    "camera",
+    "seconds",
+    "b-roll",
+    "cinematic shot"
+  ],
+  "family": [
+    "ltx",
+    "ltx-video",
+    "ltx 2",
+    "ripple"
+  ],
+  "send": [
+    "studio"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Visual constraints"
+      ],
+      "when": "fireplace|fire\\b|jazz|cozy|cabin|lounge|ambience|candle|rain",
+      "maxChars": 1100
+    }
+  ],
+  "maxChars": 1000,
+  "instructions": "Target: LTX video. It wants one detailed paragraph in chronological order: start with the main action, then movements and gestures, appearance, background, camera angle and movement, lighting and colours, any change during the shot.",
+  "rules": [
+    "Write it as a single flowing paragraph under 200 words.",
+    "Literal, precise description, no metaphors."
+  ]
+}

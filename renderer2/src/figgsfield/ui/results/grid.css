@@ -1,0 +1,104 @@
+/* The grid and its tiles. A tile is always 4:3 and shows its picture whole, on the plain surface of the tile. */
+.fg-grid { position: absolute; inset: 0; padding: 72px 24px calc(var(--fg-dock, 138px) + 8px); scrollbar-gutter: stable; mask-image: linear-gradient(to bottom, transparent, #000 56px); }
+.fg-grid-room { position: relative; min-height: 100%; }
+.fg-grid-line { position: absolute; inset: 0 0 auto; display: grid; gap: 16px; }
+
+.fg-grid-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; max-width: 544px; margin-inline: auto; text-align: center; animation: fg-tile-in 420ms var(--ease-out) backwards; }
+.fg-grid-empty h2 { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: 600; }
+.fg-grid-empty p { max-width: 42ch; color: var(--color-faint); text-wrap: balance; }
+
+/* ---- every tile */
+.fg-tile { position: relative; min-width: 0; height: 100%; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-menu); background: var(--color-surface); box-shadow: var(--shadow-sm); user-select: none; transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.fg-tile:not(.fg-wait):hover { border-color: var(--color-line-strong); box-shadow: var(--shadow-overlay); }
+.fg-tile:has(> .fg-tile-open:active) { transform: scale(0.99); }
+.fg-tile[data-entering] { animation: fg-tile-in 320ms var(--ease-out) var(--fg-late) backwards; }
+.fg-tile[data-fresh] { animation: fg-tile-bloom 620ms var(--ease-out) backwards; }
+@keyframes fg-tile-in { from { opacity: 0; transform: translateY(10px) scale(0.99); } }
+@keyframes fg-tile-bloom { from { opacity: 0.4; filter: brightness(1.6) saturate(0.4); transform: scale(0.94); } }
+
+/* ---- the picture */
+.fg-tile-art, .fg-tile > .fg-tile-media { position: absolute; inset: 0; }
+.fg-tile-art::after { content: ""; position: absolute; inset: 0; background-image: var(--fg-grain); opacity: 0.4; mix-blend-mode: overlay; }
+.fg-tile > .fg-tile-media { background: none; transition: filter 260ms var(--ease-out); }
+.fg-tile[data-picked] > .fg-tile-media { filter: brightness(0.82); }
+/* Picked: the frame grows inward from the edge. It lies over the picture and lets presses through. */
+.fg-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--color-accent); pointer-events: none; transition: box-shadow 260ms var(--ease-out); }
+.fg-tile[data-picked]::after { box-shadow: inset 0 0 0 4px var(--color-accent); }
+
+.fg-tile-open { position: absolute; inset: 0; border-radius: inherit; }
+/* The tile cuts off what sticks out of it, so the ring of its big button is drawn by the tile. */
+:root .fg-root .fg-tile-open:focus-visible { outline: none; }
+.fg-tile:has(> .fg-tile-open:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (forced-colors: active) { .fg-tile:has(> .fg-tile-open:focus-visible) { outline-color: Highlight; } }
+
+/* ---- checkbox and length */
+.fg-tile-check { position: absolute; top: 2px; left: 2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); opacity: 0; transition: opacity 150ms var(--ease-out); }
+.fg-tile-check > span { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid rgb(255 255 255 / 0.7); border-radius: var(--radius-xs); background: var(--fg-plate); box-shadow: var(--shadow-sm); color: var(--fg-fill-ink); transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+.fg-tile-check[aria-checked="true"] > span { border-color: var(--fg-fill); background: var(--fg-fill); }
+.fg-tile-check svg { animation: fg-tick 200ms var(--ease-out); }
+@keyframes fg-tick { from { opacity: 0; transform: scale(0.3); } }
+
+.fg-tile-badge { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid var(--fg-plate-line); border-radius: var(--radius-xs); background: var(--fg-plate); font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-variant-numeric: tabular-nums; color: var(--fg-plate-ink); pointer-events: none; transition: transform 260ms var(--ease-out); }
+
+/* ---- actions, top right */
+.fg-tile-tools { position: absolute; top: 8px; right: 8px; left: 56px; display: flex; flex-wrap: wrap-reverse; align-content: flex-end; justify-content: flex-end; gap: 4px; pointer-events: none; }
+.fg-tile[data-tight] .fg-tile-tools { gap: 2px; }
+.fg-tile .fg-tile-tool { opacity: 0; translate: 0 -4px; transition: opacity 150ms var(--ease-out), translate 150ms var(--ease-out), transform 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.fg-tile .fg-tile-heart[data-on="true"] { opacity: 1; translate: none; pointer-events: auto; }
+.fg-tile-heart svg[data-beat] { animation: fg-beat 340ms var(--ease-out); }
+@keyframes fg-beat { 40% { transform: scale(1.34); } }
+/* What Send to has to say when it could not. */
+.fg-tile-tools > [role="alert"] { padding: 4px 8px; border: 1px solid var(--fg-plate-line); border-radius: var(--radius-xs); background: var(--fg-plate-strong); color: var(--fg-plate-ink); pointer-events: auto; }
+
+/* ---- words along the bottom */
+.fg-tile-caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 8px; padding: 40px 12px 12px; background: linear-gradient(to top, rgb(5 8 7 / 0.86), rgb(5 8 7 / 0.55) 55%, transparent); opacity: 0; pointer-events: none; transition: opacity 150ms var(--ease-out); }
+.fg-tile-caption > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: 500; color: rgb(248 250 246 / 0.96); }
+.fg-tile[data-tight] .fg-tile-caption > p { -webkit-line-clamp: 1; }
+.fg-tile-caption > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.fg-tile-caption > div > * { max-width: 100%; padding: 2px 8px; overflow: hidden; border: 1px solid var(--fg-plate-line); border-radius: var(--radius-xs); background: var(--fg-plate); font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-plate-ink); }
+.fg-tile-caption > div > b { font-weight: 600; }
+
+/* ---- when all of that shows */
+.fg-tile:is(:hover, :has(:focus-visible), [data-selecting]) > .fg-tile-check,
+.fg-tile:is(:hover, :has(:focus-visible)) > .fg-tile-caption { opacity: 1; }
+.fg-tile:is(:hover, :has(:focus-visible), [data-selecting]) > .fg-tile-badge { transform: translateX(32px); }
+.fg-tile:is(:hover, :has(:focus-visible), :has([data-send-to][data-state="open"])) .fg-tile-tool,
+.fg-tile > .fg-tile-tools[data-busy] > .fg-tile-tool { opacity: 1; translate: none; pointer-events: auto; }
+
+/* A finger cannot point, so nothing hides from it and everything is a little bigger. */
+@media (hover: none) {
+  .fg-tile > :is(.fg-tile-check, .fg-tile-caption) { opacity: 1; }
+  .fg-tile > .fg-tile-badge { transform: translateX(36px); }
+  .fg-tile .fg-tile-tool { width: 36px; height: 36px; opacity: 1; translate: none; pointer-events: auto; }
+  .fg-tile-check { width: 36px; height: 36px; }
+  .fg-tile-check > span { width: 23px; height: 23px; }
+}
+
+/* ---- a run that failed */
+.fg-fail { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; max-width: 320px; height: 100%; margin-inline: auto; padding: 16px; text-align: center; }
+.fg-fail-mark { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid var(--fg-bad-line); border-radius: var(--radius-sm); background: var(--fg-bad-wash); color: var(--color-bad); }
+.fg-fail-title, .fg-fail-why { display: -webkit-box; flex: none; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.fg-fail-title { font-weight: 600; }
+.fg-fail-why { -webkit-line-clamp: 3; font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); }
+.fg-tile[data-tight] .fg-fail { padding: 8px; }
+.fg-tile[data-tight] .fg-fail-title { -webkit-line-clamp: 1; }
+.fg-tile[data-tight] .fg-fail-why { -webkit-line-clamp: 2; }
+
+/* ---- a run on its way */
+.fg-wait { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; }
+.fg-wait[data-tight] { gap: 4px; padding: 8px; }
+.fg-wait > * { position: relative; flex: none; max-width: 100%; }
+.fg-wait::before { content: ""; position: absolute; inset: 0; max-width: none; background-image: var(--fg-grain); opacity: 0.06; }
+/* The light band. Selection does not exist on this tile, so its ::after is free. */
+.fg-wait::after { border-radius: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-ink) 7%, transparent) 50%, transparent 70%); transform: translateX(-100%); animation: fg-wait-sheen 2.8s ease-in-out infinite; }
+@keyframes fg-wait-sheen { to { transform: translateX(100%); } }
+.fg-wait-line { font-size: var(--text-caption); line-height: var(--text-caption--line-height); font-weight: 500; color: var(--color-dim); }
+.fg-wait-clock { font-size: var(--text-caption); line-height: var(--text-caption--line-height); font-variant-numeric: tabular-nums; color: var(--color-faint); }
+.fg-wait-note, .fg-wait-problem { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--text-caption); line-height: var(--text-caption--line-height); text-wrap: balance; color: var(--color-faint); }
+.fg-wait-problem { color: var(--color-bad); }
+.fg-wait[data-tight] :is(.fg-wait-note, .fg-wait-problem) { -webkit-line-clamp: 2; }
+.fg-wait-cancel { height: 28px; padding: 4px 12px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); font-size: var(--text-caption); line-height: var(--text-caption--line-height); font-weight: 500; color: var(--color-dim); transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.fg-wait-cancel:not(:disabled):hover { background: var(--fg-hover); color: var(--color-ink); }
+.fg-wait-cancel:disabled { color: var(--fg-off); }
+
+@media (max-width: 640px) { .fg-grid { padding-inline: 16px; } }

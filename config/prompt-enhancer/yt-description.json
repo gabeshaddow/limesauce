@@ -1,0 +1,37 @@
+{
+  "id": "yt-description",
+  "label": "YouTube description",
+  "group": "YouTube",
+  "order": 61,
+  "hint": "Hook, what it is, credits, chapters placeholder",
+  "detect": [
+    "description",
+    "youtube description",
+    "about this video"
+  ],
+  "family": [
+    "description"
+  ],
+  "send": [
+    "brain"
+  ],
+  "vault": [
+    {
+      "note": "*YouTube Packaging",
+      "sections": [
+        "Working approach"
+      ],
+      "maxChars": 900
+    },
+    {
+      "note": "writing-style",
+      "maxChars": 300
+    }
+  ],
+  "maxChars": 1500,
+  "instructions": "Target: a YouTube description. First two lines are the hook (what it is and who it is for). Then a short paragraph, then credit lines only with facts given in the input, then a line 'Chapters:' with a placeholder if no timestamps are given.",
+  "rules": [
+    "Never invent artist names, album names, links or timestamps.",
+    "Under 120 words before the credits."
+  ]
+}

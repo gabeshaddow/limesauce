@@ -1,0 +1,148 @@
+{
+ "id": "music-promo",
+ "name": "Music artist promo",
+ "genre": "music",
+ "accounts": [
+  "Music promo"
+ ],
+ "description": "Cuts and zoom pulses locked to the track beat grid, no captions by default (most top music promos have none; switch Captions on per clip for lyric lines), minimal on-screen UI and a loopable ending.",
+ "render": {
+  "pacing": {
+   "enabled": false
+  },
+  "hook": {
+   "coldOpen": false,
+   "title": true,
+   "titleSeconds": 1.8,
+   "maxLeadIn": 0.3
+  },
+  "emphasis": {
+   "per10s": 1,
+   "minGap": 2
+  },
+  "zooms": {
+   "mode": "beat",
+   "everyBeats": 4,
+   "scales": [
+    1.08
+   ],
+   "hold": 0.4,
+   "ease": 0.05,
+   "beatSync": true
+  },
+  "captions": {
+   "enabled": false,
+   "style": "phrase",
+   "font": "Anton",
+   "size": 0.05,
+   "wordsPerLine": 4,
+   "positionPct": 30,
+   "uppercase": false,
+   "color": "#FFFFFF",
+   "highlight": "#FFFFFF",
+   "emphasisColor": "#FFD23F",
+   "emphasisScale": 110,
+   "stroke": 6,
+   "shadow": 2,
+   "profanity": true
+  },
+  "sfx": {
+   "enabled": false
+  },
+  "music": {
+   "bed": false
+  },
+  "loudness": {
+   "I": -14,
+   "TP": -1.5
+  },
+  "ending": {
+   "type": "loop"
+  },
+  "finish": {
+   "look": "warm",
+   "sharpen": true,
+   "fps": 30,
+   "crf": 17
+  },
+  "broll": {
+   "enabled": false
+  }
+ },
+ "version": 1,
+ "targets": {
+  "firstWordAt": {
+   "lo": 0,
+   "hi": 0.3,
+   "median": 0
+  },
+  "hookSeconds": {
+   "lo": 1.32,
+   "hi": 8.3,
+   "median": 2.7
+  },
+  "cutsPer10s": {
+   "lo": 0,
+   "hi": 7.647,
+   "median": 2.825
+  },
+  "maxPause": {
+   "lo": 0.344,
+   "hi": 6.96,
+   "median": 1.88
+  },
+  "wpm": {
+   "lo": 121,
+   "hi": 249.6,
+   "median": 180
+  },
+  "punchInsPer10s": {
+   "lo": 0,
+   "hi": 10.315,
+   "median": 6.365
+  },
+  "captions.wordsOnScreen": {
+   "lo": 2,
+   "hi": 8.8,
+   "median": 4
+  },
+  "captions.positionPct": {
+   "lo": 20.6,
+   "hi": 41.4,
+   "median": 27.5
+  },
+  "captions.coverage": {
+   "lo": 0,
+   "hi": 0.201,
+   "median": 0
+  },
+  "sfxPer10s": {
+   "skip": true,
+   "why": "Not scored: on a hand check of 35 detected hits in the reference set (15 from the old rule, 20 from a YAMNet classifier) the hits were speech onsets, cuts and ambience bursts, not added effects, so the measured rate is not a real target (PHASE-CLIPS-VIRAL-EDIT.md, follow-up 2026-10-19).",
+   "lo": 0,
+   "hi": 0.803,
+   "median": 0
+  },
+  "lufs": {
+   "lo": -15,
+   "hi": -13,
+   "median": -14,
+   "note": "platform spec (YouTube, TikTok, Reels normalise near -14 LUFS)"
+  },
+  "truePeak": {
+   "hi": -1,
+   "note": "platform spec"
+  },
+  "duration": {
+   "lo": 11.15,
+   "hi": 46.85,
+   "median": 15
+  }
+ },
+ "targetOverrides": {},
+ "measured": {
+  "clips": 10,
+  "channels": 5,
+  "medianLufs": -14.45
+ }
+}

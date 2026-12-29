@@ -1,0 +1,52 @@
+/* Music > Xport Studio: Xport's own colours, taken from its app (light and dark). Scoped to .xps, so nothing
+   outside this one tab changes. The app's tokens are re-pointed here and every shared control follows. */
+.xps {
+  --color-bg: #0e0b1a; --color-surface: #1d1733; --color-elevated: #241c40;
+  --color-line: rgb(167 139 250 / 0.2); --color-line-strong: rgb(167 139 250 / 0.42);
+  --color-ink: #f2effa; --color-dim: #b9b2cc; --color-faint: #a099b6;
+  --color-accent: #c4b0ff; --color-ok: #5fdc8c;
+  --control-border: rgb(167 139 250 / 0.42); --focus-ring: #a78bfa;
+  --glass-border: rgb(167 139 250 / 0.2);
+  --xps-brand: linear-gradient(100deg, #6366f1, #a855f7 52%, #ec4899);
+  --xps-fill: linear-gradient(100deg, #5558e6, #8f3fe0 52%, #c92f7f);
+  --xps-glow: rgb(139 92 246 / 0.34); --xps-glow-2: rgb(236 72 153 / 0.2);
+  min-height: 100%; color: var(--color-ink); background: var(--color-bg);
+}
+:root[data-theme="light"] .xps {
+  --color-bg: #f5f3ff; --color-surface: #ffffff; --color-elevated: #f1edff;
+  --color-line: rgb(124 58 237 / 0.16); --color-line-strong: rgb(124 58 237 / 0.42);
+  --color-ink: #1f1b2e; --color-dim: #5b5570; --color-faint: #6b6580;
+  --color-accent: #6d28d9; --color-ok: #15803d;
+  --control-border: rgb(124 58 237 / 0.42); --focus-ring: #7c3aed; --glass-border: rgb(124 58 237 / 0.14);
+  --xps-glow: rgb(170 140 255 / 0.42); --xps-glow-2: rgb(255 130 195 / 0.3);
+}
+.xps-inner { width: 100%; max-width: 1280px; margin: 0; padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 16px; }
+.xps-hero {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 24px; border-radius: var(--radius-panel);
+  border: 1px solid var(--color-line); background-color: var(--color-surface);
+  background-image: radial-gradient(70% 130% at 0% 0%, var(--xps-glow), transparent 70%), radial-gradient(55% 130% at 100% 100%, var(--xps-glow-2), transparent 70%);
+}
+.xps-hero-icon { width: 64px; height: 64px; border-radius: var(--radius-panel); flex: none; }
+.xps-hero-text { flex: 1 1 320px; min-width: 0; }
+.xps-hero-word { height: 32px; width: auto; display: block; filter: brightness(0) invert(1); }
+:root[data-theme="light"] .xps-hero-word { filter: brightness(0); opacity: 0.88; }
+.xps-hero-line { margin-top: 12px; font-size: var(--text-body); color: var(--color-dim); max-width: 62ch; line-height: var(--text-body--line-height); }
+.xps-state { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-dim); }
+.xps-main { border: 0; color: #ffffff; background: var(--xps-fill); font-weight: 600; box-shadow: 0 8px 24px var(--xps-glow); }
+.xps-main:hover:not(:disabled) { color: #ffffff; background: var(--xps-fill); filter: brightness(1.1); }
+.xps .xport-tools { margin-top: var(--space-2); }
+.xps .xport-promo { margin-top: 0; }
+.xps .xport-card { border-color: var(--color-line); }
+.xps .xport-card:hover { border-color: var(--color-line-strong); }
+.xps .xport-card.is-pro { border: 1px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--xps-brand) border-box; }
+.xps .xport-chip.is-pro { color: #ffffff; border-color: transparent; background: var(--xps-fill); }
+.xps .btn:not(.xps-main) { background: var(--color-elevated); border-color: var(--color-line-strong); color: var(--color-ink); }
+/* The follow card closes the page, bottom right. */
+.xps-follow {
+  align-self: flex-end; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 448px; padding: 16px 24px; margin-top: 8px;
+  border: 1px solid transparent; border-radius: var(--radius-panel); color: var(--color-ink);
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--xps-brand) border-box;
+}
+.xps-follow:hover { box-shadow: 0 8px 24px var(--xps-glow); }
+.xps-follow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.xps-follow-mark { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--radius-panel); color: #ffffff; background: var(--xps-fill); }

@@ -1,0 +1,54 @@
+{
+  "id": "video-wan",
+  "label": "Video: Wan 2.2",
+  "group": "Video",
+  "order": 20,
+  "hint": "One shot, subject motion, camera, 5 seconds",
+  "detect": [
+    "video",
+    "clip",
+    "animate",
+    "animation",
+    "loop",
+    "motion",
+    "camera",
+    "seconds",
+    "b-roll",
+    "cinematic shot"
+  ],
+  "family": [
+    "wan",
+    "wan2.2",
+    "wan 2.2",
+    "wan2.1",
+    "vace"
+  ],
+  "send": [
+    "studio"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Visual constraints"
+      ],
+      "when": "fireplace|fire\\b|jazz|cozy|cabin|lounge|ambience|candle|rain",
+      "maxChars": 1100
+    },
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Reusable prompt"
+      ],
+      "when": "fireplace|loop|ambience",
+      "maxChars": 900
+    }
+  ],
+  "negative": true,
+  "maxChars": 800,
+  "instructions": "Target: Wan 2.2 image or text to video, about 5 seconds. Describe one continuous shot: the subject, what moves and how (speed, direction), what stays still, camera behaviour, light and style.",
+  "rules": [
+    "One shot only, no cuts or scene changes.",
+    "Say the camera is locked unless the user asked for movement."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "_readme": "Where new versions of LimeSauce are published on GitHub: the owner and the repo name. While they are empty the app never looks for a new LimeSauce and shows nothing about it.",
+  "owner": "gabeshaddow",
+  "repo": "limesauce"
+}

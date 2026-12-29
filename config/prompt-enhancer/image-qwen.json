@@ -1,0 +1,45 @@
+{
+  "id": "image-qwen",
+  "label": "Image: Qwen-Image",
+  "group": "Image",
+  "order": 12,
+  "hint": "Good with text in the picture and layouts",
+  "detect": [
+    "image",
+    "photo",
+    "picture",
+    "still",
+    "portrait",
+    "poster",
+    "render",
+    "wallpaper",
+    "thumbnail background",
+    "illustration",
+    "shot of",
+    "photograph"
+  ],
+  "family": [
+    "qwen-image",
+    "qwen image",
+    "qwenimage"
+  ],
+  "send": [
+    "studio"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Visual constraints"
+      ],
+      "when": "fireplace|fire\\b|jazz|cozy|cabin|lounge|ambience|candle|rain",
+      "maxChars": 1100
+    }
+  ],
+  "maxChars": 900,
+  "instructions": "Target: Qwen-Image. It handles long natural descriptions and renders written text well. Describe layout top to bottom, the exact words of any text in quotes, fonts and colours, then light and style.",
+  "rules": [
+    "Keep any requested on-image text exactly as given.",
+    "One scene per prompt."
+  ]
+}

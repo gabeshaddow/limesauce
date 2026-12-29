@@ -1,0 +1,13 @@
+{
+  "_note": "Shared list for auto-written titles and hooks (title-safety.cjs). Lyrics and burned captions are never checked against it. 'words' match whole tokens after leetspeak and repeat folding; 'prefixes' match the start of a token; 'inside' match anywhere in a token. Add words here, never in code.",
+  "slur": {
+    "words": ["nigga", "niggas", "niggaz", "nigger", "niggers", "nigguh", "niggah", "nigg", "faggot", "faggots", "fag", "fags", "faggy", "dyke", "dykes", "tranny", "trannies", "shemale", "retard", "retards", "retarded", "chink", "chinks", "gook", "gooks", "spic", "spics", "spick", "wetback", "wetbacks", "kike", "kikes", "beaner", "beaners", "coon", "coons", "jigaboo", "porchmonkey", "raghead", "towelhead", "paki", "pakis", "gyppo", "pikey", "sandnigger", "honky", "zipperhead"],
+    "prefixes": ["nigg", "nigga", "fagg", "trann"],
+    "inside": ["nigga"]
+  },
+  "explicit": {
+    "words": ["fuck", "fucks", "fucked", "fucker", "fuckers", "fucking", "fuckin", "fuckn", "fck", "fcking", "fk", "fkn", "fking", "fuk", "fukin", "fuking", "phuck", "motherfucker", "motherfuckers", "motherfucking", "shit", "shits", "shitty", "shitting", "bullshit", "horseshit", "dipshit", "shite", "sht", "bitch", "bitches", "bitchy", "biatch", "bish", "cunt", "cunts", "dick", "dicks", "dickhead", "cock", "cocks", "cocksucker", "pussy", "pussies", "whore", "whores", "hoe", "hoes", "slut", "sluts", "thot", "thots", "porn", "porno", "nude", "nudes", "cum", "cumming", "jizz", "tits", "titties", "boobs", "ass", "asses", "asshole", "assholes", "dumbass", "jackass", "arse", "arsehole", "bastard", "bastards", "wank", "wanker", "twat", "blowjob", "handjob", "dildo", "horny", "milf"],
+    "prefixes": ["fuck", "motherf", "shitt", "bitch", "cunt", "whore", "cocksuck", "dickhead", "asshole", "porn"],
+    "inside": ["fuck", "fucc", "motherfuck"]
+  }
+}

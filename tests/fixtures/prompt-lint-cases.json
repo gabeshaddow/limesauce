@@ -1,0 +1,134 @@
+{
+ "about": "Ten made-up Create prompts with the expected linter verdict. Read by tests/prompt-lint.test.cjs (main) and renderer2/tests/promptLint.test.ts (Create box). expect = the flagged words, or null for no warning.",
+ "cases": [
+  {
+   "name": "Lo-fi greenhouse on a drawn model with many trigger words (a false alarm once)",
+   "model": "sample_drawn_v1.safetensors",
+   "style": "anime",
+   "triggers": [
+    "S4turdayT00n",
+    "1970s_style",
+    "Marla",
+    "To-To",
+    "Robot 12"
+   ],
+   "prompt": "S4turdayT00n, Create a detailed illustrated lo-fi anime-style picture of an empty rooftop greenhouse at night, for a calm music video.\nThe picture should feel hand drawn, warm and quiet, with no people in it.\nOutside there is a soft city skyline, a little fog and small neon signs. Do not show falling rain.\nInside: a small iron stove, a bench with a blanket, tea cups, potted plants, string lights.\n- Keep the view still, so weather can be added later\nThe camera does not move. The warm orange light inside contrasts with the cool blue outside.\nAvoid: people, faces, animals, clutter, heavy rain streaks, bright daylight, text, logos, watermarks, and photorealism.\nOutput: 16:9 landscape, illustrated night scene.\nShort prompt:\nAn illustrated lo-fi anime-style picture of an empty rooftop greenhouse at night. No people. Iron stove, plants, foggy city lights, calm, painterly detail, 16:9.",
+   "expect": null,
+   "note": "'photorealism' only appears in 'Avoid: ...'; the prompt says illustrated lo-fi anime-style"
+  },
+  {
+   "name": "Same greenhouse, one trigger word with an @",
+   "model": "sample_sleepy_v1.safetensors",
+   "style": "anime",
+   "triggers": [
+    "@n4psleepy"
+   ],
+   "prompt": "@n4psleepy, Create a detailed illustrated lo-fi anime-style picture of an empty rooftop greenhouse at night, for a calm music video.\nThe picture should feel hand drawn, warm and quiet, with no people in it.\nOutside there is a soft city skyline, a little fog and small neon signs. Do not show falling rain.\nInside: a small iron stove, a bench with a blanket, tea cups, potted plants, string lights.\n- Keep the view still, so weather can be added later\nThe camera does not move. The warm orange light inside contrasts with the cool blue outside.\nAvoid: people, faces, animals, clutter, heavy rain streaks, bright daylight, text, logos, watermarks, and photorealism.\nOutput: 16:9 landscape, illustrated night scene.\nShort prompt:\nAn illustrated lo-fi anime-style picture of an empty rooftop greenhouse at night. No people. Iron stove, plants, foggy city lights, calm, painterly detail, 16:9.",
+   "expect": null,
+   "note": "negated photo word + stated drawn style"
+  },
+  {
+   "name": "Same greenhouse, trigger words in one long line",
+   "model": "sample_hero_v1.safetensors",
+   "style": "anime",
+   "triggers": [
+    "G4meHero, 1boy, male Focus, Brown hair, blue eyes"
+   ],
+   "prompt": "G4meHero, 1boy, male Focus, Brown hair, blue eyes, Create a detailed illustrated lo-fi anime-style picture of an empty rooftop greenhouse at night, for a calm music video.\nThe picture should feel hand drawn, warm and quiet, with no people in it.\nOutside there is a soft city skyline, a little fog and small neon signs. Do not show falling rain.\nInside: a small iron stove, a bench with a blanket, tea cups, potted plants, string lights.\n- Keep the view still, so weather can be added later\nThe camera does not move. The warm orange light inside contrasts with the cool blue outside.\nAvoid: people, faces, animals, clutter, heavy rain streaks, bright daylight, text, logos, watermarks, and photorealism.\nOutput: 16:9 landscape, illustrated night scene.\nShort prompt:\nAn illustrated lo-fi anime-style picture of an empty rooftop greenhouse at night. No people. Iron stove, plants, foggy city lights, calm, painterly detail, 16:9.",
+   "expect": null,
+   "note": "negated photo word + stated drawn style"
+  },
+  {
+   "name": "Old lighthouse, photorealistic, on a paint style model",
+   "model": "sample_paint_v1.safetensors",
+   "style": "anime",
+   "triggers": [
+    "p4intly, paint style"
+   ],
+   "prompt": "p4intly, paint style, A photorealistic close-up of an old lighthouse door with rusty blue hinges, on a foggy morning. Soft light, earthy colors, shallow depth of field, 85mm lens, high detail, sharp focus.",
+   "expect": [
+    "photorealistic",
+    "85mm",
+    "lens"
+   ],
+   "note": "'paint style' is the LoRA's own trigger, not the writer's style, so the photo ask stands"
+  },
+  {
+   "name": "Old lighthouse, photorealistic, on a 3D cartoon model",
+   "model": "t0ycast3d.safetensors",
+   "style": "anime-3d",
+   "triggers": [
+    "@t0ycast3d"
+   ],
+   "prompt": "A photorealistic close-up of an old lighthouse door with rusty blue hinges, on a foggy morning. Soft light, earthy colors, shallow depth of field, 85mm lens, high detail, sharp focus.",
+   "expect": [
+    "photorealistic",
+    "85mm",
+    "lens"
+   ],
+   "note": "true positive"
+  },
+  {
+   "name": "Tin robot portrait, photorealistic, on a drawn model",
+   "model": "sample_sleepy_v1.safetensors",
+   "style": "anime",
+   "triggers": [
+    "@n4psleepy"
+   ],
+   "prompt": "A shiny tin robot in a red scarf, standing in a misty market square at sunset. Light rays in the fog, scratched metal, low-angle shot, 85mm lens, shallow depth of field, photorealistic, sharp focus, warm colors.",
+   "expect": [
+    "photorealistic",
+    "85mm",
+    "lens"
+   ],
+   "note": "true positive"
+  },
+  {
+   "name": "Snow hare, wildlife photography, on a 3D cartoon model",
+   "model": "tv9x.safetensors",
+   "style": "anime-3d",
+   "triggers": [
+    "tv9x, 1girl, long hair, brown hair",
+    "silver headset, pink and grey headphones",
+    "white boots, high-top boots"
+   ],
+   "prompt": "A white snow hare jumping over a frozen stream, low winter sun, long shadows, detailed fur, professional wildlife photography, sharp focus, natural colors, highly detailed, photorealistic.",
+   "expect": [
+    "photorealistic",
+    "photography"
+   ],
+   "note": "true positive"
+  },
+  {
+   "name": "Snow hare, wildlife photography, on a drawn model",
+   "model": "sample_sleepy_v1.safetensors",
+   "style": "anime",
+   "triggers": [
+    "@n4psleepy"
+   ],
+   "prompt": "A white snow hare jumping through deep snow, soft fur, cool winter colors. Soft winter sunlight, cinematic wildlife photography.",
+   "expect": [
+    "photography"
+   ],
+   "note": "true positive"
+  },
+  {
+   "name": "Tree house with 'Avoid: ... cartoon styling' on a photo model",
+   "model": "sample_photo_v1.safetensors",
+   "style": "photo",
+   "triggers": [],
+   "prompt": "Create a detailed 16:9 wide picture of a small tree house on a rainy night, made for falling asleep.\n\nView: a fixed camera at eye level in one corner. A small iron stove is the main thing to look at, with glowing embers. A cream sofa with blankets sits beside a wooden table with a mug and a closed book.\n\nOutside: big windows show dark trees, light rain drops on the glass and a deep blue sky.\n\nLight: dark brown shadows, amber and orange. The room is dim and restful. No harsh lighting.\n\nQuality: low light, true reflections, small lived-in details.\n\nAvoid: people, animals, text, logos, distorted furniture, bright daylight, plastic textures, cartoon styling, and clutter.",
+   "expect": null,
+   "note": "linted for a photo model: 'cartoon' only appears in 'Avoid:'"
+  },
+  {
+   "name": "Cabin kitchen photograph",
+   "model": "sample_photo_v1.safetensors",
+   "style": "photo",
+   "triggers": [],
+   "prompt": "Photograph of a small cabin kitchen at night, iron stove with glowing embers, warm lamp light, rain on the window, copper pans, books on a shelf, nobody in the room, no animals, no text, calm, wide 16:9 composition, sharp focus, natural colors",
+   "expect": null,
+   "note": "photo model, photo prompt"
+  }
+ ]
+}

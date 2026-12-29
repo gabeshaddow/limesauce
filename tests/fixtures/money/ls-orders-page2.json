@@ -1,0 +1,8 @@
+{
+  "meta": { "page": { "currentPage": 2, "lastPage": 2, "perPage": 100, "total": 5 } },
+  "links": { "next": null },
+  "data": [
+    { "type": "orders", "id": "900004", "attributes": { "store_id": 4242, "identifier": "dddd-4444", "order_number": 1004, "currency": "EUR", "status": "partial_refund", "total": 37000, "total_usd": 39900, "refunded_amount_usd": 10000, "test_mode": false, "created_at": "2026-09-28T08:00:00.000000Z", "first_order_item": { "product_name": "Xport Studio", "variant_name": "Founding 100 Lifetime", "quantity": 1, "price": 37000 } } },
+    { "type": "orders", "id": "900005", "attributes": { "store_id": 4242, "identifier": "eeee-5555", "order_number": 1005, "currency": "USD", "status": "pending", "total": 7900, "total_usd": 7900, "test_mode": false, "created_at": "2026-10-07T10:00:00.000000Z", "first_order_item": { "product_name": "Xport Studio", "variant_name": "Pro", "quantity": 1 } } }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "commandcenter.templates",
+  "schemaVersion": 1,
+  "about": "Data-driven launch templates (template-contract.cjs applyTemplateDocument). None ships today: studio presets are defined once in config/studio-presets.json (Figgsfield > Effects), recipes start from the Create page and from Clips, and task pages are the Create cards. Templates the owner imports are added on top of this file. Add a template here, not in UI code. Entries either overlay an existing template (extends: preset:<config/studio-presets.json id> | recipe:<recipes.cjs id>) or add one (id: tpl:<words> with target.capabilityId from config/capabilities.json; studio.make also needs presetId/engineId/modelName; recipe.run needs recipeId). preview.recordId is civitai:<model file sha256>:<versionId>:<media content sha256> from the verified creator-preview cache and must belong to the template's own model, or null with a reason. Template data never supplies user sources (video/image/audio). Validators run before any ready action is exposed. example: where the template's own real outputs live in the Library ({ origin, type, kind?, match? } or a list tried in order); the newest match is shown as your render when no verified model example exists, else the card says your first run becomes the preview.",
+  "templates": []
+}

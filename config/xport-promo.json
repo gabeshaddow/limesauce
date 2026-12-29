@@ -1,0 +1,18 @@
+{
+  "about": "Xport Studio promo shown at the bottom of Create > Music. Code and amount set 2026-12-07. amountOff is dollars off Pro; percent is the other way to say it (one of the two). remoteUrl (optional) is a small JSON on xportstudio.com with the same keys; when it answers it wins over this file.",
+  "enabled": true,
+  "code": "YZ0DK4NQ",
+  "amountOff": 15,
+  "percent": null,
+  "expires": null,
+  "checkoutUrl": null,
+  "remoteUrl": null,
+  "prices": {
+    "free": 0,
+    "pro": 79,
+    "founding": 399,
+    "currency": "USD"
+  },
+  "downloadUrl": "https://xportstudio.com",
+  "freeToolsUrl": "https://xportstudio.com/freetools/"
+}

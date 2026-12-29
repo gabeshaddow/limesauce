@@ -1,0 +1,39 @@
+{
+  "id": "music",
+  "label": "Music: YuE2",
+  "group": "Music",
+  "order": 30,
+  "hint": "Genre tags, instruments, tempo, mood, structure",
+  "detect": [
+    "song",
+    "music",
+    "track",
+    "beat",
+    "instrumental",
+    "lyrics",
+    "melody",
+    "jazz track",
+    "yue",
+    "bpm"
+  ],
+  "family": [],
+  "send": [
+    "music"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Music direction"
+      ],
+      "when": "jazz|ambience|fireplace|lofi|lo-fi|cozy|study",
+      "maxChars": 700
+    }
+  ],
+  "maxChars": 500,
+  "instructions": "Target: YuE2 music generation. Write a compact style line of comma separated tags: genre and subgenre, mood, tempo in BPM, key instruments, vocal type or instrumental, production feel, era.",
+  "rules": [
+    "8 to 16 tags, most important first.",
+    "Say instrumental when there are no lyrics."
+  ]
+}

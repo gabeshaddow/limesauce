@@ -1,0 +1,43 @@
+{
+  "id": "video-h3",
+  "label": "Video: MiniMax H3",
+  "group": "Video",
+  "order": 22,
+  "hint": "Reference image or person, motion and expression",
+  "detect": [
+    "video",
+    "clip",
+    "animate",
+    "animation",
+    "loop",
+    "motion",
+    "camera",
+    "seconds",
+    "b-roll",
+    "cinematic shot"
+  ],
+  "family": [
+    "h3",
+    "minimax",
+    "hailuo"
+  ],
+  "send": [
+    "studio"
+  ],
+  "vault": [
+    {
+      "note": "*Ambience Production",
+      "sections": [
+        "Visual constraints"
+      ],
+      "when": "fireplace|fire\\b|jazz|cozy|cabin|lounge|ambience|candle|rain",
+      "maxChars": 1100
+    }
+  ],
+  "maxChars": 800,
+  "instructions": "Target: MiniMax H3 reference to video. The reference image fixes identity and look; the prompt should describe the action, expression, camera move and light changes over the clip, in plain sentences.",
+  "rules": [
+    "Refer to the subject as 'the person in the reference' or 'the subject', never invent names.",
+    "Name at most one camera move."
+  ]
+}
