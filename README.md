@@ -89,11 +89,15 @@ each one whether it is off, may read, or may read and save, and which folders it
 
 - Settings, projects and jobs: `%APPDATA%\CommandCenter`
 - Browser data of the app window: `%APPDATA%\LimeSauce`
-- Pictures and videos you make: `LimeSauce` in your Videos folder, unless you pick another place
+- Pictures and videos from Create: the `output` folder inside ComfyUI. If LimeSauce installed ComfyUI for you, that is
+  `%APPDATA%\CommandCenter\ComfyUI\ComfyUI\output`
+- Clips, edits, GIFs and smaller copies: `LimeSauce` in your Videos folder
 
 Paste one of the first two into the address bar of a Windows folder to open it. Settings, then Folders, shows the other
-places and lets you change them. Updating or removing LimeSauce leaves all of them alone. To start over, delete the first
-two.
+places and lets you change them. Updating or removing LimeSauce leaves all of them alone.
+
+**Before you delete anything to start over:** the first folder can hold your pictures, videos, models and projects. Copy
+what you want to keep to another place first, above all the `output` folder. Then close LimeSauce and delete the first two.
 
 ## Something is wrong
 
