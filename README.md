@@ -86,7 +86,8 @@ each one whether it is off, may read, or may read and save, and which folders it
 
 ## Getting a new version
 
-The top bar says when one is out (from 0.3.1 on). Close LimeSauce, open a terminal in its folder and run:
+Press **Update** in the top bar (from 0.3.3 on, Windows). LimeSauce closes, updates in a small window and opens again. No
+button there? Then you have the latest one, or an older LimeSauce. To update by hand, close it, open a terminal in its folder and run:
 
 ```powershell
 git pull

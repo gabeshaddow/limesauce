@@ -56,7 +56,7 @@ function readRelease(file = path.join(__dirname, 'config', 'app-release.json')) 
 function createUpdatesCheck({ bins, appVersion, fetchImpl = globalThis.fetch, run = null, release = readRelease(), ttlMs = 6 * 3600 * 1000, now = () => Date.now() }) {
   const exec = run || ((bin, args) => new Promise((resolve) => execFile(bin, args, { windowsHide: true, timeout: 15000 }, (err, out) => resolve(err ? null : String(out)))));
   const place = releasePlace(release);
-  let cache = null;
+  let cache = null; // a look at LimeSauce's own page that failed is tried again after 10 minutes
   const latestOf = async (url) => {
     if (!url) return null;
     const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 6000);
@@ -77,7 +77,7 @@ function createUpdatesCheck({ bins, appVersion, fetchImpl = globalThis.fetch, ru
       const app = { name: 'LimeSauce', version: appVersion || null };
       if (place) { app.latest = await appLatest; app.behind = !!app.latest && newer(app.latest, app.version); app.page = place.page; }
       const data = { app, tools, at: new Date(now()).toISOString() };
-      cache = { at: now(), data };
+      cache = { at: place && !app.latest ? now() - ttlMs + Math.min(ttlMs, 600000) : now(), data };
       return data;
     },
   };

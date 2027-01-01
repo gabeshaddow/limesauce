@@ -183,6 +183,7 @@ whisper.cpp licence:
 - **Hermes Agent** a6a7059, by Nous Research. Licence: MIT. https://github.com/NousResearch/hermes-agent Runs the local language model server, scheduled jobs and the tools folder (ffmpeg, Python, Node) the app finds.
 - **llama.cpp** build 11671, by Georgi Gerganov and ggml-org contributors. Licence: MIT. https://github.com/ggml-org/llama.cpp Runs the local language model (llama-server) for writing, chat and judging.
 - **Ollama**, by Ollama and contributors. Licence: MIT. https://github.com/ollama/ollama Runs the chat model you picked; your own install, started only when you press Fix it for me.
+- **Git**, by The Git contributors. Licence: GPL-2.0. https://git-scm.com Gets the new version when you press Update in a copy made with git. Your own Git, run as a separate program; it does not come with LimeSauce.
 - **Obsidian**, by Dynalist Inc. Licence: Closed source, free to use under Obsidian's terms (a commercial licence has been optional since 2025). https://obsidian.md Notes reads your vault and can open it in Obsidian.
 - **Xport Studio**, by Xport Studio. Licence: Their own terms. https://xportstudio.com The Music promo, the Welcome window and its demo sounds (their own recordings).
 
@@ -222,7 +223,7 @@ whisper.cpp licence:
 - **SAM 3.1**, by Meta AI. Licence: SAM License. https://huggingface.co/Comfy-Org/sam3 Cuts you out of a photo or video frame in the Thumbnail maker.
 - **DWPose**, by IDEA Research. Licence: Apache-2.0. https://github.com/IDEA-Research/DWPose Reads body and face pose for character swap.
 - **YOLOX**, by Megvii. Licence: Apache-2.0. https://github.com/Megvii-BaseDetection/YOLOX (inside DWPose) Finds the person before DWPose reads the pose.
-- **LaMa**, by Samsung AI Center (advimman). Licence: Apache-2.0. https://github.com/advimman/lama Removes text and objects from pictures and video (big-lama).
+- **LaMa**, by Samsung AI Center (advimman). Licence: Apache-2.0. https://github.com/advimman/lama Removes text and objects from pictures and video (big-lama); the model file comes from fashn-ai/LaMa on Hugging Face.
 
 ## Community models on Civitai
 

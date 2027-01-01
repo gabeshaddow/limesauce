@@ -29,6 +29,8 @@ export interface DlVersion extends DlReply { version?: string; days?: number | n
 export interface DownloadsBridge {
   /** The Downloader's one channel: 'status', 'info', 'add', 'pause', 'resume', 'cancel', 'retry', 'open', 'reveal', 'update'... */
   dl?(op: string, ...args: unknown[]): Promise<any>
+  /** 'how' says if this copy can update itself; 'start' opens the update window and closes LimeSauce. */
+  updateApp?(op: 'how' | 'start'): Promise<{ ok: boolean; error?: string; way?: 'git' | 'zip' | null; why?: string; running?: number }>
   updatesCheck?(o?: { force?: boolean }): Promise<{ ok: boolean; error?: string; app?: { name: string; version: string | null }; tools?: { id: string; name: string; present: boolean; local: string | null; latest: string | null; behind: boolean; page: string; canUpdate: boolean }[]; at?: string }>
   onDlChanged?(cb: (jobs: DownloadJob[]) => void): () => void
 }

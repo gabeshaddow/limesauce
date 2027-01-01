@@ -150,6 +150,8 @@ const H3_BASE_UNET = 'minimax_h3_ref2va_pruned_int8_convrot.safetensors';
 const H3_TURBO_REF2V = 'minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors';
 // First and last frame: its own base file and speed add-on.
 const H3_FL_UNET = 'minimax_h3_fl2va_pruned_int8_convrot.safetensors';
+/** H3's own speed add-ons: a run uses exactly one, with the number of steps in its name. */
+const h3Speed = (name) => { const m = /(ref2v|fl2v)_turbo_(\d+)step/i.exec(String(name || '')); return m ? { kind: m[1].toLowerCase(), steps: Number(m[2]) } : null; };
 const H3_TURBO_FL2V = 'minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors';
 const H3_CLIP = 'qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors';
 const H3_VAE = 'minimax_h3_video_vae_fp16.safetensors';
@@ -215,7 +217,7 @@ function h3Save(wf, audioVae) {
   wf['33'] = { class_type: 'CreateVideo', inputs: { images: ['30', 0], audio: ['32', 0], fps: 24 } };
   wf['31'] = { class_type: 'SaveVideo', inputs: { video: ['33', 0], filename_prefix: 'Studio', format: 'auto', codec: 'auto' } }; // older engines insist on a codec
 }
-function h3VideoWorkflow({ prompt, width, height, length, styleLora, fullUnet, steps, refImage, refVideo, styleStrength, audioVae, seed }) {
+function h3VideoWorkflow({ prompt, width, height, length, styleLora, fullUnet, turboLora = H3_TURBO_REF2V, steps, refImage, refVideo, styleStrength, audioVae, seed }) {
   const wf = {};
   let modelOut;
   const stepsFinal = Number(steps) > 0 ? Number(steps) : 8;
@@ -224,10 +226,10 @@ function h3VideoWorkflow({ prompt, width, height, length, styleLora, fullUnet, s
     modelOut = ['1', 0];
   } else {
     wf['1'] = { class_type: 'UNETLoader', inputs: { unet_name: H3_BASE_UNET, weight_dtype: 'default' } };
-    wf['2'] = { class_type: 'LoraLoaderModelOnly', inputs: { model: ['1', 0], lora_name: H3_TURBO_REF2V, strength_model: 1 } };
+    wf['2'] = { class_type: 'LoraLoaderModelOnly', inputs: { model: ['1', 0], lora_name: turboLora, strength_model: 1 } };
     modelOut = ['2', 0];
   }
-  if (styleLora && styleLora !== H3_TURBO_REF2V) {
+  if (styleLora && styleLora !== turboLora) {
     wf['3'] = { class_type: 'LoraLoaderModelOnly', inputs: { model: modelOut, lora_name: styleLora, strength_model: Number(styleStrength) > 0 ? Math.min(1.5, Number(styleStrength)) : 0.9 } };
     modelOut = ['3', 0];
   }
@@ -370,4 +372,4 @@ function wan22AnimateVideoWorkflow({ prompt, width, height, length, sourceVideo,
   };
 }
 
-module.exports = { WAN22_I2V, wan22PhotoVideoWorkflow, checkpointWorkflow, checkpointOnlyWorkflow, loraWorkflow, loraLoadWorkflow, randSeed, buildGenerateWorkflow, EDIT, editInstruction, qwenEditWorkflow, H3_BASE_UNET, H3_TURBO_REF2V, H3_FL_UNET, H3_TURBO_FL2V, H3_CLIP, H3_VAE, H3_AUDIO_VAE, WAN_VACE_UNET, WAN_CLIP, WAN_VAE, WAN22_UNET, WAN22_DISTILL_LORA, WAN22_RELIGHT_LORA, WAN22_CLIP_VISION, WAN22_SAM2, WAN22_DWPOSE_BODY, WAN22_DWPOSE_POSE, WAN22_NEGATIVE, imageDims, videoDims, videoLenFor, h3VideoWorkflow, h3FramesWorkflow, wanVaceVideoWorkflow, wan22AnimateVideoWorkflow };
+module.exports = { h3Speed, WAN22_I2V, wan22PhotoVideoWorkflow, checkpointWorkflow, checkpointOnlyWorkflow, loraWorkflow, loraLoadWorkflow, randSeed, buildGenerateWorkflow, EDIT, editInstruction, qwenEditWorkflow, H3_BASE_UNET, H3_TURBO_REF2V, H3_FL_UNET, H3_TURBO_FL2V, H3_CLIP, H3_VAE, H3_AUDIO_VAE, WAN_VACE_UNET, WAN_CLIP, WAN_VAE, WAN22_UNET, WAN22_DISTILL_LORA, WAN22_RELIGHT_LORA, WAN22_CLIP_VISION, WAN22_SAM2, WAN22_DWPOSE_BODY, WAN22_DWPOSE_POSE, WAN22_NEGATIVE, imageDims, videoDims, videoLenFor, h3VideoWorkflow, h3FramesWorkflow, wanVaceVideoWorkflow, wan22AnimateVideoWorkflow };

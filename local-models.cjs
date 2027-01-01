@@ -16,7 +16,7 @@ const trueType = (m) => (m.type === 'image' ? mediaType(m.filename) : m.type);
 const { BASE: COMFY_BASE } = require('./comfy-address.cjs');
 const { idFor, settleStatus } = require('./local-models/catalog.cjs');
 const { comfyUploadImage, comfyWait, objectInfoFor, resolveCombo } = require('./local-models/comfy-client.cjs');
-const { EDIT, H3_AUDIO_VAE, H3_BASE_UNET, H3_CLIP, H3_FL_UNET, H3_TURBO_FL2V, H3_TURBO_REF2V, H3_VAE, WAN22_CLIP_VISION, WAN22_DISTILL_LORA, WAN22_DWPOSE_BODY, WAN22_DWPOSE_POSE, WAN22_I2V, WAN22_RELIGHT_LORA, WAN22_SAM2, WAN22_UNET, WAN_CLIP, WAN_VACE_UNET, WAN_VAE, buildGenerateWorkflow, checkpointOnlyWorkflow, checkpointWorkflow, editInstruction, h3FramesWorkflow, h3VideoWorkflow, imageDims, loraLoadWorkflow, loraWorkflow, qwenEditWorkflow, randSeed, videoDims, videoLenFor, wan22AnimateVideoWorkflow, wan22PhotoVideoWorkflow, wanVaceVideoWorkflow } = require('./local-models/graphs.cjs');
+const { h3Speed, EDIT, H3_AUDIO_VAE, H3_BASE_UNET, H3_CLIP, H3_FL_UNET, H3_TURBO_FL2V, H3_TURBO_REF2V, H3_VAE, WAN22_CLIP_VISION, WAN22_DISTILL_LORA, WAN22_DWPOSE_BODY, WAN22_DWPOSE_POSE, WAN22_I2V, WAN22_RELIGHT_LORA, WAN22_SAM2, WAN22_UNET, WAN_CLIP, WAN_VACE_UNET, WAN_VAE, buildGenerateWorkflow, checkpointOnlyWorkflow, checkpointWorkflow, editInstruction, h3FramesWorkflow, h3VideoWorkflow, imageDims, loraLoadWorkflow, loraWorkflow, qwenEditWorkflow, randSeed, videoDims, videoLenFor, wan22AnimateVideoWorkflow, wan22PhotoVideoWorkflow, wanVaceVideoWorkflow } = require('./local-models/graphs.cjs');
 const { maximizePrompt } = require('./local-models/prompt-enhancer.cjs');
 const { editsPictures, finalizeCompat, h3TakesFrames, inferBaseFromName, latentSizeFor, runsOnFor, videoEngineFor, NO_RUNNER } = require('./local-models/routing.cjs');
 const { buildCatalog: buildCatalogFrom } = require('./local-models/catalog.cjs');
@@ -257,9 +257,14 @@ function createModelBridge(configDir, { chatCard: chatCardOpt = null } = {}) {
             record.settings = { ...(isStyle ? { loraStrength: styleStrength } : {}), steps: workflow['23'].inputs.steps, seed: vSeed, frames: true };
           } else {
             // Style LoRA (from the LoraLoaderModelOnly registry) or a full H3 UNET loaded directly.
-            let styleLora = null, fullUnet = null, steps = 8;
+            let styleLora = null, fullUnet = null, turboLora = H3_TURBO_REF2V, steps = 8;
+            const picked = h3Speed(m.name);
             // The OpenVDN repo card runs the same MiniMax H3 engine through its ComfyUI weights (base UNET + turbo ref2v).
-            if (m.name === H3_TURBO_REF2V || m.runsAs === H3_BASE_UNET) { styleLora = H3_TURBO_REF2V; }
+            if (picked || m.runsAs === H3_BASE_UNET) {
+              // A picked speed add-on is the one used, never on top of another. The start and end frame one does not fit this engine file.
+              if (picked && picked.kind === 'ref2v') { turboLora = await resolveCombo('LoraLoaderModelOnly', 'lora_name', m.name) || m.name; steps = picked.steps; }
+              styleLora = turboLora;
+            }
             else {
               styleLora = await resolveCombo('LoraLoaderModelOnly', 'lora_name', m.name);
               if (!styleLora) {
@@ -269,9 +274,9 @@ function createModelBridge(configDir, { chatCard: chatCardOpt = null } = {}) {
               }
             }
             // LoRA strength: what you set, else the LoRA's Civitai-confirmed strength, else the builder default (0.9).
-            const h3Preset = styleLora && styleLora !== H3_TURBO_REF2V ? modelPresets.modelPreset(m.name) : null;
+            const h3Preset = styleLora && styleLora !== turboLora ? modelPresets.modelPreset(m.name) : null;
             const h3Strength = settings.loraStrength != null ? settings.loraStrength : (h3Preset && typeof h3Preset.loraStrength === 'number' ? h3Preset.loraStrength : undefined);
-            workflow = h3VideoWorkflow({ prompt: prompt || '', width: vw, height: vh, length: len, styleLora, fullUnet, steps, refImage: uploadedImage, refVideo: uploadedVideo, styleStrength: h3Strength, audioVae, seed: vSeed });
+            workflow = h3VideoWorkflow({ prompt: prompt || '', width: vw, height: vh, length: len, styleLora, fullUnet, turboLora, steps, refImage: uploadedImage, refVideo: uploadedVideo, styleStrength: h3Strength, audioVae, seed: vSeed });
             record.settings = { loraStrength: h3Strength != null ? h3Strength : 0.9, steps, seed: vSeed };
           }
         } else if (engine === 'wan22-i2v') {

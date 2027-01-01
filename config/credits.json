@@ -107,6 +107,7 @@
         { "kind": "uses", "name": "Hermes Agent", "by": "Nous Research", "licence": "MIT", "url": "https://github.com/NousResearch/hermes-agent", "version": "a6a7059", "use": "Runs the local language model server, scheduled jobs and the tools folder (ffmpeg, Python, Node) the app finds", "code": ["exe:hermes"] },
         { "kind": "uses", "name": "llama.cpp", "by": "Georgi Gerganov and ggml-org contributors", "licence": "MIT", "url": "https://github.com/ggml-org/llama.cpp", "version": "build 11671", "use": "Runs the local language model (llama-server) for writing, chat and judging", "code": ["exe:llama-server", "text:'llamacpp'"] },
         { "kind": "uses", "name": "Ollama", "by": "Ollama and contributors", "licence": "MIT", "url": "https://github.com/ollama/ollama", "use": "Runs the chat model you picked; your own install, started only when you press Fix it for me", "code": ["exe:ollama"] },
+        { "kind": "uses", "name": "Git", "by": "The Git contributors", "licence": "GPL-2.0", "url": "https://git-scm.com", "use": "Gets the new version when you press Update in a copy made with git. Your own Git, run as a separate program; it does not come with LimeSauce", "code": ["exe:git"] },
         { "kind": "uses", "name": "Obsidian", "by": "Dynalist Inc.", "licence": "Closed source, free to use under Obsidian's terms (a commercial licence has been optional since 2025)", "url": "https://obsidian.md", "use": "Notes reads your vault and can open it in Obsidian", "code": ["exe:obsidian"] },
         { "kind": "uses", "name": "Xport Studio", "by": "Xport Studio", "licence": "Their own terms", "url": "https://xportstudio.com", "use": "The Music promo, the Welcome window and its demo sounds (their own recordings)", "code": ["exe:studio", "text:xport-demo"] }
       ]
@@ -150,7 +151,7 @@
         { "kind": "uses", "name": "SAM 3.1", "by": "Meta AI", "licence": "SAM License", "url": "https://huggingface.co/Comfy-Org/sam3", "use": "Cuts you out of a photo or video frame in the Thumbnail maker", "limits": "Meta's own licence with limits on use (no military or weapons use among them); read it before sharing or selling.", "code": ["file:sam3.1_*"] },
         { "kind": "uses", "name": "DWPose", "by": "IDEA Research", "licence": "Apache-2.0", "url": "https://github.com/IDEA-Research/DWPose", "use": "Reads body and face pose for character swap", "code": ["file:dw-ll_ucoco_*"] },
         { "kind": "uses", "within": "DWPose", "name": "YOLOX", "by": "Megvii", "licence": "Apache-2.0", "url": "https://github.com/Megvii-BaseDetection/YOLOX", "use": "Finds the person before DWPose reads the pose", "code": ["file:yolox_l.onnx"] },
-        { "kind": "uses", "name": "LaMa", "by": "Samsung AI Center (advimman)", "licence": "Apache-2.0", "url": "https://github.com/advimman/lama", "use": "Removes text and objects from pictures and video (big-lama)", "code": ["file:big-lama.pt"] }
+        { "kind": "uses", "name": "LaMa", "by": "Samsung AI Center (advimman)", "licence": "Apache-2.0", "url": "https://github.com/advimman/lama", "use": "Removes text and objects from pictures and video (big-lama); the model file comes from fashn-ai/LaMa on Hugging Face", "code": ["file:big-lama.pt", "repo:fashn-ai/LaMa"] }
       ]
     },
     {

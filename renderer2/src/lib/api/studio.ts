@@ -249,7 +249,8 @@ export interface StudioBridge {
   studioStatus?(): Promise<StudioEngineStatus>
   studioProgress?(): Promise<ComfyProgress>
   onStudioProgress?(cb: (p: ComfyProgress) => void): () => void
-  studioFindText?: (ref: string) => Promise<{ ok: boolean; locked?: boolean; error?: string; file?: string; regions?: (TextRegion & { label?: string })[]; ms?: number }>
+  studioFindText?: (ref: string) => Promise<{ ok: boolean; needsModel?: boolean; noFinder?: boolean; locked?: boolean; error?: string; file?: string; regions?: (TextRegion & { label?: string })[]; ms?: number }>
+  studioTextModel?: (op?: 'get' | 'stop') => Promise<{ ok: boolean; error?: string; ready?: boolean; total?: number; got?: number; state?: 'idle' | 'loading' | 'checking' | 'failed' }>
   studioRemoveText?: (ref: string, regions: TextRegion[]) => Promise<{ ok: boolean; locked?: boolean; error?: string; file?: string; out?: string; ms?: number; modelSeconds?: number; device?: string }>
   siq?: (name: string, args?: Record<string, unknown>) => Promise<any>
   /** Create template gallery (template-launch.cjs). Optional: absent until main/preload carrying cc:templates is loaded. */

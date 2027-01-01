@@ -2,6 +2,7 @@
 // funnel counters: card views, clicks and discount claims, kept on this PC only).
 import { useCallback, useEffect, useState } from 'react'
 import { RefreshCw, Download, ExternalLink, Bug } from 'lucide-react'
+import { openUpdate } from './NewVersion'
 import { cc } from '../lib/api'
 import { Pill } from './ui'
 import { reportUrl } from '../lib/report'
@@ -38,7 +39,7 @@ export function UpdatesPanel() {
         {app.behind && app.page && (
           <div className="flex flex-wrap items-center gap-2 text-caption" data-app-update>
             <span className="min-w-[160px] flex-1 font-medium text-ink">A new LimeSauce is ready: {app.latest}</span>
-            <button className="btn btn-sm" onClick={() => void cc().openExternal?.(app.page!)}><ExternalLink size={12} aria-hidden="true" /> See the new version</button>
+            <button className="btn btn-sm" onClick={openUpdate}><Download size={12} aria-hidden="true" /> Update</button>
           </div>
         )}
         <div className="divide-y divide-line">

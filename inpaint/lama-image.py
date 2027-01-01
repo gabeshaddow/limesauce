@@ -1,11 +1,10 @@
 """Remove text from one image with the local LaMa inpaint model (big-lama.pt, TorchScript).
 
-Same model, mask builder and padding as inpaint/lama-video.py (the Clips text removal), for a single still:
+Same model as inpaint/lama-remove.py (the Clips text removal), for a single still:
     python lama-image.py --image IN.png --regions '[{"x1":..,"y1":..,"x2":..,"y2":..}]' --out OUT.png
 Prints INPAINT_DONE <out> <seconds> or INPAINT_ERROR <message>. Runs in ComfyUI's embedded python.
 """
 import argparse
-import importlib.util
 import json
 import os
 import sys
@@ -15,12 +14,20 @@ import cv2
 import numpy as np
 import torch
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-_spec = importlib.util.spec_from_file_location("lama_video", os.path.join(HERE, "lama-video.py"))
-_lv = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_lv)
-build_mask = _lv.build_mask
-LAMA_MODEL = _lv.LAMA_MODEL
+LAMA_MODEL = os.environ.get("LAMA_MODEL", "")
+
+
+def build_mask(W, H, regions, pad):
+    """White (255) rectangle mask for the regions, padded, as uint8 HxW."""
+    mask = np.zeros((H, W), dtype=np.uint8)
+    for r in regions:
+        x1 = max(0, int(round((r["x1"] - pad) * W)))
+        y1 = max(0, int(round((r["y1"] - pad) * H)))
+        x2 = min(W, int(round((r["x2"] + pad) * W)))
+        y2 = min(H, int(round((r["y2"] + pad) * H)))
+        if x2 - x1 >= 2 and y2 - y1 >= 2:
+            mask[y1:y2, x1:x2] = 255
+    return mask
 
 
 def main():

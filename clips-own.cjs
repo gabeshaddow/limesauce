@@ -100,7 +100,8 @@ function createClipsOwn({ dataDir, ffbin = require('./paths.cjs').FFMPEG_DIR,
   /** The source video on disk, without downloading: recipe file, the original file, the cache. */
   function localSource(recipe) {
     const s = (recipe && recipe.source) || {};
-    for (const f of [s.file, s.kind === 'file' ? s.path : null, cached(s.key)]) if (ok(f)) return slash(f);
+    // A used download counts as new again, so the sweep (leftovers-sweep.cjs) drops the ones nobody opens first.
+    for (const f of [s.file, s.kind === 'file' ? s.path : null, cached(s.key)]) if (ok(f)) { if (f === cached(s.key)) { try { const t = new Date(); fs.utimesSync(f, t, t); } catch { /* read only */ } } return slash(f); }
     return null;
   }
 

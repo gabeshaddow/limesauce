@@ -1,7 +1,7 @@
 'use strict';
 // Creative Studio 'Remove text' (DIRECTIVE-PRODUCTION-HARDENING issue e): find text on an image output with the
 // local ComfyUI vision model (source-clean detectBoxesInFrame, an image prompt), then remove it with the local
-// LaMa model (inpaint/lama-image.py, the same big-lama.pt and mask builder the Clips removal uses). The result
+// LaMa model (inpaint/lama-image.py, the same big-lama.pt the Clips removal uses, fetched by text-model.cjs). The result
 // is a new sibling file next to the original (<name>_notext.<ext>); the original is never touched.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -61,14 +61,17 @@ function siblingOut(file) {
   throw new Error('Too many cleaned copies next to this image.');
 }
 
-function createImageTextRemover({ comfyRoot, roots = [], detect = (f, n) => SC.detectBoxesInFrame(f, n, IMAGE_PROMPT), python = SC.LAMA_PY, tool = path.join(__dirname, 'inpaint', 'lama-image.py'), spawnImpl = spawn, needsParts = false }) {
+function createImageTextRemover({ comfyRoot, roots = [], detect = (f, n) => SC.detectBoxesInFrame(f, n, IMAGE_PROMPT), python = SC.LAMA_PY, tool = path.join(__dirname, 'inpaint', 'lama-image.py'), spawnImpl = spawn, model = null }) {
   async function findText(ref) {
     const file = resolveImage(ref, { comfyRoot, roots });
     if (!file) return { ok: false, error: 'This image is not on disk in the Studio output folder.' };
-    if (needsParts && !(fs.existsSync(SC.LAMA_MODEL) && fs.existsSync(python))) return { ok: false, error: 'This tool needs the LaMa model, and LimeSauce cannot download it yet. Put big-lama.pt in the models, lama folder of ComfyUI, then try again.' };
+    if (model && !model.engine()) return { ok: false, error: 'Set up ComfyUI first. This tool runs on it.' };
+    if (model && !model.ready()) return { ok: false, needsModel: true, error: 'This tool needs a small model first.' };
     const t0 = Date.now();
-    const boxes = await detect(file, `cc_rmtext_${idFor(file)}${path.extname(file)}`);
-    return { ok: true, file, regions: (boxes || []).map(b => ({ x1: b.x1, y1: b.y1, x2: b.x2, y2: b.y2, label: b.label || '' })), ms: Date.now() - t0 };
+    // Finding the text needs one more model that not everyone has. Without it the person draws the boxes.
+    let boxes, noFinder = false;
+    try { boxes = await detect(file, `cc_rmtext_${idFor(file)}${path.extname(file)}`); } catch (e) { noFinder = true; console.error('[remove text] no finder:', (e && e.message) || e); }
+    return { ok: true, file, noFinder, regions: (boxes || []).map(b => ({ x1: b.x1, y1: b.y1, x2: b.x2, y2: b.y2, label: b.label || '' })), ms: Date.now() - t0 };
   }
   function removeText(ref, regionsIn) {
     const file = resolveImage(ref, { comfyRoot, roots });
@@ -98,10 +101,12 @@ function createImageTextRemover({ comfyRoot, roots = [], detect = (f, n) => SC.d
   return { findText, removeText, resolve: (ref) => resolveImage(ref, { comfyRoot, roots }) };
 }
 
-function registerImageTextIpc({ ipcMain, isLocked, lockedReply, comfyRoot, roots }) {
-  const R = createImageTextRemover({ comfyRoot, roots, needsParts: true });
+function registerImageTextIpc({ ipcMain, isLocked, lockedReply, comfyRoot, roots, backupFetch }) {
+  const model = require('./text-model.cjs').createTextModel({ dest: SC.LAMA_MODEL, python: SC.LAMA_PY, backupFetch, log: (m) => console.log('[remove text]', m) });
+  const R = createImageTextRemover({ comfyRoot, roots, model });
   const gate = (fn) => async (_e, ...a) => { if (isLocked()) return lockedReply(); try { return await fn(...a); } catch (e) { return { ok: false, error: String((e && e.message) || e) }; } };
   ipcMain.handle('cc:studio:findText', gate((ref) => R.findText(ref)));
+  ipcMain.handle('cc:studio:textModel', gate((op) => (op === 'get' ? model.get() : op === 'stop' ? model.stop() : model.status())));
   ipcMain.handle('cc:studio:removeText', gate((ref, regions) => R.removeText(ref, regions)));
   return R;
 }

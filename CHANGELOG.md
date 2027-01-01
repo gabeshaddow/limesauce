@@ -1,5 +1,19 @@
 # What is new in LimeSauce
 
+## 0.3.3 (January 2027)
+
+- **Update with one click:** the top bar says "You're on the latest update", or shows an Update button. LimeSauce closes,
+  updates in a small window and opens again. If a step fails, the old version is put back. Windows only so far. Coming from
+  0.3.2 or older, update by hand one last time.
+- **Your AI keys are locked:** keys for Claude, ChatGPT and Gemini were saved as plain text. They are now locked with the
+  protection of Windows, and the plain file is deleted.
+- **Remove text** on pictures did not work for anyone. It does now, and its model is one download inside the app.
+- **Jobs** that were cut off go on by themselves after every restart, unless they got stuck at the same place 3 times.
+- **Less clutter on your disk:** old working files and very old finished jobs are cleaned up. Your pictures and videos stay.
+- **MiniMax H3** no longer loads two speed add-ons at once when you pick the 4 step one.
+- **Smaller fixes:** the look for a new version is tried again when it failed, and some chat models no longer show a size
+  that is too big.
+
 ## 0.3.2 (January 2027)
 
 - **No empty cards:** a project with nothing made yet shows an example picture for its kind, marked Example. A person without

@@ -110,6 +110,7 @@ contextBridge.exposeInMainWorld('cc', {
   },
   // Downloader: one channel, a fixed list of actions (look-up, queue, pause, folder, update). Changes are pushed on cc:dl:changed.
   dl: (op, ...args) => ipcRenderer.invoke('cc:dl', op, ...args),
+  updateApp: (op) => ipcRenderer.invoke('cc:updates:app', op),
   updatesCheck: (o) => ipcRenderer.invoke('cc:updates:check', o),
   // GIF maker: one channel, a fixed list of actions (status, probe, frames, plan, estimate, make, cancel, the list of what was made).
   gif: (op, ...args) => ipcRenderer.invoke('cc:gif', op, ...args),
@@ -179,6 +180,7 @@ contextBridge.exposeInMainWorld('cc', {
   editorProbe: (p) => ipcRenderer.invoke('cc:editor:probe', p),
   editorFrame: (p, t, height) => ipcRenderer.invoke('cc:editor:frame', p, t, height),
   studioFindText: (ref) => ipcRenderer.invoke('cc:studio:findText', ref),
+  studioTextModel: (op) => ipcRenderer.invoke('cc:studio:textModel', op),
   studioRemoveText: (ref, regions) => ipcRenderer.invoke('cc:studio:removeText', ref, regions),
   editorExport: (o) => ipcRenderer.invoke('cc:editor:export', o),
   editorCancelExport: () => ipcRenderer.invoke('cc:editor:cancelExport'),

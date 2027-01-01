@@ -27,6 +27,8 @@ function gpuParent() { const st = gpuAls.getStore(); return st ? st.owner : null
 const ACTIVE = new Set(['queued', 'running', 'waiting-gpu']);
 const STOPPED = new Set(['error', 'cancelled', 'interrupted', 'paused']);
 const LOG_LINES = 40;
+const OVER = new Set(['done', 'error', 'cancelled']);
+const KEEP_JOBS = 500, KEEP_DAYS = 90, AUTO_TRIES = 3;
 
 function iso(ms) { return new Date(ms).toISOString(); }
 function newId(prefix = 'job') { return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`; }
@@ -265,9 +267,20 @@ function createJobsCore({ file = null, store = null, gpu = null, estimates = nul
   // Jobs of a tool that was taken out stay in the file but are not listed: nothing could retry, open or clear them.
   for (const j of initial.jobs || []) if (!RETIRED_KINDS.has(j.kind)) jobs.set(j.id, j);
   for (const s of initial.steps || []) { if (!jobs.has(s.jobId)) continue; if (!steps.has(s.jobId)) steps.set(s.jobId, new Map()); steps.get(s.jobId).set(s.name, s); }
+  // Old finished jobs leave the list: the newest 500 stay, and so does everything from the last 90 days. Their files are not touched.
+  for (const j of [...jobs.values()].filter((x) => x.source === 'engine' && OVER.has(x.status)).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(KEEP_JOBS)) {
+    if (!(now() - Date.parse(j.updatedAt) > KEEP_DAYS * 864e5)) continue;
+    jobs.delete(j.id); steps.delete(j.id); st.apply({ op: 'del', id: j.id });
+  }
+  const doneSteps = (id) => [...(steps.get(id) || new Map()).values()].filter((s) => s.state === 'done').length;
   for (const j of jobs.values()) {
+    // It went on by itself last time and was cut off again: it may go on once more, unless it got stuck at the same place 3 times.
+    if (j.autoResumed && ACTIVE.has(j.status)) {
+      if (doneSteps(j.id) > (j.autoFrom || 0)) j.autoTries = 0;
+      if ((j.autoTries == null ? 1 : j.autoTries) < AUTO_TRIES) j.autoResumed = false;
+    }
     if (j.source === 'engine' && ACTIVE.has(j.status)) {
-      j.lastRunningAt = j.updatedAt || null; j.status = 'interrupted'; j.interruptedAt = iso(now()); j.note = 'LimeSauce closed while this was running. Press Resume: finished steps are kept.';
+      j.lastRunningAt = j.updatedAt || null; j.status = 'interrupted'; j.interruptedAt = iso(now()); j.note = j.autoResumed ? 'LimeSauce closed 3 times at the same place in this job, so it waits for you. Press Resume: finished steps are kept.' : 'LimeSauce closed while this was running. Press Resume: finished steps are kept.';
       for (const s of (steps.get(j.id) || new Map()).values()) if (['running', 'waiting-gpu'].includes(s.state)) { s.state = 'interrupted'; s.detail = 'Stopped when LimeSauce closed.'; st.apply({ op: 'step', row: s }); }
       st.apply({ op: 'job', row: j });
     }
@@ -438,8 +451,9 @@ function createJobsCore({ file = null, store = null, gpu = null, estimates = nul
     const promise = run(id);
     return { ok: true, id, promise };
   }
-  function resume(id) {
+  function resume(id, { auto = false } = {}) {
     const j = jobs.get(id); if (!j) return { ok: false, error: 'No such job.' };
+    if (auto) { j.autoTries = (j.autoTries || 0) + 1; j.autoFrom = doneSteps(id); } else { j.autoTries = 0; j.autoResumed = false; }
     if (j.source === 'adapter') { const ad = adapters.get(j.kind); return ad && ad.resume ? ad.resume(j.extId) : { ok: false, error: 'Resume this one on its own page.' }; }
     if (running.has(id) || !STOPPED.has(j.status)) return { ok: false, error: 'Only stopped jobs can continue.' };
     for (const s of steps.get(id).values()) if (!['done', 'skipped'].includes(s.state)) { Object.assign(s, { state: 'pending', detail: '', pct: null }); saveStep(s); }
@@ -485,7 +499,7 @@ function createJobsCore({ file = null, store = null, gpu = null, estimates = nul
         if (!ad || !ad.autoResume || !ad.resume) continue;
         const age = now() - Date.parse(j.updatedAt || j.createdAt || 0);
         if (!(age <= maxAgeMs) || !filter(j)) { out.push({ id: j.id, kind: j.kind, resumed: false, note: j.note || 'Press Resume on its page.' }); continue; }
-        let r; try { r = ad.resume(j.extId); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
+        let r; try { r = resume(j.id, { auto: true }); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
         if (r && r.promise) r.promise.catch(() => {});
         out.push({ id: j.id, kind: j.kind, resumed: !!(r && r.ok), note: r && r.ok ? 'Continued after LimeSauce restarted.' : 'Could not continue: ' + ((r && r.error) || 'unknown reason') });
         continue;
@@ -499,7 +513,7 @@ function createJobsCore({ file = null, store = null, gpu = null, estimates = nul
       else if (def.resume === false) note = 'LimeSauce closed while this was running. ' + (def.noResumeWhy || 'This kind of job cannot continue half way: press Run again to start it over with the same settings.');
       else if (!(age <= maxAgeMs)) note = `LimeSauce closed while this was running, more than ${Math.round(maxAgeMs / 3600000)} hours ago, so it did not continue on its own. Press Resume: finished steps are kept.`;
       else if (!filter(j)) note = 'LimeSauce closed while this was running. Press Resume: finished steps are kept.';
-      else { const r = resume(j.id); resumed = !!(r && r.ok); if (r && r.promise) r.promise.catch(() => {}); if (!resumed) note = 'LimeSauce closed while this was running and it could not continue: ' + ((r && r.error) || 'unknown reason'); }
+      else { const r = resume(j.id, { auto: true }); resumed = !!(r && r.ok); if (r && r.promise) r.promise.catch(() => {}); if (!resumed) note = 'LimeSauce closed while this was running and it could not continue: ' + ((r && r.error) || 'unknown reason'); }
       j.autoResumed = true;
       if (resumed) { j.note = 'Continued after LimeSauce restarted. Finished steps were kept.'; saveJob(j); } else { j.note = note; saveJob(j); }
       out.push({ id: j.id, kind: j.kind, resumed, note: resumed ? j.note : note });

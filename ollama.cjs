@@ -16,6 +16,8 @@ let claims = 0;
 const claim = () => { let on = true; claims++; return () => { if (on) { on = false; claims--; } }; };
 
 /** What makes two installed names the same model: everything in the model file except how long its memory is. */
+/** The size its maker gives it ("35B" of "35B-A3B"). Ollama's own count is too high for some models that only use a part at a time. */
+const sizeName = (info) => (/^\d+(\.\d+)?[BM](?![a-z])/i.exec(String((info && info['general.size_label']) || '')) || [''])[0];
 function recipe(modelfile) {
   const lines = String(modelfile || '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   const isCtx = (l) => /^PARAMETER\s+num_ctx\s/i.test(l), c = lines.find(isCtx);
@@ -36,9 +38,9 @@ function createOllama({ base = BASE, fetchImpl = globalThis.fetch, now = () => D
       const list = (await json('/api/tags')).models || [];
       const rows = await Promise.all(list.map(async (m) => {
         const key = m.name + '|' + (m.digest || m.modified_at || '');
-        if (!caps.has(key)) { try { const s = await json('/api/show', { model: m.name }); caps.set(key, { can: s.capabilities || [], ...recipe(s.modelfile) }); } catch { return null; } }
-        const { can: c, same, ctx } = caps.get(key);
-        return c.includes('completion') ? { name: m.name, digest: m.digest || '', bytes: m.size || 0, params: (m.details && m.details.parameter_size) || '', tools: c.includes('tools'), vision: c.includes('vision'), same, ctx } : null;
+        if (!caps.has(key)) { try { const s = await json('/api/show', { model: m.name }); caps.set(key, { can: s.capabilities || [], size: sizeName(s.model_info), ...recipe(s.modelfile) }); } catch { return null; } }
+        const { can: c, same, ctx, size } = caps.get(key);
+        return c.includes('completion') ? { name: m.name, digest: m.digest || '', bytes: m.size || 0, params: size || (m.details && m.details.parameter_size) || '', tools: c.includes('tools'), vision: c.includes('vision'), same, ctx } : null;
       }));
       tags = rows.filter(Boolean);
     } catch { tags = null; }

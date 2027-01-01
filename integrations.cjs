@@ -108,7 +108,7 @@ function createIntegrations(opts = {}) {
   const localAppData = opts.localAppData || env.LOCALAPPDATA || P.LOCALAPPDATA;
 
   const hermesEnvFile = path.join(hermesHome, '.env');
-  const llmKeysFile = opts.llmKeysFile || path.join(configDir, 'llm-keys.json');
+  const llmKeys = opts.llmKeys || (() => readJSON(path.join(configDir, 'llm-keys.json')));
   const llamaKeyFile = path.join(configDir, 'llama-key.txt');
 
   let cache = null; // { at, records }
@@ -148,9 +148,9 @@ function createIntegrations(opts = {}) {
 
   /** Where a provider key NAME is present. Never the value. */
   function keyPresence(keysField, envName) {
-    const keys = readJSON(llmKeysFile) || {};
+    const keys = llmKeys() || {};
     const sources = [];
-    if (keys && typeof keys[keysField] === 'string' && keys[keysField].trim()) sources.push('llm-keys.json:' + keysField);
+    if (keys && typeof keys[keysField] === 'string' && keys[keysField].trim()) sources.push('llm-keys:' + keysField);
     if (typeof env[envName] === 'string' && env[envName].trim()) sources.push('process.env:' + envName);
     const he = hermesEnvNames();
     if (he.present && he.names.includes(envName)) sources.push('hermes/.env:' + envName);

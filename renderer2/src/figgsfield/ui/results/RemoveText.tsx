@@ -1,7 +1,7 @@
 // 'Remove text' on a Creative Studio image (issue e): the local vision model finds the text, you untick what
 // should stay or drag a box around anything it missed, the local LaMa model removes it, and a before/after
 // slider shows the result. The cleaned image is a new file next to the original.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cc, type TextRegion } from '../../../lib/api'
 import { fileUrl } from '../../../lib/fileUrl'
 import { recordLatency } from '../../../lib/livePreview'
@@ -13,7 +13,7 @@ type Region = TextRegion & { label?: string; on: boolean }
 const api = () => cc() as any
 
 export function RemoveText({ url }: { url: string }) {
-  const [phase, setPhase] = useState<'idle' | 'finding' | 'found' | 'removing' | 'done'>('idle')
+  const [phase, setPhase] = useState<'idle' | 'model' | 'finding' | 'found' | 'removing' | 'done'>('idle')
   const [regions, setRegions] = useState<Region[]>([])
   const [err, setErr] = useState('')
   const [note, setNote] = useState('')
@@ -21,18 +21,36 @@ export function RemoveText({ url }: { url: string }) {
   const [split, setSplit] = useState(50)
   const [draw, setDraw] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null)
   const box = useRef<HTMLDivElement>(null)
+  const [got, setGot] = useState(-1) // percent of the model download, -1 = not started
 
   const find = async () => {
     setErr(''); setNote(''); setResult(null); setPhase('finding')
     const t0 = performance.now()
     const r = await api().studioFindText?.(url).catch((e: any) => ({ ok: false, error: String(e?.message || e) }))
     if (!r) { setErr('Restart LimeSauce once to use Remove text.'); setPhase('idle'); return }
+    if (r.needsModel) { setPhase('model'); setGot(-1); return }
     if (!r.ok) { setErr(r.error || 'Could not look for text.'); setPhase('idle'); return }
     recordLatency('studioFindText', performance.now() - t0)
     setRegions((r.regions || []).map((x: Region) => ({ ...x, on: true })))
-    setNote(r.regions?.length ? `Found ${r.regions.length} text area${r.regions.length === 1 ? '' : 's'} in ${((r.ms || 0) / 1000).toFixed(1)} s. Untick what should stay, or drag a box around anything missed.` : 'No text found. Drag a box around the text to remove it.')
+    setNote(r.noFinder ? 'LimeSauce could not look for the text by itself. Drag a box around it.' : r.regions?.length ? `Found ${r.regions.length} text area${r.regions.length === 1 ? '' : 's'} in ${((r.ms || 0) / 1000).toFixed(1)} s. Untick what should stay, or drag a box around anything missed.` : 'No text found. Drag a box around the text to remove it.')
     setPhase('found')
   }
+  // The model download runs in main; this only asks how far it is, so leaving the picture does not stop it.
+  useEffect(() => {
+    if (phase !== 'model') return
+    let gone = false
+    const look = async () => {
+      const s = await cc().studioTextModel?.().catch(() => null); if (gone || !s) return
+      if (s.ready) { void find(); return }
+      if (s.state === 'failed') { setErr(s.error || 'The download did not work.'); setGot(-1) }
+      else setGot(s.state === 'loading' || s.state === 'checking' ? Math.floor(100 * (s.got || 0) / (s.total || 1)) : -1)
+    }
+    void look(); const t = window.setInterval(() => void look(), 700)
+    return () => { gone = true; window.clearInterval(t) }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase])
+  const getModel = async () => { setErr(''); setGot(0); const r = await cc().studioTextModel?.('get').catch(() => null); if (!r?.ok) { setErr(r?.error || 'The download did not start.'); setGot(-1) } }
+  const stopModel = () => { void cc().studioTextModel?.('stop'); setGot(-1) }
   const remove = async () => {
     const on = regions.filter(r => r.on).map(({ x1, y1, x2, y2 }) => ({ x1, y1, x2, y2 }))
     if (!on.length) { setErr('Pick at least one text area.'); return }
@@ -51,6 +69,11 @@ export function RemoveText({ url }: { url: string }) {
     <section className="fg-part" data-testid="remove-text">
       <h3 className="fg-caps">Remove text</h3>
       {phase === 'idle' && <button type="button" className={buttonClass("plain")} onClick={() => void find()}>Find text in this image</button>}
+      {phase === 'model' && <div className="space-y-2">
+        <p className="fg-small-note" role="status">{got < 0 ? 'This needs a small free model, 206 MB. You download it once.' : `Downloading, ${got}%`}</p>
+        {got < 0 ? <button type="button" className={buttonClass("plain")} onClick={() => void getModel()}>Download the model</button>
+          : <button type="button" className={buttonClass("small")} onClick={stopModel}>Stop</button>}
+      </div>}
       {phase === 'finding' && <p className="fg-small-note">Looking for text with the local vision model...</p>}
       {(phase === 'found' || phase === 'removing') && (
         <div className="space-y-2">

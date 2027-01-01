@@ -820,7 +820,7 @@ ipcMain.handle('cc:thumbs:get', (e, file, o) => appLocked() ? lockedReply() : me
 ipcMain.handle('cc:thumbs:stats', () => appLocked() ? lockedReply() : ({ ok: true, ...mediaThumbs.stats() }));
 ipcMain.handle('cc:thumbs:clear', () => appLocked() ? lockedReply() : ({ ok: true, ...mediaThumbs.clear() }));
 // Half-made thumbnails from a crash go, and the folder is trimmed to its limit, once the app has settled.
-setTimeout(() => { try { mediaThumbs.prune(); } catch { /* next start */ } }, 45000).unref?.();
+setTimeout(() => { try { mediaThumbs.prune(); } catch { /* next start */ } try { const r = require('./leftovers-sweep.cjs').sweep({ dataDir: DATA_DIR }); if (Object.values(r).some(Boolean)) console.log('[sweep]', JSON.stringify(r)); } catch { /* next start */ } }, 45000).unref?.();
 
 // Captions file: the words of a video with their times, as an .srt, through speech.cjs (the youtube-pipeline Python is
 // used only when it is the one listener on this PC).
@@ -894,7 +894,7 @@ const editorApi = require('./editor-ipc.cjs').registerEditorIpc({
   P, dataDir: DATA_DIR, jobsCore, mediaThumbs, speech, exportRoot: process.env.CC_EDITOR_EXPORT_DIR || null, // the override keeps proof runs out of your Videos folder
 });
 // Creative Studio 'Remove text' on image outputs (local vision model finds it, local LaMa removes it): image-text-remove.cjs.
-require('./image-text-remove.cjs').registerImageTextIpc({ ipcMain, isLocked: () => appLocked(), lockedReply, comfyRoot: P.COMFY_ROOT, roots: [path.join(P.HOME, 'Videos', require('./app-folder.cjs').APP_FOLDER)] });
+require('./image-text-remove.cjs').registerImageTextIpc({ ipcMain, isLocked: () => appLocked(), lockedReply, comfyRoot: P.COMFY_ROOT, roots: [path.join(P.HOME, 'Videos', require('./app-folder.cjs').APP_FOLDER)], backupFetch: (url, o) => require('./helpers.cjs').windowFetch(session)(url, o) });
 // Creative Studio 'Make perfect loop': resolve a ComfyUI output view URL to its local file
 // path so the shared Perfect Loop engine (which operates on real files) can run on a
 // generated clip. The file lives at COMFY_ROOT/output/<subfolder>/<filename>.
@@ -945,10 +945,10 @@ ipcMain.handle('cc:apps:status', async () => {
 });
 
 // ---------- llm providers (local 27B + ChatGPT via Hermes + Claude API) ----------
-// Keys live in the data dir: the app folder is replaced on every update. A file from before the move is copied over once.
-const LLM_KEYS_FILE = path.join(DATA_DIR, 'llm-keys.json');
-try { fs.copyFileSync(path.join(__dirname, 'config', 'llm-keys.json'), LLM_KEYS_FILE, fs.constants.COPYFILE_EXCL); } catch { /* nothing to carry over, or already there */ }
-function readLlmKeys() { try { return JSON.parse(fs.readFileSync(LLM_KEYS_FILE, 'utf8')); } catch { return {}; } }
+// Keys live in the data dir, locked with the OS keychain: llm-keys-store.cjs. A plain file of an older version is taken over once.
+const llmKeys = require('./llm-keys-store.cjs').createLlmKeys({ file: path.join(DATA_DIR, 'llm-keys.bin'), oldFiles: [path.join(DATA_DIR, 'llm-keys.json'), path.join(__dirname, 'config', 'llm-keys.json')] });
+const readLlmKeys = () => llmKeys.read();
+app.whenReady().then(readLlmKeys); // locks the plain file of an older version right away
 const HERMES_EXE = P.HERMES_EXE;
 // The chat model picked in the top bar (chat-models.cjs). One choice for every chat and every tool that writes words.
 const ollamaStarter = require('./ollama-start.cjs').createStarter();
@@ -1039,12 +1039,8 @@ async function saveLlmKey(provider, key) {
     if (/\s/.test(key.trim()) || key.length > 400) return { ok: false, error: 'That does not look like a key. Copy it again, without spaces.' };
     // A Google or OpenAI key is tried first by asking for the list of models, which costs nothing.
     if (provider === 'gemini' || provider === 'openai') { const r = await require('./cloud-chat.cjs').createCloudChat({ keyOf: () => key.trim() }).refresh(provider); if (!r.ok && [400, 401, 403].includes(r.status)) return { ok: false, error: 'The key was not accepted: ' + r.error }; }
-    const k = readLlmKeys();
     // The Claude key is read as 'anthropic' everywhere (chatClaude, integrations); 'claude' is the old form's name for it.
-    k[provider === 'claude' ? 'anthropic' : String(provider)] = key.trim();
-    fs.mkdirSync(path.dirname(LLM_KEYS_FILE), { recursive: true });
-    fs.writeFileSync(LLM_KEYS_FILE, JSON.stringify(k, null, 1), { mode: 0o600 });
-    return { ok: true };
+    return llmKeys.set(provider === 'claude' ? 'anthropic' : String(provider), key.trim());
   } catch (err) { return { ok: false, error: String(err.message || err) }; }
 }
 ipcMain.handle('cc:llm:setkey', (e, provider, key) => saveLlmKey(provider, key));
@@ -1063,7 +1059,7 @@ require('./brain-hub.cjs').registerBrainHub({ ipcMain, hub: brainHub, connector:
   keys: {
     has: () => { const k = readLlmKeys(); return { chatgpt: !!k.openai, claude: !!k.anthropic, gemini: !!k.gemini }; },
     set: (id, key) => saveLlmKey(id === 'chatgpt' ? 'openai' : id, key),
-    drop: (id) => { const k = readLlmKeys(); delete k[id === 'chatgpt' ? 'openai' : id === 'claude' ? 'anthropic' : id]; fs.writeFileSync(LLM_KEYS_FILE, JSON.stringify(k, null, 1), { mode: 0o600 }); return { ok: true }; },
+    drop: (id) => llmKeys.drop(id === 'chatgpt' ? 'openai' : id === 'claude' ? 'anthropic' : id),
   } });
 // Local brain: the picked local model with Obsidian memory retrieval (the original cc:llm:chat path).
 async function chatLocalBrain(messages) {
@@ -1313,7 +1309,7 @@ ipcMain.handle('cc:xport:start', async () => {
 // cc:obsidian:diag (it includes vault diagnostics). Repairs are local and safe
 // only: open a folder/URL, re-run a check, start Xport Studio.
 const integrations = require('./integrations.cjs').createIntegrations({
-  hermesHome: HERMES_HOME, hermesExe: HERMES_EXE, configDir: path.join(__dirname, 'config'), llmKeysFile: LLM_KEYS_FILE, dataDir: DATA_DIR,
+  hermesHome: HERMES_HOME, hermesExe: HERMES_EXE, configDir: path.join(__dirname, 'config'), llmKeys: readLlmKeys, dataDir: DATA_DIR,
   vaultDiag: () => localVault.diag(), xportExe: XPORT_EXE,
 });
 ipcMain.handle('cc:integrations:status', async (e, opts) => {
@@ -1437,6 +1433,18 @@ app.on('before-quit', () => downloader.shutdown());
 const updatesCheck = require('./updates-check.cjs').createUpdatesCheck({
   appVersion: app.getVersion(),
   bins: { 'yt-dlp': P.YTDLP, 'gallery-dl': path.join(P.AGENT_APPS, 'gallery-dl', 'gallery-dl.exe'), ffmpeg: path.join(P.FFMPEG_DIR, 'ffmpeg.exe') },
+});
+// "Update now" (self-update.cjs): only on a click. It opens its own window, then LimeSauce closes so npm can replace its files.
+const selfUpdate = require('./self-update.cjs').createSelfUpdate({ dir: __dirname, packaged: app.isPackaged, release: require('./updates-check.cjs').readRelease(), args: process.argv.slice(1).filter((a) => a.startsWith('--fresh=')) });
+ipcMain.handle('cc:updates:app', async (_e, op) => {
+  if (appLocked()) return lockedReply();
+  try {
+    if (op !== 'start') return { ok: true, ...(await selfUpdate.how()), running: jobsCore.summary().running };
+    const { app: a } = await updatesCheck.check();
+    const r = a.behind ? await selfUpdate.start(a.latest) : { ok: false, error: 'You already have the latest version.' };
+    if (r.ok) setTimeout(() => app.quit(), 600);
+    return r;
+  } catch (err) { return { ok: false, error: String((err && err.message) || err) }; }
 });
 ipcMain.handle('cc:updates:check', async (_e, o) => { if (appLocked()) return lockedReply(); try { return { ok: true, ...(await updatesCheck.check({ force: !!(o && o.force) })) }; } catch (err) { return { ok: false, error: String((err && err.message) || err) }; } });
 // The older link maker: its finished clips stay listed on the Clips page and its saved jobs resume. New clips are made by clipper.cjs.

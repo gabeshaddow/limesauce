@@ -145,7 +145,7 @@ test('claude and openai become needs_auth when no key name is present anywhere',
   fs.writeFileSync(path.join(f.cfg, 'llm-keys.json'), JSON.stringify({ anthropic: 'sk-ant-FAKE-2' }));
   const k = i.claudeKeyStatus();
   assert.equal(k.present, true);
-  assert.deepEqual(k.sources, ['llm-keys.json:anthropic']);
+  assert.deepEqual(k.sources, ['llm-keys:anthropic']);
   assert.ok(!JSON.stringify(k).includes('FAKE-2'));
   // process.env is another
   const j = make(f, { env: { ANTHROPIC_API_KEY: 'sk-ant-FAKE-3', PATH: '' } });
