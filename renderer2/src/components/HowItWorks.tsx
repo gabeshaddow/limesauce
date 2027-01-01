@@ -89,6 +89,9 @@ export function ThreeSteps() {
   )
 }
 
+/** "Mango Moon" -> MM: what a card shows until there is a photo. */
+const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map(w => [...w][0] || '').join('').toUpperCase()
+
 /** A person as a trading card. Their own colours make the frame. */
 export function PersonCard({ name, kind, picture, colors = [], voice, about, example, footer }: {
   name: string; kind: string; picture?: ReactNode; colors?: string[]; voice?: string; about?: string; example?: boolean; footer?: ReactNode
@@ -98,7 +101,7 @@ export function PersonCard({ name, kind, picture, colors = [], voice, about, exa
   return (
     <div className="flex h-full flex-col rounded-2xl p-2" style={{ background: `linear-gradient(150deg, ${a}, ${b})` }} data-person-card={example ? 'example' : 'real'}>
       <div className="relative aspect-[4/3] shrink-0 overflow-hidden rounded-xl">
-        {picture || <ColorTile id={kind} size={40} className="h-full w-full" />}
+        {picture || <ColorTile id={kind} size={40} className="h-full w-full">{initials(name) && <span className="text-display font-semibold">{initials(name)}</span>}</ColorTile>}
         {example && <span className="absolute left-2 top-2 rounded bg-surface px-2 py-0.5 text-micro font-semibold text-ink">Example</span>}
       </div>
       <div className="mt-2 flex-1 space-y-2 rounded-xl bg-surface p-3">

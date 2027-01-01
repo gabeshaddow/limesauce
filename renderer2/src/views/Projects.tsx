@@ -5,8 +5,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, ExternalLink, Link2, Plus, RefreshCw, Send, UserRound } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../design/ui/dialog'
 import { PageHeader, PageLoading } from '../components/ui'
-import { ChoiceCards, ColorTile, LoadFailed, ShowExample, ThreeSteps } from '../components/HowItWorks'
-import { PROJECT_LINE, PROJECT_OR_PERSON } from '../lib/howItWorks'
+import { ChoiceCards, ColorTile, useExamplePictures, LoadFailed, ShowExample, ThreeSteps } from '../components/HowItWorks'
+import { PROJECT_LINE, PROJECT_OR_PERSON, type ExampleId } from '../lib/howItWorks'
 import { openKitsPage } from '../lib/kits'
 import { MediaThumb } from '../components/MediaThumb'
 import { Lightbox, type LightboxItem } from '../components/Lightbox'
@@ -46,11 +46,17 @@ export function Projects({ request, onNavigate }: { request?: { id?: string }; o
   )
 }
 
-/** The project's own newest picture or video (projects-core cover()). With none, or one that cannot load, a coloured tile. */
+/** The project's own newest picture or video (projects-core cover()). With none, or one that cannot load, the shipped
+ *  example for this kind, marked Example, so the card is never empty. */
 function Cover({ cover, title, kind }: { cover: ProjectSummary['cover']; title: string; kind: string }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [cover?.url])
-  if (!cover || failed) return <ColorTile id={kind} size={40} className="aspect-video w-full" />
+  const none = !cover || failed, example = useExamplePictures(none)[kind as ExampleId]
+  if (none && example) return <span className="relative block" data-cover="example">
+    <MediaThumb className="aspect-video w-full" file={example} alt="" width={480} label={false} faces />
+    <span className="absolute left-2 top-2 rounded bg-surface px-2 py-0.5 text-micro font-semibold text-ink">Example</span>
+  </span>
+  if (none) return <ColorTile id={kind} size={40} className="aspect-video w-full" />
   const video = cover.video || (cover.type === 'video' ? cover.url : '')
   return video
     ? <MediaThumb className="aspect-video w-full" file={video} kind="video" alt={title} width={480} label={false} faces />

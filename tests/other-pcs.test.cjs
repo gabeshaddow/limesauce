@@ -23,7 +23,7 @@ test('a dropped model download goes on where it stopped', async () => {
   const srv = http.createServer((q, r) => {
     const from = Number((/bytes=(\d+)-/.exec(q.headers.range || '') || [])[1] || 0); ranges.push(from);
     r.writeHead(from ? 206 : 200, { 'content-length': body.length - from });
-    if (ranges.length === 1) r.write(body.subarray(0, 120000), () => setTimeout(() => r.destroy(), 60)); else r.end(body.subarray(from));
+    if (ranges.length === 1) r.write(body.subarray(0, 120000), () => { const saved = setInterval(() => { const p = fs.readdirSync(root).find((n) => n.endsWith('.part')); if (p && fs.statSync(path.join(root, p)).size) { clearInterval(saved); r.destroy(); } }, 10); }); else r.end(body.subarray(from));
   }); await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
   const url = 'http://127.0.0.1:' + srv.address().port + '/f';
   const store = require('../civitai-store.cjs').createCivitaiStore({ modelsRoot: root, browserDir: root, retryMs: 1, statfs: () => ({ bavail: 1e9, bsize: 4096 }),

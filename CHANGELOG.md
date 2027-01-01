@@ -1,5 +1,10 @@
 # What is new in LimeSauce
 
+## 0.3.2 (January 2027)
+
+- **No empty cards:** a project with nothing made yet shows an example picture for its kind, marked Example. A person without
+  a photo shows their initials.
+
 ## 0.3.1 (January 2027)
 
 **If you have 0.3.0, please update.** It fixes ways to lose work.
