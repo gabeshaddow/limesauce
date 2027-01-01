@@ -13,6 +13,7 @@
 //
 // The rules (choices, prompt form, plain words) are in easy-video-core.cjs.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { pipeline } = require('node:stream/promises');
@@ -63,12 +64,12 @@ function createEasyVideo({
     try {
       fs.mkdirSync(dataDir, { recursive: true });
       const rows = jobs.map((j) => ({ ...pub(j), ...(j.remote ? { remote: j.remote } : {}) }));
-      fs.writeFileSync(store + '.tmp', JSON.stringify({ jobs: rows })); fs.renameSync(store + '.tmp', store);
+      safeJson.writeJson(store, { jobs: rows }, { space: 0, once: true });
     } catch (e) { log('warn', 'the list could not be saved', { error: e.message }); }
   }
   function load() {
     if (loaded) return; loaded = true;
-    try { jobs = (JSON.parse(fs.readFileSync(store, 'utf8')).jobs || []).filter((j) => j && j.id && j.prompt && j.status); } catch { jobs = []; }
+    try { jobs = (safeJson.readJson(store, {}).jobs || []).filter((j) => j && j.id && j.prompt && j.status); } catch { jobs = []; }
     let cut = false;
     // Nothing starts by itself after a restart: the graphics card may be wanted for something else.
     for (const j of jobs) if (!ENDED.has(j.status)) { Object.assign(j, { status: 'failed', error: CLOSED, stage: '', percent: null, eta: null }); cut = true; }

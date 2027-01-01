@@ -15,6 +15,7 @@
 // Projects and exports live in the main process, survive tab switches, and push every change to
 // the page, so the page never polls. All heavy work is an outside program, so the window stays free.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -93,13 +94,13 @@ function createClipper({
   /** Progress can tick many times a second; the page hears about it at most four times a second. */
   const emit = (soon = false) => { if (!soon) { if (emitTimer) { clearTimeout(emitTimer); } return emitNow(); } if (!emitTimer) { emitTimer = setTimeout(emitNow, 250); if (emitTimer.unref) emitTimer.unref(); } };
   let unsaved = false; // the last try to write the list failed, so what is on the page would be gone after a restart
-  const persist = () => { try { fs.mkdirSync(dataDir, { recursive: true }); const tmp = store + '.tmp'; fs.writeFileSync(tmp, JSON.stringify({ v: 1, speeds, projects: projects.map(pub), exports: exportsList.map(pub) })); fs.renameSync(tmp, store); unsaved = false; } catch { unsaved = true; } }; // whole or not at all: a power cut must not cost every clip
+  const persist = () => { try { safeJson.writeJson(store, { v: 1, speeds, projects: projects.map(pub), exports: exportsList.map(pub) }, { space: 0, once: true }); unsaved = false; } catch { unsaved = true; } }; // whole or not at all: a power cut must not cost every clip
   const changed = () => { persist(); emit(); };
 
   function load() {
     if (loaded) return;
     loaded = true;
-    try { const j = JSON.parse(fs.readFileSync(store, 'utf8')); projects = (j.projects || []).filter((p) => p && p.id && (p.file || p.link)); speeds = j.speeds && typeof j.speeds === 'object' ? j.speeds : {}; exportsList = (j.exports || []).filter((e) => e && e.id); } catch { projects = []; exportsList = []; try { if (has(store)) fs.copyFileSync(store, store + '.damaged'); } catch {} }
+    try { const j = safeJson.readJson(store, {}); projects = (j.projects || []).filter((p) => p && p.id && (p.file || p.link)); speeds = j.speeds && typeof j.speeds === 'object' ? j.speeds : {}; exportsList = (j.exports || []).filter((e) => e && e.id); } catch { projects = []; exportsList = []; try { if (has(store)) fs.copyFileSync(store, store + '.damaged'); } catch {} }
     // Nothing survives a restart half done; it says so and can be started again.
     for (const p of projects) if (['queued', 'working'].includes(p.status)) { p.status = 'cancelled'; p.error = 'Stopped when LimeSauce closed.'; p.percent = 0; }
     // clips saved by an older version get today's caption ids and fields; nothing about where they are cut changes

@@ -1,6 +1,7 @@
 'use strict';
 // Paths, small file helpers and the generation-record store shared by the model bridge.
 const fs = require('node:fs');
+const safeJson = require('../safe-json.cjs');
 const path = require('node:path');
 const P = require('../paths.cjs');
 const ROOT = P.MODELS_ROOT;
@@ -12,8 +13,9 @@ function json(p, fallback) { try { return JSON.parse(fs.readFileSync(p, 'utf8'))
 const MEDIA_PORT = 37840;
 const STUDIO_DIR = P.STUDIO_DIR;
 const GENERATIONS = path.join(STUDIO_DIR, 'studio-generations.json');
-function loadGenerations() { try { return JSON.parse(fs.readFileSync(GENERATIONS, 'utf8')); } catch { return []; } }
-function saveGenerations(list) { try { fs.mkdirSync(STUDIO_DIR, { recursive: true }); fs.writeFileSync(GENERATIONS, JSON.stringify(list, null, 2)); } catch {} }
+// A history that cannot be read is never written over (safe-json.cjs). A record that could not be saved is said in the log.
+function loadGenerations() { return safeJson.readJson(GENERATIONS, [], Array.isArray); }
+function saveGenerations(list) { try { safeJson.writeJson(GENERATIONS, list, { space: 2 }); } catch (e) { console.error('[studio] history not saved: ' + e.message); } }
 function findFfmpeg() {
   const base = P.HERMES_TOOLS;
   const candidates = [path.join(P.FFMPEG_DIR, 'ffmpeg.exe')]; // the one the app uses, a fetched one included

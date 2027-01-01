@@ -12,6 +12,7 @@ import { SetupList, useSetupCheck } from './SetupCheck'
 import { openSetup } from '../lib/setupWindow'
 import { ConnectionMap } from './ConnectionMap'
 import { Credits } from './Credits'
+import { reportUrl } from '../lib/report'
 import { TEXT_SIZES, useTheme, type TextSize } from '../lib/theme'
 import { useProfileName, setProfileName } from '../lib/profile'
 import { usePaths } from '../lib/paths'
@@ -120,7 +121,8 @@ export function SettingsSheet({ section, onClose, onOpenSection }: { section?: s
     { label: 'Picture engine', path: paths.comfyRoot || '', key: 'comfyRoot' as const },
     { label: 'Video tool', path: paths.ffmpegDir || '', key: 'ffmpegDir' as const },
     { label: 'Helper apps', path: paths.agentApps || '', key: 'agentApps' as const },
-    { label: 'Things you make', path: paths.higgsfieldDir },
+    { label: 'Made in Create', path: paths.comfyRoot ? paths.comfyRoot.replace(/[\\/]+$/, '') + '/output' : '' },
+    { label: 'Clips, edits and GIFs', path: paths.higgsfieldDir },
     { label: 'Captions and uploads', path: paths.facelessRoot },
     { label: 'Notes', path: vaultPath, key: 'vaultRoot' as const },
     { label: 'Notes backups', path: paths.vaultBackups },
@@ -259,6 +261,9 @@ export function SettingsSheet({ section, onClose, onOpenSection }: { section?: s
         </Group>
           </>}
           {at === 'about' && <>
+        <Group title="Help">
+          <Version />
+        </Group>
         <Group title="Shortcuts">
           <ul className="space-y-1">
             {SHORTCUTS.map(s => <li key={s.keys} className="flex items-center gap-2 text-caption text-dim"><Kbd>{s.keys}</Kbd>{s.does}</li>)}
@@ -275,6 +280,17 @@ export function SettingsSheet({ section, onClose, onOpenSection }: { section?: s
         </div>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function Version() {
+  const [v, setV] = useState('')
+  useEffect(() => { void cc().updatesCheck?.().then(r => setV(r?.app?.version || '')).catch(() => {}) }, [])
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="min-w-0 flex-1 text-caption text-dim">{v ? `This is LimeSauce ${v}. ` : ''}Something does not work? Tell us on GitHub. You see everything before it is sent.</span>
+      <Button size="small" onClick={() => void cc().openExternal?.(reportUrl(v))} data-report>Report a problem</Button>
+    </div>
   )
 }
 

@@ -338,11 +338,19 @@ function createLiveCaptions({ ffmpeg, ffprobe = null, fontsDir, roots = [], spaw
       const fresh = readSidecar(f) || doc;
       const versions = Array.isArray(fresh.versions) ? fresh.versions.slice() : [];
       const n = (versions.reduce((m, v) => Math.max(m, v.n || 0), 0)) + 1;
-      if (fs.existsSync(f)) { moveFile(f, p.version(n)); versions.push({ n, file: slash(p.version(n)), track: fresh.track, at: now(), changes: job.changes }); }
-      moveFile(tmp, f);
+      const note = () => require('./safe-json.cjs').writeJson(p.json, fresh);
+      fresh.versions = versions;
+      if (fs.existsSync(f)) {
+        // Written down before anything moves, so Undo can find the clip even when LimeSauce stops half way.
+        versions.push({ n, file: slash(p.version(n)), track: fresh.track, at: now(), changes: job.changes }); note();
+        moveFile(f, p.version(n));
+      }
+      try { moveFile(tmp, f); } catch (e) {
+        if (!fs.existsSync(f) && fs.existsSync(p.version(n))) { moveFile(p.version(n), f); versions.pop(); note(); }
+        throw e;
+      }
       while (versions.length > KEEP_VERSIONS) { const old = versions.shift(); if (old.file) fs.rmSync(old.file, { force: true }); }
-      fresh.track = job.track; fresh.versions = versions; fresh.updatedAt = now();
-      fs.writeFileSync(p.json, JSON.stringify(fresh, null, 1));
+      fresh.track = job.track; fresh.updatedAt = now(); note();
       job.progress = 1; job.state = 'done'; job.seconds = Math.round((now() - job.startedAt) / 100) / 10;
     } finally {
       fs.rmSync(assFile, { force: true });
@@ -371,8 +379,10 @@ function createLiveCaptions({ ffmpeg, ffprobe = null, fontsDir, roots = [], spaw
     if (!versions.length) return { ok: false, error: 'There is no earlier version to go back to.' };
     const last = versions.pop();
     const p = sidecarPaths(f);
-    fs.rmSync(f, { force: true });
-    moveFile(last.file, f);
+    const aside = f + '.undo'; // the version being replaced goes only once the earlier one is back
+    if (fs.existsSync(f)) moveFile(f, aside);
+    try { moveFile(last.file, f); } catch (e) { if (fs.existsSync(aside)) moveFile(aside, f); return { ok: false, error: 'The earlier version could not be put back: ' + e.message }; }
+    fs.rmSync(aside, { force: true });
     doc.track = last.track; doc.versions = versions; doc.updatedAt = now();
     fs.writeFileSync(p.json, JSON.stringify(doc, null, 1));
     emit();

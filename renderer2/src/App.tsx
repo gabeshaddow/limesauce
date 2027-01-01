@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Coffee, MessageSquare, Search, Brain, HardDrive, Sparkles, Plug, Clock3, Circle, FolderKanban, Settings2, Menu, Wrench, ScrollText, SunMoon } from 'lucide-react'
 import { StatusStrip } from './components/panels'
+import { NewVersion } from './components/NewVersion'
 import { RAIL_ICONS } from './components/shell/railIcons'
 import { Rail } from './components/shell/Rail'
 import { Tooltip, TooltipProvider } from './design/ui/tooltip'
@@ -337,6 +338,7 @@ function AppShell() {
           <div className="flex-1" />
           <ActivityTray onOpen={() => setView({ type: 'fleet', tab: 'live' })} onOpenJob={(job) => setView({ type: 'fleet', tab: 'live', job })} onOpenNeeds={() => setView({ type: 'fleet', tab: 'needs' })} onOpenPage={pick}
             footer={<div className="flex flex-wrap gap-2"><StatusStrip data={data} llm={llm} apps={apps} integrations={integrations} onOpenIntegrations={() => setView({ type: 'fleet', tab: 'health' })} /></div>} />
+          <NewVersion />
           {owner?.github && (
             <Tooltip label={'GitHub: ' + owner.github} side="bottom">
               <a className="btn btn-ghost btn-icon" href={'https://github.com/' + owner.github} target="_blank" rel="noreferrer" aria-label={'GitHub: ' + owner.github} data-profile-github><GithubMark size={16} /></a>

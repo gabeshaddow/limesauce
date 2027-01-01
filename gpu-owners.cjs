@@ -73,7 +73,7 @@ function run(exe, args, ms = 6000) {
 async function processInfo(pids) {
   const map = new Map();
   if (!pids.length || process.platform !== 'win32') return map;
-  const ps = 'Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Compress';
+  const ps = 'try{[Console]::OutputEncoding=[Text.Encoding]::UTF8}catch{};Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Compress';
   try {
     const rows = JSON.parse(await run('powershell.exe', ['-NoProfile', '-Command', ps], 15000) || '[]');
     for (const r of [].concat(rows)) map.set(r.ProcessId, { name: r.Name, ppid: r.ParentProcessId, cmd: r.CommandLine || '' });

@@ -82,6 +82,8 @@ const gbText = (mb) => { const g = mb / 1024; return (g >= 10 ? Math.round(g) : 
  *   when it is loaded AND idle on two probes; a busy model is never touched, the job waits and says why.
  * - `probe()` reports work outside Mission Control (the owner's own ComfyUI queue); it is read when nothing of
  *   ours holds the GPU. It never touches the router or a ComfyUI prompt.
+ * - Work that wants more than the whole card (the estimates are from a 32 GB one) waits for most of the card and then
+ *   starts: ComfyUI keeps what does not fit in normal memory. Waiting for the full number would be waiting for ever.
  * - `alone: true` work is sized for admission but never shares the card (FreeVideo fills whatever is free).
  * claim/unclaim let adapted modules that run their own GPU work say "I am on the GPU now".
  */
@@ -152,12 +154,18 @@ function createGpuScheduler({ hygiene = null, probe = null, pollMs = 15000, slee
     let held = 0;
     if (me.comfy && vram.comfyHeld && !busy.some((b) => b.comfy)) { try { held = Number(await vram.comfyHeld()) || 0; } catch { held = 0; } }
     const avail = Math.max(0, free - loading + held);
-    if (avail >= me.needMb + marginMb) return { go: true };
+    let want = me.needMb + marginMb, gbs = me.needMb;
+    if (vram.total) {
+      let total = 0; try { total = Number(await vram.total()) || 0; } catch { total = 0; }
+      if (total && want > total * 0.9) { want = gbs = Math.round(total * 0.75); }
+    }
+    me.wantMb = want;
+    if (avail >= want) return { go: true };
     let llmLine = '';
     let llmLoaded = false;
     if (llm && llm.status) { try { llmLoaded = (await llm.status()) === 'loaded'; } catch { llmLoaded = false; } }
     if (llmLoaded) llmLine = ` The local chat model holds about ${gbText(llm.residentMb || 29 * 1024)}; it is unloaded when it is idle.`;
-    return { go: false, reason: `needs ${gbText(me.needMb)}, ${gbText(avail)} free`, text: `Waiting: needs ${gbText(me.needMb)}, ${gbText(avail)} free.${llmLine}`, llm: llmLoaded && !busy.length };
+    return { go: false, reason: `needs ${gbText(gbs)}, ${gbText(avail)} free`, text: `Waiting: needs ${gbText(gbs)}, ${gbText(avail)} free.${llmLine || (gbs < me.needMb ? ' Close other programs that use the graphics card.' : '')}`, llm: llmLoaded && !busy.length };
   }
 
   async function acquire(owner, { label = '', signal = null, onWait = () => {}, priority = 'normal', vramGb = null, comfy = false, alone = false, engine = null } = {}) {
@@ -172,7 +180,7 @@ function createGpuScheduler({ hygiene = null, probe = null, pollMs = 15000, slee
         onWait({ reason: a.reason, text: a.text, position: ordered().indexOf(me) + 1, of: queue.length });
         if (a.llm && llm && llm.freeFor && now() - llmTriedAt >= llmRetryMs) {
           llmTriedAt = now();
-          try { const r = await llm.freeFor(me.needMb + marginMb, { maxWaitMs: 0, signal }); if (r && r.unloaded) continue; } catch (e) { if (e && e.cancelled) throw e; }
+          try { const r = await llm.freeFor(me.wantMb || me.needMb + marginMb, { maxWaitMs: 0, signal }); if (r && r.unloaded) continue; } catch (e) { if (e && e.cancelled) throw e; }
         }
         const quick = holders.length || claims.size || ordered()[0] !== me;
         await sleep(quick ? Math.min(pollMs, 1000) : pollMs);

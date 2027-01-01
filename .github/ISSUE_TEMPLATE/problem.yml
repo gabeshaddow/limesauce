@@ -1,0 +1,26 @@
+name: Something does not work
+description: Tell us what went wrong. A few words are enough.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      placeholder: I pressed Generate in Create and it said...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LimeSauce version
+      description: Settings, then About.
+  - type: input
+    id: pc
+    attributes:
+      label: Your graphics card and how much memory it has
+      placeholder: RTX 3060, 12 GB
+  - type: textarea
+    id: more
+    attributes:
+      label: The error text or a screenshot
+      description: This page is public. Leave out keys, names and folders you do not want others to see.

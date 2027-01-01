@@ -1,10 +1,27 @@
 # What is new in LimeSauce
 
-## Since 0.3.0
+## 0.3.1 (January 2027)
+
+**If you have 0.3.0, please update.** It fixes ways to lose work.
 
 - **Connect AIs:** a new page in Notes. Claude, ChatGPT, Gemini, the models on your PC and other apps can share one memory,
   with a switch and a folder list for each, a history and undo. Online AIs start off. Not every app has been tried yet.
 - **Gemini and ChatGPT** can answer in the chat with your own key.
+- **Your work is safer:** a damaged or busy file no longer empties your projects or your history. LimeSauce keeps the last
+  good copy, and never saves over a file it could not read.
+- **The README was wrong** about starting over. The app's data folder can hold the pictures and videos you made, so copy
+  them first. Settings, then Folders, now shows where they are.
+- **Smaller graphics cards:** draft previews, character sheets, new takes in the Editor and Easy video no longer wait for
+  ever on cards with less than 24 GB. They can still be slow there, and a model can still be too big for a card.
+- **Connect AIs:** a memory that may come from a folder you kept from an AI is not shown to it until you share it. An AI
+  with only some folders gets no prompts or job errors. A save can always be undone, even after a lot of other lines.
+- **Captions and titles** work with a model on your PC again when there is no notes folder.
+- **Names such as José or Иван** in a Windows user folder no longer confuse the check for ComfyUI. Lyric videos work in a
+  user folder with a space in its name.
+- **Remove text and captions** never replace an earlier result, and a caption save that fails puts your clip back.
+- **Model downloads** go on where they stopped when the connection drops. Older model files that can carry a program are
+  only downloaded when Civitai's scans found nothing.
+- **Report a problem:** in Settings, then About. The top bar says when a new version is out.
 
 ## 0.3.0 (December 2026)
 

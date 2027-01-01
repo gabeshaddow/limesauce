@@ -5,6 +5,7 @@
 // Every number the page shows (facts, frames, percent, sizes) comes from ffprobe, ffmpeg's own
 // progress output or the finished file. The rules are in gif-core.cjs.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -67,12 +68,12 @@ function createGifMaker({ ffmpeg, ffprobe = null, outDir, dataDir = null, cacheD
   const list = () => { load(); return recent.map((r) => ({ ...r, missing: !fs.existsSync(r.file) })); };
   const state = () => ({ job: pubJob(), recent: list() });
   const emit = () => { const s = state(); for (const cb of listeners) { try { cb(s); } catch {} } };
-  const persist = () => { try { fs.mkdirSync(data, { recursive: true }); fs.writeFileSync(store, JSON.stringify({ recent })); } catch {} };
+  const persist = () => { try { safeJson.writeJson(store, { recent }, { space: 0, once: true }); } catch {} };
 
   function load() {
     if (loaded) return;
     loaded = true;
-    try { recent = (JSON.parse(fs.readFileSync(store, 'utf8')).recent || []).filter((r) => r && r.id && r.file); } catch { recent = []; }
+    try { recent = (safeJson.readJson(store, {}).recent || []).filter((r) => r && r.id && r.file); } catch { recent = []; }
     // Work folders left by a run that was cut off (the app was closed or killed) go once they are days old.
     try {
       const old = Date.now() - WORK_DAYS * 864e5;

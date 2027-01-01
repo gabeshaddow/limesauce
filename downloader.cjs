@@ -10,6 +10,7 @@
 //    Nothing ever starts by itself: after a restart, unfinished downloads wait as Paused.
 // The rules (which qualities to offer, the exact arguments, reading progress, plain-word errors) are in dl-core.cjs.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawn, execFile } = require('node:child_process');
@@ -30,7 +31,7 @@ function createDownloader({ bin, galleryBin = '', ffmpeg = '', outDir, dataDir, 
   let jobs = [];
   let settings = { concurrency: 2, outDir: '', cookies: '' };
   try {
-    const saved = JSON.parse(fs.readFileSync(store, 'utf8'));
+    const saved = safeJson.readJson(store, {});
     jobs = (saved.jobs || []).map(core.migrateJob).filter(Boolean);
     const s = saved.settings || {};
     settings = { concurrency: core.clampConcurrency(s.concurrency), outDir: typeof s.outDir === 'string' ? s.outDir : '', cookies: core.BROWSERS.includes(s.cookies) ? s.cookies : '' };
@@ -46,7 +47,7 @@ function createDownloader({ bin, galleryBin = '', ffmpeg = '', outDir, dataDir, 
 
   const save = () => {
     lastSave = now();
-    try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(store, JSON.stringify({ jobs: jobs.filter((j, i) => i < KEEP || ACTIVE.has(j.status)), settings }, null, 1)); } catch { /* best effort */ }
+    try { safeJson.writeJson(store, { jobs: jobs.filter((j, i) => i < KEEP || ACTIVE.has(j.status)), settings }, { once: true }); } catch { /* best effort */ }
   };
   const publicJob = (j) => { const { choice, ...rest } = j; return { ...rest }; };
   const list = () => jobs.map(publicJob);

@@ -115,9 +115,9 @@ function createShotLibrary({ dataDir, chat = null, fetchImpl = require('./comfy-
   const file = path.join(dataDir, FILE);
   const refsDir = path.join(dataDir, 'shot-library', 'refs');
   const framesDir = path.join(dataDir, 'shot-library', 'frames');
-  const load = () => { try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return { refs: j.refs || [], sets: j.sets || [] }; } catch { return { refs: [], sets: [] }; } };
+  const load = () => { const j = require('./safe-json.cjs').readJson(file, {}); return { refs: j.refs || [], sets: j.sets || [] }; };
   let lib = load();
-  const save = () => { fs.mkdirSync(dataDir, { recursive: true }); const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(lib, null, 1)); fs.renameSync(tmp, file); };
+  const save = () => require('./safe-json.cjs').writeJson(file, lib, { once: true });
   const ref = (id) => lib.refs.find((r) => r.id === id) || null;
   const exec = run || ((exe, args) => new Promise((resolve, reject) => require('node:child_process').execFile(exe, args, { windowsHide: true, maxBuffer: 16 * 1024 * 1024, timeout: 120000 }, (e, out, err) => (e ? reject(new Error(String(err || e.message).trim().split(/\r?\n/).slice(-1)[0])) : resolve(String(out || err))))));
 

@@ -10,6 +10,7 @@
 // OpenAmika (MIT, MekaHime Inc.) showed how: https://github.com/zeekk0/OpenAmika
 
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 const REPO = 'MekaHime/MekaHime_Amika';
@@ -17,18 +18,19 @@ const REV = 'a3934e5a83dcb0192901f69536c66b837414e822';
 const MODEL_PATH = 'live2d/Amika';
 const MODEL_FILE = 'AmikaV4.model3.json';
 const LICENCE_URL = 'https://huggingface.co/MekaHime/MekaHime_Amika/blob/main/LICENSE';
+// sha256: these run inside the app, so a file that is not exactly the one that was checked is thrown away.
 const VENDOR = Object.freeze([
-  { name: 'live2dcubismcore.min.js', url: 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js' },
-  { name: 'pixi-legacy.min.js', url: 'https://cdn.jsdelivr.net/npm/pixi.js-legacy@6.5.8/dist/browser/pixi-legacy.min.js' },
+  { name: 'live2dcubismcore.min.js', url: 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js', sha256: '25ae938cb4fe282ce189b357bcc97e603d1e1f7ec78bf04150d401c23cdc792f' },
+  { name: 'pixi-legacy.min.js', url: 'https://cdn.jsdelivr.net/npm/pixi.js-legacy@6.5.8/dist/browser/pixi-legacy.min.js', sha256: '1714eac75755fc617d0e954c633b9813407d391fb0c1ea157d799258cf4fcabd' },
   // PixiJS's WebGL shaders are built with eval, which the app's security policy blocks; this
   // official PixiJS add-on (MIT) swaps in eval-free versions. Without it she cannot be drawn.
-  { name: 'unsafe-eval.min.js', url: 'https://cdn.jsdelivr.net/npm/@pixi/unsafe-eval@6.5.8/dist/browser/unsafe-eval.min.js' },
-  { name: 'cubism4.min.js', url: 'https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js' },
+  { name: 'unsafe-eval.min.js', url: 'https://cdn.jsdelivr.net/npm/@pixi/unsafe-eval@6.5.8/dist/browser/unsafe-eval.min.js', sha256: 'd5444d5b9e0852f5ff38b5606e5b9f7a7a99482c63f24f79c9f72dc041cb0258' },
+  { name: 'cubism4.min.js', url: 'https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js', sha256: 'af1267e6d52759b245766c578d905bfa025b532d5c3cc727c370957c4409e21b' },
 ]);
 
 const slash = (p) => String(p).split(path.sep).join('/');
 
-function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch }) {
+function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch, playerFiles = VENDOR }) {
   const root = path.join(dataDir, 'amika');
   let job = null; // { done, total, bytes, error }
 
@@ -42,12 +44,12 @@ function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch }) {
   function find() {
     const model = modelDir();
     if (!model) return null;
-    const libs = VENDOR.map(lib);
+    const libs = playerFiles.map(lib);
     return libs.every(Boolean) ? { model, libs } : null;
   }
 
   /** Her model is here but a player library is missing, e.g. one added in an app update. */
-  function missingLibs() { return modelDir() ? VENDOR.filter(v => !lib(v)) : []; }
+  function missingLibs() { return modelDir() ? playerFiles.filter(v => !lib(v)) : []; }
 
   function status() {
     const f = find();
@@ -58,6 +60,14 @@ function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch }) {
       downloading: job && !job.finished ? { done: job.done, total: job.total, bytes: job.bytes } : null,
       error: job && job.error ? job.error : null,
     };
+  }
+
+  async function getLib(v) {
+    const r = await fetchImpl(v.url, { signal: AbortSignal.timeout(60000) });
+    if (!r.ok) throw new Error('Could not get ' + v.name + ' (' + r.status + ')');
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (crypto.createHash('sha256').update(buf).digest('hex') !== v.sha256) throw new Error(v.name + ' is not the file LimeSauce knows, so it was not used. A newer LimeSauce may fix this.');
+    fs.writeFileSync(path.join(root, 'vendor', v.name), buf);
   }
 
   async function listModel() {
@@ -83,7 +93,7 @@ function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch }) {
     (async () => {
       try {
         const files = await listModel();
-        j.total = files.length + VENDOR.length;
+        j.total = files.length + playerFiles.length;
         const tmp = path.join(root, 'Amika.part');
         for (const f of files) {
           const dst = path.join(tmp, f.path.slice(MODEL_PATH.length + 1));
@@ -95,10 +105,8 @@ function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch }) {
           fs.writeFileSync(dst, buf); j.done++; j.bytes += buf.length;
         }
         fs.mkdirSync(path.join(root, 'vendor'), { recursive: true });
-        for (const v of VENDOR) {
-          const r = await fetchImpl(v.url, { signal: AbortSignal.timeout(60000) });
-          if (!r.ok) throw new Error('Could not get ' + v.name + ' (' + r.status + ')');
-          fs.writeFileSync(path.join(root, 'vendor', v.name), Buffer.from(await r.arrayBuffer())); j.done++;
+        for (const v of playerFiles) {
+          await getLib(v); j.done++;
         }
         fs.rmSync(path.join(root, 'Amika'), { recursive: true, force: true });
         fs.renameSync(tmp, path.join(root, 'Amika'));
@@ -120,9 +128,7 @@ function createAmika({ dataDir, extraRoots = [], fetchImpl = fetch }) {
       try {
         fs.mkdirSync(path.join(root, 'vendor'), { recursive: true });
         for (const v of miss) {
-          const r = await fetchImpl(v.url, { signal: AbortSignal.timeout(60000) });
-          if (!r.ok) throw new Error('Could not get ' + v.name + ' (' + r.status + ')');
-          fs.writeFileSync(path.join(root, 'vendor', v.name), Buffer.from(await r.arrayBuffer())); j.done++;
+          await getLib(v); j.done++;
         }
       } catch (e) { j.error = String(e.message || e); }
       j.finished = true;

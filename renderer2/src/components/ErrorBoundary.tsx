@@ -6,7 +6,9 @@
 // ViewStatus is the shared loading / empty / locked / error block for views
 // that fetch, so every view has the same four states with the same look.
 import React from 'react'
-import { AlertTriangle, Lock, Loader2, Inbox, RefreshCw, Copy } from 'lucide-react'
+import { AlertTriangle, Lock, Loader2, Inbox, RefreshCw, Copy, Bug } from 'lucide-react'
+import { cc } from '../lib/api'
+import { reportUrl } from '../lib/report'
 
 type BoundaryProps = { name: string; children: React.ReactNode }
 type BoundaryState = { error: Error | null; info: string; copied: boolean; generation: number }
@@ -49,6 +51,7 @@ export class ErrorBoundary extends React.Component<BoundaryProps, BoundaryState>
           <div className="mt-3 flex gap-2">
             <button className="btn btn-accent" onClick={this.reload}><RefreshCw size={12} /> Reload view</button>
             <button className="btn" onClick={this.copy}><Copy size={12} /> {this.state.copied ? 'Copied' : 'Copy details'}</button>
+            <button className="btn" onClick={() => void cc().openExternal?.(reportUrl('', `${this.props.name}: ${error.message || String(error)}`))}><Bug size={12} /> Report a problem</button>
           </div>
         </div>
       )

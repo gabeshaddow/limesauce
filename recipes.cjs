@@ -8,8 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const childProcess = require('node:child_process');
 
-const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
-const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 1)); fs.renameSync(t, f); };
+const { readJson, writeJson } = require('./safe-json.cjs');
 const slash = (p) => String(p || '').replace(/\\/g, '/');
 const fileUrl = (p) => 'file:///' + encodeURI(slash(p)).replace(/#/g, '%23').replace(/\?/g, '%3F').replace(/\$/g, '%24').replace(/@/g, '%40');
 const exists = (f) => { try { return fs.statSync(f).isFile() && fs.statSync(f).size > 0; } catch { return false; } };

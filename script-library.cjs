@@ -326,11 +326,11 @@ function createScriptLibrary({ dataDir, chat = null, run = defaultRun, ytdlp = Y
   speech = null }) { // speech.cjs: hears a video without captions when the Python engine is not on this PC
   const file = path.join(dataDir, LIB_FILE);
   const tdir = path.join(dataDir, 'script-library', 'transcripts');
-  const load = () => { try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return { version: 1, structures: j.structures || [], scripts: j.scripts || [] }; } catch { return { version: 1, structures: [], scripts: [] }; } };
+  const load = () => { const j = require('./safe-json.cjs').readJson(file, {}); return { version: 1, structures: j.structures || [], scripts: j.scripts || [] }; };
   let lib = load();
   const save = () => {
     fs.mkdirSync(dataDir, { recursive: true });
-    const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(lib, null, 1)); fs.renameSync(tmp, file);
+    require('./safe-json.cjs').writeJson(file, lib, { once: true });
     if (vaultWrite) { try { vaultWrite(NOTE_REL, noteText(lib, new Date(now()))); } catch (e) { log('vault note not written: ' + e.message); } }
   };
   const get = (id) => lib.structures.find((e) => e.id === id) || null;

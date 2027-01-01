@@ -53,8 +53,7 @@ npm.cmd start
 The first start downloads Electron, the window LimeSauce runs in, so it takes longer. After that, `npm.cmd start` is all you
 need.
 
-To update, get the new code and run the four commands again. Your work is kept somewhere else, see
-[Where your files are](#where-your-files-are).
+To update later, see [Getting a new version](#getting-a-new-version).
 
 ## First steps
 
@@ -84,6 +83,21 @@ each one whether it is off, may read, or may read and save, and which folders it
 - No AI can change or delete your notes. What it saves becomes a new note in a folder of its own, and you can undo it.
 - Other apps reach your notes only while LimeSauce is open.
 - Some of these need your own key or sign-in, and their makers may charge you.
+
+## Getting a new version
+
+The top bar says when one is out (from 0.3.1 on). Close LimeSauce, open a terminal in its folder and run:
+
+```powershell
+git pull
+npm.cmd install
+npm.cmd --prefix renderer2 install
+npm.cmd run build:ui
+npm.cmd start
+```
+
+Did you download a ZIP instead? Download the new one, unpack it and run the last four commands there. Your work and settings
+are kept [somewhere else](#where-your-files-are), so they stay. Something does not work? Press Report a problem in Settings, then About.
 
 ## Where your files are
 

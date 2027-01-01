@@ -34,11 +34,12 @@ function thumbUrl(url, type) {
   return parts.join('/');
 }
 
-/** The file to download for a version: the primary SafeTensor, else any SafeTensor, else the primary. */
+/** The file to download for a version: the primary SafeTensor, else any SafeTensor, else the primary, and then only when
+ *  Civitai's own scans found nothing. The older formats can carry a program. */
 function pickFile(files) {
   const list = (files || []).filter(f => f && f.type === 'Model' || f && f.type === undefined);
   const st = f => (f.metadata && f.metadata.format) === 'SafeTensor' || /\.safetensors$/i.test(f.name || '');
-  return list.find(f => f.primary && st(f)) || list.find(st) || list.find(f => f.primary) || list[0] || null;
+  return list.find(f => f.primary && st(f)) || list.find(st) || list.filter(f => f.pickleScanResult === 'Success' && f.virusScanResult === 'Success').sort((a, b) => !!b.primary - !!a.primary)[0] || null;
 }
 
 /**
@@ -116,7 +117,10 @@ function searchUrl(o = {}) {
   return `${API}/models?${q}`;
 }
 
-function createCivitaiStore({ modelsRoot, browserDir, catalog = () => [], onChanged = () => {}, getKey = () => '', enrich = null, fetchImpl = globalThis.fetch, statfs = fs.statfsSync }) {
+/** Trouble with the drive, not the connection: trying again would not help. */
+const DISK = new Set(['ENOSPC', 'EISDIR', 'EPERM', 'EACCES', 'EROFS', 'EIO', 'EBUSY', 'ENOENT', 'ENOTDIR']);
+
+function createCivitaiStore({ modelsRoot, browserDir, catalog = () => [], onChanged = () => {}, getKey = () => '', enrich = null, fetchImpl = globalThis.fetch, statfs = fs.statfsSync, retryMs = 3000 }) {
   const jobs = new Map();
   const indexFile = path.join(browserDir, 'sha256-index.json');
   const installed = () => {
@@ -207,12 +211,13 @@ function createCivitaiStore({ modelsRoot, browserDir, catalog = () => [], onChan
 
   async function run(job) {
     const { versionId } = job;
-    let part = null; // this job's own unfinished file
+    let part = null, keep = false; // this job's own unfinished file; kept when the next try can go on from it
     try {
       const v = await versionInfo(versionId);
       const m = { id: v.modelId, name: v.model && v.model.name || '', type: v.model && v.model.type || 'Checkpoint', creator: v.model && v.model.creator, tags: v.model && v.model.tags };
       if (!TYPES.includes(m.type)) throw new Error(`${m.type} files are not photo or video models LimeSauce can load.`);
       const f = pickFile(v.files);
+      if (!f && (v.files || []).length) throw new Error('This model only comes in an older file type that can carry a program, and Civitai has not cleared it. Pick another version.');
       if (!f || !f.downloadUrl) throw new Error('That version has no model file to download.');
       const want = String(f.hashes && f.hashes.SHA256 || '').toLowerCase();
       const name = safeName(f.name);
@@ -225,22 +230,37 @@ function createCivitaiStore({ modelsRoot, browserDir, catalog = () => [], onChan
       if (free !== null && job.total + RESERVE > free) throw new Error(`Not enough free space: this needs ${gb(job.total)} and the model drive has ${gb(free)} free. Free some space or pick another model library folder in Settings.`);
       fs.mkdirSync(modelsRoot, { recursive: true });
       job.state = 'downloading';
-      const r = await fetchImpl(f.downloadUrl, { headers: authHeaders(), redirect: 'follow', signal: job.abort.signal });
-      if (r.status === 401 || r.status === 403) throw new Error('Civitai wants you signed in for this one. Add your Civitai API key above, then try again.');
-      if (!r.ok || !r.body) throw new Error(`Civitai answered ${r.status} for the download.`);
-      if (/text\/html/i.test(r.headers.get('content-type') || '')) throw new Error('Civitai sent a web page instead of the file. Add your Civitai API key above, then try again.');
-      job.total = Number(r.headers.get('content-length')) || job.total;
-      const hash = crypto.createHash('sha256');
-      let got = 0, lastTick = 0;
+      part = path.join(modelsRoot, `${name}.${versionId}.part`);
+      // What came in before the connection dropped is used again. Only with a checksum, which proves the whole file at the end.
+      let hash, got = 0, lastTick = 0;
+      for (let again = 0; ; again++) {
+        try { await fetchRest(); break; } catch (e) {
+          if (!want || job.abort.signal.aborted || !e || e.fatal || DISK.has(e.code)) throw e;
+          if (again < 4) { await new Promise((ok) => setTimeout(ok, retryMs * (again + 1))); continue; }
+          keep = true; throw new Error(`The connection dropped${got ? ` after ${gb(got)}` : ''}. Try again and it goes on from there.`);
+        }
+      }
+      async function fetchRest() {
+      const stop = (m) => Object.assign(new Error(m), { fatal: true });
+      hash = crypto.createHash('sha256'); got = 0; lastTick = 0;
+      if (want && fs.existsSync(part)) { const size = fs.statSync(part).size; if (job.total && size < job.total * 1.02) { for await (const c of fs.createReadStream(part)) { hash.update(c); if (job.abort.signal.aborted) throw new Error('Cancelled.'); } got = size; } }
+      const r = await fetchImpl(f.downloadUrl, { headers: { ...authHeaders(), ...(got ? { Range: `bytes=${got}-` } : {}) }, redirect: 'follow', signal: job.abort.signal });
+      if (got && r.status === 416) { fs.rmSync(part, { force: true }); throw new Error('start over'); }
+      if (got && r.status !== 206) { hash = crypto.createHash('sha256'); got = 0; }
+      const before = got, began = Date.now();
+      if (r.status === 401 || r.status === 403) throw stop('Civitai wants you signed in for this one. Add your Civitai API key above, then try again.');
+      if (!r.ok || !r.body) throw Object.assign(new Error(`Civitai answered ${r.status} for the download.`), { fatal: r.status < 500 && r.status !== 429 });
+      if (/text\/html/i.test(r.headers.get('content-type') || '')) throw stop('Civitai sent a web page instead of the file. Add your Civitai API key above, then try again.');
+      const len = Number(r.headers.get('content-length')); if (len) job.total = before + len;
       const count = new Transform({ transform(chunk, enc, cb) {
         hash.update(chunk); got += chunk.length;
         job.received = got; job.progress = job.total ? Math.min(0.999, got / job.total) : 0;
-        const now = Date.now(); if (now - lastTick > 500) { lastTick = now; job.speed = got / Math.max(1, (now - job.startedAt) / 1000); }
+        const now = Date.now(); if (now - lastTick > 500) { lastTick = now; job.speed = (got - before) / Math.max(1, (now - began) / 1000); }
         cb(null, chunk);
       } });
-      part = path.join(modelsRoot, `${name}.${versionId}.part`);
       // pipeline closes the file and reports a full or unplugged drive as a normal error.
-      await pipeline(Readable.fromWeb(r.body), count, fs.createWriteStream(part), { signal: job.abort.signal });
+      await pipeline(Readable.fromWeb(r.body), count, fs.createWriteStream(part, { flags: before ? 'a' : 'w' }), { signal: job.abort.signal });
+      }
       const sha = hash.digest('hex');
       if (want && sha !== want) throw new Error('The download did not match Civitai\'s checksum, so it was thrown away. Try again.');
       // Another download may have taken the name meanwhile: look again, and once more right before the move.
@@ -254,7 +274,7 @@ function createCivitaiStore({ modelsRoot, browserDir, catalog = () => [], onChan
       if (enrich) { try { const meta = await enrich({ file: dest, sha256: sha }); job.previews = (meta && meta.items || []).length; } catch (e) { job.note = 'Downloaded. The preview could not be fetched yet: ' + (e.message || e); } }
       job.state = 'done'; onChanged();
     } catch (e) {
-      if (part) try { fs.rmSync(part, { force: true }); } catch {}
+      if (part && !keep) try { fs.rmSync(part, { force: true }); } catch {}
       job.state = job.abort.signal.aborted ? 'cancelled' : 'error';
       job.error = job.state === 'cancelled' ? 'Cancelled.' : e && e.code === 'ENOSPC' ? 'The model drive is full. Free some space, then try again.' : String(e && e.message || e);
     } finally { job.endedAt = Date.now(); }

@@ -9,20 +9,21 @@ const path = require('node:path');
 const { execFile } = require('node:child_process');
 
 const NAME = 'limesauce-brain'; // Gemini CLI: no underscores in a server name
-const SECTION = /^\s*\[\s*mcp_servers\s*\.\s*"?limesauce-brain"?\s*(?:\.[^\]]*)?\]/;
+const SECTION = /^\s*\[\s*["']?mcp_servers["']?\s*\.\s*["']?limesauce-brain["']?\s*(?:\.[^\]]*)?\]/;
 
 const readText = (f) => { try { return fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
-function put(file, text, before) {
+/** before: the text that was there. ours: it already held our entry, so the copy from before LimeSauce stays as it is. */
+function put(file, text, before, ours = false) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (before !== null) fs.copyFileSync(file, file + '.before-limesauce.bak');
+  if (before !== null && !(ours && fs.existsSync(file + '.before-limesauce.bak'))) fs.copyFileSync(file, file + '.before-limesauce.bak');
   // A settings file that is a link (dotfiles) keeps being one.
   let real = file; try { real = fs.realpathSync(file); } catch { /* new file */ }
   fs.writeFileSync(real + '.limesauce.tmp', text, 'utf8'); fs.renameSync(real + '.limesauce.tmp', real);
 }
-/** The TOML without our sections; everything else stays letter for letter. */
+/** The TOML without our sections; everything else stays letter for letter, the owner's comments inside them too. */
 function withoutToml(text) {
   const out = []; let mine = false;
-  for (const l of String(text).split('\n')) { if (/^\s*\[/.test(l)) mine = SECTION.test(l); if (!mine) out.push(l); }
+  for (const l of String(text).split('\n')) { if (/^\s*\[/.test(l)) mine = SECTION.test(l); if (!mine || /^\s*#/.test(l)) out.push(l); }
   return out.join('\n');
 }
 const T = (s) => JSON.stringify(String(s));
@@ -66,8 +67,9 @@ function createConnector({ env = process.env, home = env.USERPROFILE || os.homed
     const before = readText(file); let j = {};
     if (before && before.trim()) { try { j = JSON.parse(before); } catch { throw new Error('Its settings file could not be read, so nothing was changed: ' + file); } }
     if (!j || typeof j !== 'object' || Array.isArray(j) || (j.mcpServers !== undefined && (typeof j.mcpServers !== 'object' || !j.mcpServers || Array.isArray(j.mcpServers)))) throw new Error('Its settings file looks different than expected, so nothing was changed: ' + file);
+    const had = !!(j.mcpServers && j.mcpServers[NAME]);
     if (change(j) === false) return;
-    put(file, JSON.stringify(j, null, 2) + '\n', before);
+    put(file, JSON.stringify(j, null, 2) + '\n', before, had);
   }
   const claude = (args) => new Promise((ok) => run(claudeExe(), args, { windowsHide: true, timeout: 30000, cwd: home }, (err, out, bad) => ok({ ok: !err, error: String(bad || out || (err && err.message) || '').trim().slice(0, 200) })));
 
@@ -91,14 +93,14 @@ function createConnector({ env = process.env, home = env.USERPROFILE || os.homed
     } else if (id === 'chatgpt-app') {
       const f = FILES[id](), before = readText(f), rest = withoutToml(before || '').replace(/\s+$/, '');
       if (/^\s*mcp_servers\s*=/m.test(rest)) throw new Error('Its settings file looks different than expected, so nothing was changed: ' + f);
-      put(f, (rest ? rest + '\n\n' : '') + toml(e), before);
+      put(f, (rest ? rest + '\n\n' : '') + toml(e), before, has(id));
     } else if (FILES[id]) json(FILES[id](), (j) => { j.mcpServers = { ...(j.mcpServers || {}), [NAME]: e }; });
     else throw new Error('That app is not on the list.');
   }
   async function remove(id) {
     if (!FILES[id] || !has(id)) return;
     if (id === 'claude-code') { if (!claudeExe()) throw new Error('Claude Code was not found on this PC.'); const r = await claude(['mcp', 'remove', '--scope', 'user', NAME]); if (!r.ok) throw new Error('Claude Code did not remove it: ' + r.error); return; }
-    if (id === 'chatgpt-app') { const f = FILES[id](), before = readText(f); put(f, withoutToml(before).replace(/\s+$/, '') + '\n', before); return; }
+    if (id === 'chatgpt-app') { const f = FILES[id](), before = readText(f); put(f, withoutToml(before).replace(/\s+$/, '') + '\n', before, true); return; }
     json(FILES[id](), (j) => { const { [NAME]: _x, ...rest } = j.mcpServers || {}; j.mcpServers = rest; });
   }
   return { add, remove, has, words, found: (id) => !!(found[id] && found[id]()), files: FILES };

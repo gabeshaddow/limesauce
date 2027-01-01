@@ -5,6 +5,7 @@
 // sizes) comes from ffprobe, ffmpeg's own progress output or the finished file.
 // The rules (presets, size maths, arguments, parsers) are in shrink-core.cjs.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -64,12 +65,12 @@ function createFileShrinker({ ffmpeg, ffprobe = null, outDir, dataDir, cacheDir 
   const pub = (j) => { const o = {}; for (const k of Object.keys(j)) if (k[0] !== '_') o[k] = j[k]; return o; };
   const list = () => { load(); return jobs.map(pub); };
   const emit = () => { const l = list(); for (const cb of listeners) { try { cb(l); } catch {} } };
-  const persist = () => { try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(store, JSON.stringify({ jobs: jobs.map(pub) })); } catch {} };
+  const persist = () => { try { safeJson.writeJson(store, { jobs: jobs.map(pub) }, { space: 0, once: true }); } catch {} };
 
   function load() {
     if (loaded) return;
     loaded = true;
-    try { jobs = (JSON.parse(fs.readFileSync(store, 'utf8')).jobs || []).filter((j) => j && j.id && j.file); } catch { jobs = []; }
+    try { jobs = (safeJson.readJson(store, {}).jobs || []).filter((j) => j && j.id && j.file); } catch { jobs = []; }
     // Nothing survives a restart half done: a job that was waiting says so and can be started again.
     for (const j of jobs) if (j.status === 'queued' || j.status === 'running') {
       // A half-made copy from a run that was cut off is not a result. The name is this tool's own, so it is safe to remove.
@@ -77,7 +78,7 @@ function createFileShrinker({ ffmpeg, ffprobe = null, outDir, dataDir, cacheDir 
       j.status = 'cancelled'; j.error = 'Stopped when LimeSauce closed.';
     }
     sweepWork();
-    try { saved = (JSON.parse(fs.readFileSync(presetStore, 'utf8')).presets || []).filter((p) => p && p.id && p.label && p.opts); } catch { saved = []; }
+    try { saved = (safeJson.readJson(presetStore, {}).presets || []).filter((p) => p && p.id && p.label && p.opts); } catch { saved = []; }
   }
 
   /** Work folders left behind by a run that was cut off (the app was closed or killed) are removed once they are days old. */
@@ -631,13 +632,13 @@ function createFileShrinker({ ffmpeg, ffprobe = null, outDir, dataDir, cacheDir 
     saved = saved.filter((p) => p.id !== id);
     if (saved.length >= MAX_SAVED) return { ok: false, error: `You can keep ${MAX_SAVED} presets. Delete one first.` };
     saved.push(image ? { id, label: name, kind: 'image', opts: clean } : { id, label: name, opts: clean });
-    try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(presetStore, JSON.stringify({ presets: saved })); } catch (e) { return { ok: false, error: 'The preset could not be saved: ' + e.message }; }
+    try { safeJson.writeJson(presetStore, { presets: saved }, { space: 0, once: true }); } catch (e) { return { ok: false, error: 'The preset could not be saved: ' + e.message }; }
     return { ok: true, id, saved };
   }
   function deletePreset(id) {
     load();
     saved = saved.filter((p) => p.id !== String(id));
-    try { fs.writeFileSync(presetStore, JSON.stringify({ presets: saved })); } catch {}
+    try { safeJson.writeJson(presetStore, { presets: saved }, { space: 0, once: true }); } catch {}
     return { ok: true, saved };
   }
 

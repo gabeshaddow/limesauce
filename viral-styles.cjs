@@ -3,6 +3,7 @@
 // exact render parameters). The owner's own edited or new presets and the account -> style map live in
 // <dataDir>/viral-styles.json, so built-ins can be updated without losing his changes.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'style';
@@ -41,8 +42,8 @@ function normalizeStyle(p) {
 
 function createStyles({ configDir, dataDir }) {
   const userFile = path.join(dataDir, 'viral-styles.json');
-  const readUser = () => { try { const j = JSON.parse(fs.readFileSync(userFile, 'utf8')); return { styles: Array.isArray(j.styles) ? j.styles : [], accounts: isObj(j.accounts) ? j.accounts : {} }; } catch { return { styles: [], accounts: {} }; } };
-  const writeUser = (u) => { fs.mkdirSync(dataDir, { recursive: true }); const t = userFile + '.tmp'; fs.writeFileSync(t, JSON.stringify({ v: 1, ...u }, null, 1)); fs.renameSync(t, userFile); };
+  const readUser = () => { try { const j = safeJson.readJson(userFile, {}); return { styles: Array.isArray(j.styles) ? j.styles : [], accounts: isObj(j.accounts) ? j.accounts : {} }; } catch { return { styles: [], accounts: {} }; } };
+  const writeUser = (u) => { safeJson.writeJson(userFile, { v: 1, ...u }); };
   function builtins() {
     const out = [];
     let names = [];

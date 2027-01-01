@@ -14,8 +14,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
-const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 1)); fs.renameSync(t, f); };
+const { readJson, writeJson } = require('./safe-json.cjs');
 const slash = (p) => String(p || '').replace(/\\/g, '/');
 const isTodo = (v) => v == null || v === '' || (typeof v === 'string' && /^TODO\b/i.test(v.trim()));
 const KINDS = ['artist', 'person', 'account', 'client'];

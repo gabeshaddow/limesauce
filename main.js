@@ -831,7 +831,8 @@ ipcMain.handle('cc:captions:file', async (e, videoPath) => {
   const script = path.join(__dirname, 'faceless-srt.py');
   const outDir = path.join(UPLOAD_ROOT, 'srt');
   fs.mkdirSync(outDir, { recursive: true });
-  const outSrt = path.join(outDir, path.basename(v).replace(/\.[^.]+$/, '') + '.srt');
+  const srtBase = path.join(outDir, path.basename(v).replace(/\.[^.]+$/, '')); // two videos can share a name: never over earlier captions
+  let outSrt = srtBase + '.srt'; for (let i = 2; fs.existsSync(outSrt); i++) outSrt = `${srtBase}-${i}.srt`;
   if (speech.ready() || !fs.existsSync(py)) {
     const h = await speech.hear(v);
     if (!h.ok) return h;
@@ -999,16 +1000,18 @@ async function chatClaude(messages, opts = {}) {
   const convo = (messages || []).filter(m => m && ['user', 'assistant'].includes(m.role) && typeof m.content === 'string').slice(-24);
   while (convo.length && convo[0].role !== 'user') convo.shift();
   try {
+    // Its thinking counts as output, so a small limit would leave no room for the answer.
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: Math.min(Number(opts.maxTokens) || 8192, 8192), ...(typeof opts.system === 'string' && opts.system ? { system: opts.system } : {}), messages: convo }),
+      body: JSON.stringify({ model, max_tokens: 8192, ...(typeof opts.system === 'string' && opts.system ? { system: opts.system } : {}), messages: convo }),
       signal: opts.signal ? AbortSignal.any([opts.signal, AbortSignal.timeout(300000)]) : AbortSignal.timeout(300000),
     });
     const d = await res.json().catch(() => ({}));
     if (!res.ok) return { ok: false, error: (d.error && d.error.message) || ('HTTP ' + res.status) };
     if (d.stop_reason === 'refusal') return { ok: false, error: 'Claude declined to answer that.' };
-    const content = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+    const content = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    if (!content) return { ok: false, error: d.stop_reason === 'max_tokens' ? 'Claude ran out of room before it answered. Ask something shorter.' : 'Claude sent back nothing.' };
     return { ok: true, content, providerModel: model };
   } catch (err) { return { ok: false, error: String(err.message || err) }; }
 }
@@ -1074,8 +1077,8 @@ async function chatLocalBrain(messages) {
     const a = await localLlm.chat(conversation, { system: system.content, temperature: 0.7, maxTokens: 4096, timeoutMs: 480000 });
     if (!a.ok) return a;
     const content = a.content;
-    let memoryFile;
-    if (mine.ok) try { memoryFile = vaultMemory.saveExchange(lastUser, content, memory.sources); } catch (error) { console.warn('Vault archive write failed:', error.message); }
+    let memoryFile; // the archive is a note too: only for a model that may save
+    if (mine.ok && mine.save) try { memoryFile = vaultMemory.saveExchange(lastUser, content, memory.sources); mine.wrote(memoryFile); } catch (error) { console.warn('Vault archive write failed:', error.message); }
     return { ok: true, content, memorySources: memory.sources, memoryFile, providerModel: a.providerModel };
   } catch (err) {
     return { ok: false, error: String((err && err.message) || err) };
@@ -1094,7 +1097,9 @@ function brainRecentActivity() {
   return out.sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 10);
 }
 const brainChat = require('./brain-chat.cjs').createBrainChat({
-  gatherContext: ({ message, modeConfig, access }) => require('./brain-context.cjs').gatherContext({ message, modeConfig, vault: access.vault, memoryDir: access.memoryDir, recentFailures: () => automations.recentFailures(7), recentActivity: brainRecentActivity, studioIq: () => require('./brain-studio-iq.cjs').studioIqContext(siqClient.call), results: () => require('./feedback-core.cjs').resultsContext(DATA_DIR) }),
+  gatherContext: ({ message, modeConfig, access }) => require('./brain-context.cjs').gatherContext({ message, modeConfig, vault: access.vault, memoryDir: access.memoryDir,
+    // An AI with only some folders gets those and nothing else: no prompts, no failed jobs, no channel numbers.
+    ...(access.limited ? {} : { recentFailures: () => automations.recentFailures(7), recentActivity: brainRecentActivity, studioIq: () => require('./brain-studio-iq.cjs').studioIqContext(siqClient.call), results: () => require('./feedback-core.cjs').resultsContext(DATA_DIR) }) }),
   access: (p) => brainHub.forChat(AI_OF[p] || p), remember: (p, s) => brainHub.remember(AI_OF[p] || p, s),
   guard: (p) => providerBudgetGuard(p, async () => readLocalBudgets()),
   claudeKeyPresent: () => claudeAvailable(),

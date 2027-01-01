@@ -172,7 +172,7 @@ export default function ConnectAis({ onOpenNote }: { onOpenNote: (rel: string) =
   const log = all ? s.log : s.log.slice(0, 8)
   return (
     <div className="max-w-[960px] space-y-6" data-connect-ais>
-      <p className="max-w-3xl text-body text-dim">Your AIs can share one memory. What one saves, the others can read. You decide who sees your notes. No AI can change or delete them; what it saves becomes a new note in {s.memoryDir}.</p>
+      <p className="max-w-3xl text-body text-dim">Your AIs can share one memory. What one saves, the others can read, unless it may come from a folder you kept from them. You decide who sees your notes. No AI can change or delete them; what it saves becomes a new note in {s.memoryDir}.</p>
       {msg && <p role={msg.ok ? 'status' : 'alert'} className={`text-body ${msg.ok ? 'text-ok' : 'text-bad'}`}>{msg.text}</p>}
       {s.broken && <p role="alert" className="text-body text-warn">The list of who may see your notes could not be read, so every AI is off. Set them again below.</p>}
       {(s.error || !s.writable) && (
@@ -206,6 +206,12 @@ export default function ConnectAis({ onOpenNote }: { onOpenNote: (rel: string) =
                   <span className="block truncate text-caption text-dim">{m.text}</span>
                   <span className="block text-caption text-faint">{[m.by, when(m.at)].filter(Boolean).join(', ')}</span>
                 </button>
+                {!!m.hiddenFrom?.length && (
+                  <div className="flex flex-wrap items-center gap-2 px-4 pb-2">
+                    <span className="min-w-0 flex-1 text-caption text-dim">Not shown to {m.hiddenFrom.join(', ')}. It may hold something from a folder you kept from them.</span>
+                    <Button size="small" onClick={() => void act('share', { rel: m.rel }, 'Shared. Every AI that is on can read it now.')} aria-label={`Share with all: ${m.title}`}>Share with all</Button>
+                  </div>
+                )}
               </li>
             ))}</ul>
           )}
@@ -216,7 +222,7 @@ export default function ConnectAis({ onOpenNote }: { onOpenNote: (rel: string) =
             <ul className="max-h-96 overflow-y-auto">{log.map(e => (
               <li key={e.id} className="flex items-center gap-2 border-t border-line px-4 py-2 first:border-t-0">
                 <span className="min-w-0 flex-1"><span className="block break-words text-body text-ink">{eventLine(e)}</span><span className="block text-caption text-faint">{when(e.at)}{e.undone ? ', undone' : ''}</span></span>
-                {e.op === 'save' && !e.undone && <Button size="small" onClick={() => void act('undo', { id: e.id }, 'Undone. The note is in the backups folder.')} aria-label={`Undo: ${eventLine(e)}`}><Undo2 size={14} aria-hidden="true" />Undo</Button>}
+                {e.op === 'save' && !e.undone && !e.archive && <Button size="small" onClick={() => void act('undo', { id: e.id }, 'Undone. The note is in the backups folder.')} aria-label={`Undo: ${eventLine(e)}`}><Undo2 size={14} aria-hidden="true" />Undo</Button>}
               </li>
             ))}</ul>
           )}

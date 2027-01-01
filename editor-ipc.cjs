@@ -13,6 +13,7 @@
 'use strict';
 const { safeStem } = require('./safe-stem.cjs');
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawn, spawnSync, execFile } = require('node:child_process');
@@ -82,13 +83,10 @@ function registerEditorIpc({ ipcMain, dialog, shell, getWin, isLocked, lockedRep
 
   // --- projects store -----------------------------------------------------------
   function loadProjects() {
-    try { const j = JSON.parse(fs.readFileSync(projectsFile, 'utf8')); if (j && Array.isArray(j.projects)) return j.projects; } catch { /* none yet */ }
-    return [];
+    return safeJson.readJson(projectsFile, { projects: [] }, (j) => !!j && Array.isArray(j.projects)).projects;
   }
   function saveProjects(list) {
-    const tmp = projectsFile + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify({ v: 2, projects: list }, null, 1));
-    fs.renameSync(tmp, projectsFile);
+    safeJson.writeJson(projectsFile, { v: 2, projects: list });
   }
   const getProject = (id) => { const p = loadProjects().find((x) => x.id === String(id)); return p ? sanitizeProject(p) : null; };
   function cleanCaptions(c) {
@@ -263,8 +261,8 @@ function registerEditorIpc({ ipcMain, dialog, shell, getWin, isLocked, lockedRep
 
   // Finished exports (ship pass): the last 40, kept on disk so the list is still there after a restart.
   const exportsFile = path.join(dataDir, 'editor-exports.json');
-  function loadExports() { try { const j = JSON.parse(fs.readFileSync(exportsFile, 'utf8')); return Array.isArray(j.exports) ? j.exports : []; } catch { return []; } }
-  function saveExports(list) { const tmp = exportsFile + '.tmp'; fs.writeFileSync(tmp, JSON.stringify({ v: 1, exports: list.slice(0, 40) }, null, 1)); fs.renameSync(tmp, exportsFile); }
+  function loadExports() { return safeJson.readJson(exportsFile, { exports: [] }, (j) => !!j && Array.isArray(j.exports)).exports; }
+  function saveExports(list) { safeJson.writeJson(exportsFile, { v: 1, exports: list.slice(0, 40) }); }
   function recordExport(rec) { const list = [rec, ...loadExports().filter((x) => x.id !== rec.id && x.outPath !== rec.outPath)]; saveExports(list); send('cc:editor:exports', listExports()); return rec; }
   function listExports() { return loadExports().map((x) => ({ ...x, missing: !fs.existsSync(x.outPath), poster: x.poster && fs.existsSync(x.poster) ? x.poster : null })); }
 

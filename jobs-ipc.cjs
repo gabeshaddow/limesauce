@@ -152,6 +152,8 @@ function registerJobsIpc({ ipcMain, getWin, isLocked, lockedReply, dataDir, P, e
   // through llm-guard's guarded unload (loaded AND idle on two probes); the router itself is never touched.
   const G = require('./llm-guard.cjs');
   const estimates = loadVramEstimates();
+  let cardMb = null; // asked once; a failed ask is tried again
+  const cardTotal = async () => cardMb || (cardMb = (await require('./upscaler.cjs').readVramTotal()) || null);
   let guard = llm;
   if (guard === undefined) { try { guard = G.createSharedGuard(); } catch { guard = null; } }
   // ComfyUI VRAM hygiene (comfy-hygiene.cjs): /free between heavy model families; restart a bloated idle ComfyUI.
@@ -161,7 +163,7 @@ function registerJobsIpc({ ipcMain, getWin, isLocked, lockedReply, dataDir, P, e
     restart: () => engine.restartComfy(),
     log: (e) => { try { require('./log.cjs').getLogger().info('comfy-hygiene', e.what, e); } catch { /* logging never blocks */ } },
   });
-  gpu = createGpuScheduler({ hygiene, probe: comfyProbe(fetchImpl), vram: { free: () => G.nvidiaFree(), comfyHeld: comfyHeldMb(fetchImpl) }, llm: guard, thermal: estimates.thermal ? { gateC: estimates.thermal.gateC, waitS: estimates.thermal.waitS, read: () => G.nvidiaTemp() } : null, marginMb: estimates.marginGb * 1024 });
+  gpu = createGpuScheduler({ hygiene, probe: comfyProbe(fetchImpl), vram: { free: () => G.nvidiaFree(), total: cardTotal, comfyHeld: comfyHeldMb(fetchImpl) }, llm: guard, thermal: estimates.thermal ? { gateC: estimates.thermal.gateC, waitS: estimates.thermal.waitS, read: () => G.nvidiaTemp() } : null, marginMb: estimates.marginGb * 1024 });
   const core = createJobsCore({ file: path.join(dataDir, 'jobs.db'), gpu, estimates });
   core.llmGuard = guard;
   // Hyperframes renders (any caller of the shared renderer) wait in this queue too (Leftovers a).

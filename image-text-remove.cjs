@@ -61,10 +61,11 @@ function siblingOut(file) {
   throw new Error('Too many cleaned copies next to this image.');
 }
 
-function createImageTextRemover({ comfyRoot, roots = [], detect = (f, n) => SC.detectBoxesInFrame(f, n, IMAGE_PROMPT), python = SC.LAMA_PY, tool = path.join(__dirname, 'inpaint', 'lama-image.py'), spawnImpl = spawn }) {
+function createImageTextRemover({ comfyRoot, roots = [], detect = (f, n) => SC.detectBoxesInFrame(f, n, IMAGE_PROMPT), python = SC.LAMA_PY, tool = path.join(__dirname, 'inpaint', 'lama-image.py'), spawnImpl = spawn, needsParts = false }) {
   async function findText(ref) {
     const file = resolveImage(ref, { comfyRoot, roots });
     if (!file) return { ok: false, error: 'This image is not on disk in the Studio output folder.' };
+    if (needsParts && !(fs.existsSync(SC.LAMA_MODEL) && fs.existsSync(python))) return { ok: false, error: 'This tool needs the LaMa model, and LimeSauce cannot download it yet. Put big-lama.pt in the models, lama folder of ComfyUI, then try again.' };
     const t0 = Date.now();
     const boxes = await detect(file, `cc_rmtext_${idFor(file)}${path.extname(file)}`);
     return { ok: true, file, regions: (boxes || []).map(b => ({ x1: b.x1, y1: b.y1, x2: b.x2, y2: b.y2, label: b.label || '' })), ms: Date.now() - t0 };
@@ -98,7 +99,7 @@ function createImageTextRemover({ comfyRoot, roots = [], detect = (f, n) => SC.d
 }
 
 function registerImageTextIpc({ ipcMain, isLocked, lockedReply, comfyRoot, roots }) {
-  const R = createImageTextRemover({ comfyRoot, roots });
+  const R = createImageTextRemover({ comfyRoot, roots, needsParts: true });
   const gate = (fn) => async (_e, ...a) => { if (isLocked()) return lockedReply(); try { return await fn(...a); } catch (e) { return { ok: false, error: String((e && e.message) || e) }; } };
   ipcMain.handle('cc:studio:findText', gate((ref) => R.findText(ref)));
   ipcMain.handle('cc:studio:removeText', gate((ref, regions) => R.removeText(ref, regions)));

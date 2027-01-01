@@ -4,6 +4,7 @@
 // (personal/post-accounts.json: { accounts, artists }) when there is one, else from the owner profile.
 // Anything still unknown is marked NEEDS and listed in plain words.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 const { PLATFORMS } = require('./post-platforms.cjs');
 
@@ -78,10 +79,10 @@ function createPostAccounts({ dataDir, styles = null, seed = null, artists = nul
   const seedAccounts = seed || (pack && pack.accounts) || [];
   const seedArtists = artists || (pack && pack.artists) || {};
   const file = path.join(dataDir, 'post-accounts.json');
-  const write = (doc) => { fs.mkdirSync(dataDir, { recursive: true }); const t = file + '.tmp'; fs.writeFileSync(t, JSON.stringify(doc, null, 1)); fs.renameSync(t, file); };
+  const write = (doc) => safeJson.writeJson(file, doc);
   function read() {
     try {
-      const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const j = safeJson.readJson(file, null, (d) => !!d && Array.isArray(d.accounts));
       if (j && Array.isArray(j.accounts)) return j;
     } catch { /* first run */ }
     const doc = { v: 1, tz: TZ, seededFrom: pack ? 'personal pack' : 'owner profile', seededAt: new Date().toISOString(), accounts: seedAccounts, artists: seedArtists };

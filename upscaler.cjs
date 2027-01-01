@@ -274,8 +274,8 @@ function estimate({ probe, model, scale, resolution, estimates = null, totalMb =
   return { ...t, vramGb, seconds, prompts, path: m.path, kind: m.kind, unmeasured: !sp };
 }
 
-function loadJobs(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return []; } }
-function saveJobs(file, list) { fs.mkdirSync(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(list, null, 2)); fs.renameSync(tmp, file); }
+function loadJobs(file) { return require('./safe-json.cjs').readJson(file, [], Array.isArray); }
+function saveJobs(file, list) { require('./safe-json.cjs').writeJson(file, list, { space: 2, once: true }); }
 function run(bin, args, { timeoutMs = 3600000 } = {}) {
   return new Promise((resolve, reject) => {
     const p = spawn(bin, args, { windowsHide: true });

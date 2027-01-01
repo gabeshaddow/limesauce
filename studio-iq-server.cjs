@@ -550,7 +550,8 @@ function createServer({ db, dataDir = DATA, ytdlp = YTDLP, chat = pack.createLoc
     const m = /^\/api\/(\w+)$/.exec(url.pathname);
     if (!m || req.method !== 'POST') return send(404, { ok: false, error: 'Not found.' });
     const given = String(req.headers['x-siq-token'] || '');
-    if (given.length !== tokenValue.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(tokenValue))) return send(401, { ok: false, error: 'Wrong or missing pairing code. Copy it again in LimeSauce: YouTube, browser add-on.' });
+    const x = Buffer.from(given), y = Buffer.from(tokenValue); // as bytes: one odd letter in a header is longer than it looks
+    if (x.length !== y.length || !crypto.timingSafeEqual(x, y)) return send(401, { ok: false, error: 'Wrong or missing pairing code. Copy it again in LimeSauce: YouTube, browser add-on.' });
     const fn = api[m[1]];
     if (!fn) return send(404, { ok: false, error: 'Unknown call.' });
     let body = '';

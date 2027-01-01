@@ -48,10 +48,12 @@ function cleanRegions(list) {
     .slice(0, 12);
 }
 
-function outPathFor(video, out) {
+const claimed = new Set(); // names given to jobs that are still waiting, so two in a row do not share one
+function outPathFor(video, out, claim = false) {
   if (out) return out;
   const base = path.basename(video).replace(/\.[^.]+$/, '');
-  return path.join(path.dirname(video), `removed_${base}.mp4`);
+  // Never over an earlier result, or over a file of the person's own with that name.
+  for (let i = 1; ; i++) { const f = path.join(path.dirname(video), `removed_${base}${i === 1 ? '' : '-' + i}.mp4`); if (fs.existsSync(f) || (claim && claimed.has(f.toLowerCase()))) continue; if (claim) claimed.add(f.toLowerCase()); return f; }
 }
 
 /** Optional higher-quality ComfyUI tier: reported, not wired (see docs/evolve/PHASE-VIDEO-REMOVAL.md). */
@@ -179,7 +181,7 @@ function createVideoRemove({ jobsCore = null, gpuBusy = async () => null, py = P
     const rg = cleanRegions(input.regions);
     if (!input.video || !fs.existsSync(input.video)) return { ok: false, error: 'Video file not found.' };
     if (!rg.length) return { ok: false, error: 'Mark a box or let the text finder find the text first.' };
-    const inp = { video: input.video, regions: rg, mode: input.mode === 'track' ? 'track' : 'static', anchor: Number(input.anchor) || 0, out: outPathFor(input.video, input.out || null), pad: Number(input.pad) || 0.012, origin: String(input.origin || '') };
+    const inp = { video: input.video, regions: rg, mode: input.mode === 'track' ? 'track' : 'static', anchor: Number(input.anchor) || 0, out: outPathFor(input.video, input.out || null, true), pad: Number(input.pad) || 0.012, origin: String(input.origin || '') };
     if (jobsCore && jobsCore.start) {
       const r = jobsCore.start(KIND, inp, { title: title || `Remove ${input.what || 'region'}: ${path.basename(input.video)}` });
       if (!r.ok) return r;

@@ -1,8 +1,8 @@
 // Connect AIs: which AI may see the notes, and the memory they share (brain-hub.cjs decides, this only shows it).
 export type Access = 'off' | 'read' | 'write'
 export interface HubAi { id: string; name: string; access: Access; /** null: every folder. */ folders: string[] | null; seenAt: number | null; online?: boolean; ready?: boolean; /** Uses a key saved in LimeSauce. */ ownKey?: boolean; connected?: boolean; custom?: boolean; found?: boolean }
-export interface HubMemory { rel: string; title: string; by: string; at: number; text: string }
-export interface HubEvent { id: string; at: number; ai: string; name: string; op: 'search' | 'read' | 'save'; what?: string; count?: number; rel?: string; undone?: number }
+export interface HubMemory { rel: string; title: string; by: string; at: number; text: string; /** AIs with only some folders that do not get this one. */ hiddenFrom?: string[] }
+export interface HubEvent { id: string; at: number; ai: string; name: string; op: 'search' | 'read' | 'save'; what?: string; count?: number; rel?: string; undone?: number; archive?: boolean }
 export interface HubState { ok: boolean; error?: string; locked?: boolean; broken?: boolean; writable: boolean; memoryDir: string; chats: HubAi[]; apps: HubAi[]; folders: { name: string; notes: number }[]; memories: HubMemory[]; log: HubEvent[] }
 
 export const TOP = '(top level)'

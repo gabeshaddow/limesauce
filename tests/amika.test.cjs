@@ -6,6 +6,20 @@ const os = require('os');
 const path = require('path');
 const A = require('../amika.cjs');
 
+/** The player files, as if each were n zero bytes. */
+const libsOf = (n) => A.VENDOR.map((v) => ({ ...v, sha256: require('crypto').createHash('sha256').update(Buffer.alloc(n)).digest('hex') }));
+
+test('a player file that is not the checked one is thrown away', async () => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amika-'));
+  const root = path.join(dataDir, 'amika', 'Amika'); fs.mkdirSync(root, { recursive: true }); fs.writeFileSync(path.join(root, A.MODEL_FILE), '{}');
+  for (const v of A.VENDOR) assert.match(v.sha256, /^[0-9a-f]{64}$/);
+  const a = A.createAmika({ dataDir, fetchImpl: async () => ({ ok: true, arrayBuffer: async () => new Uint8Array(1).buffer, json: async () => [] }) });
+  a.download({ accepted: true });
+  for (let i = 0; i < 50 && !a.status().error; i++) await new Promise((r) => setTimeout(r, 10));
+  assert.match(a.status().error, /not the file LimeSauce knows/);
+  const dir = path.join(dataDir, 'amika', 'vendor'); assert.deepEqual(fs.existsSync(dir) ? fs.readdirSync(dir) : [], []);
+});
+
 test('nothing downloads until the owner accepts her licence', () => {
   const a = A.createAmika({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'amika-')), fetchImpl: async () => { throw new Error('must not fetch') } });
   assert.equal(a.download({}).ok, false);
@@ -33,7 +47,7 @@ test('a model with a missing player library asks for a repair, which fetches onl
   fs.mkdirSync(path.join(root, 'vendor'), { recursive: true });
   for (const v of A.VENDOR.slice(0, -1)) fs.writeFileSync(path.join(root, 'vendor', v.name), '');
   const calls = [];
-  const a = A.createAmika({ dataDir, fetchImpl: async (u) => { calls.push(u); return { ok: true, arrayBuffer: async () => new Uint8Array(1).buffer }; } });
+  const a = A.createAmika({ dataDir, playerFiles: libsOf(1), fetchImpl: async (u) => { calls.push(u); return { ok: true, arrayBuffer: async () => new Uint8Array(1).buffer }; } });
   assert.equal(a.status().ready, false);
   assert.equal(a.status().needsLibs, true);
   assert.equal(a.repair().started, true);
@@ -50,7 +64,7 @@ test('accepted download fetches the pinned model and checks sizes', async () => 
     if (u.includes('/api/models/')) return { ok: true, json: async () => u.endsWith('live2d/Amika') ? [{ type: 'file', path: 'live2d/Amika/' + A.MODEL_FILE, size: 2 }, { type: 'directory', path: 'live2d/Amika/tex' }] : [{ type: 'file', path: 'live2d/Amika/tex/a.png', size: 3 }] }
     return { ok: true, arrayBuffer: async () => new Uint8Array(u.endsWith('a.png') ? 3 : 2).buffer }
   };
-  const a = A.createAmika({ dataDir, fetchImpl: fake });
+  const a = A.createAmika({ dataDir, playerFiles: libsOf(2), fetchImpl: fake });
   assert.equal(a.download({ accepted: true }).started, true);
   for (let i = 0; i < 50 && !a.status().ready && !a.status().error; i++) await new Promise(r => setTimeout(r, 10));
   assert.equal(a.status().error, null);

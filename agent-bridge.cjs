@@ -105,6 +105,8 @@ function createAgentOps({ registry, core = null, assets = null, projects = null,
   return { call, OPS };
 }
 
+/** The same text? Compared as bytes: one odd letter in a header is longer than it looks. */
+const sameText = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 /** Start the loopback server and write its address and token for the MCP server. */
 function startAgentBridge({ dataDir, ops, host = '127.0.0.1', port = 0, log = () => {} }) {
   const token = crypto.randomBytes(24).toString('hex');
@@ -113,7 +115,7 @@ function startAgentBridge({ dataDir, ops, host = '127.0.0.1', port = 0, log = ()
     const send = (code, body) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); };
     if (req.method !== 'POST' || !req.url.startsWith('/call/')) return send(404, { ok: false, error: 'not found' });
     const given = String(req.headers['x-mc-token'] || '');
-    if (given.length !== token.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(token))) return send(401, { ok: false, error: 'bad token' });
+    if (!sameText(given, token)) return send(401, { ok: false, error: 'bad token' });
     let body = '';
     req.on('data', (d) => { body += d; if (body.length > 1e6) req.destroy(); });
     req.on('end', async () => {

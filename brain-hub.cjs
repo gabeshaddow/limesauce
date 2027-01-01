@@ -3,11 +3,14 @@
 //
 // Rules, kept here for every way in (the chats in LimeSauce and other apps through brain-mcp.cjs):
 //  - an AI is off, may read, or may read and save. Online AIs and other apps start off. The model on this PC may read.
-//  - "folders" narrows what it sees to some top folders. The shared memory is seen by every AI that is on.
+//  - "folders" narrows what it sees to some top folders. The shared memory is seen by every AI that is on, except that
+//    a memory from an AI that had read other folders is held back from an AI that may not see those folders. The owner
+//    can share it with everyone (share). Where a memory comes from is kept in brain-memory.json, not in the note.
 //  - saving makes a NEW note in the shared memory folder. No AI can change or delete a note, the owner's or another AI's.
 //  - every search, read and save is written in the history. A save can be undone while nobody changed that note.
 //  - other apps show a key of their own. Only its hash is kept here.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { rankNotes, noteName } = require('./brain-context.cjs');
@@ -26,10 +29,13 @@ const APPS = [
   { id: 'gemini-cli', name: 'Gemini CLI' },
 ];
 const TOP = '(top level)';
-const KEEP_LOG = 400, MAX_TEXT = 8000, MAX_READ = 40000, SAVES_PER_HOUR = 40;
+const KEEP_LOG = 400, KEEP_SAVES = 600, MAX_TEXT = 8000, MAX_READ = 40000, SAVES_PER_HOUR = 40;
 const hash = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 const topOf = (rel) => (rel.includes('/') ? rel.split('/')[0] : TOP);
 const isMap = (rel) => /(^|\/)AGENTS\.md$/i.test(rel);
+// Other AI programs follow notes with these names as orders, so no memory gets one.
+const ORDERS = /^(agents|claude|gemini|copilot-instructions|codex|cursor|skill|memory|readme|index)(\.(override|local))?(\.md)?$/i;
+const ARCHIVE = /(^|\/)Conversation Archive\//i;
 const REMEMBER = /^[ \t>*-]*REMEMBER:[ \t]*([^|\n]{2,120})\|[ \t]*(.+)$/gim;
 
 /** 'REMEMBER: title | text' lines a chat model ends its answer with -> { text, saves }. */
@@ -40,9 +46,9 @@ function takeSaves(content) {
 }
 
 function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, redact = (s) => s, now = () => Date.now(), onChange = () => {} }) {
-  const file = path.join(dataDir, 'brain-access.json'), logFile = path.join(dataDir, 'brain-log.json');
-  const read = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
-  const write = (f, v) => { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(f + '.tmp', JSON.stringify(v, null, 1), { mode: 0o600 }); fs.renameSync(f + '.tmp', f); };
+  const file = path.join(dataDir, 'brain-access.json'), logFile = path.join(dataDir, 'brain-log.json'), fromFile = path.join(dataDir, 'brain-memory.json');
+  const read = (f, fb) => safeJson.readJson(f, fb);
+  const write = (f, v) => { safeJson.writeJson(f, v, { mode: 0o600 }); };
   // A list that is there but cannot be read turns everything off: nobody gets back an access the owner took away.
   function loadAis() {
     let raw; try { raw = fs.readFileSync(file, 'utf8'); } catch (e) { return e.code === 'ENOENT' ? { ais: {} } : { ais: {}, broken: true }; }
@@ -60,12 +66,36 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
     const access = state.broken ? 'off' : LEVELS.includes(own && own.access) ? own.access : (base && base.start) || 'off';
     return { id, name: (base && base.name) || String(own.name || 'Another app'), access, folders: own && Array.isArray(own.folders) ? own.folders : null, seenAt: (own && own.seenAt) || null, connected: !!(own && own.key), custom: !base };
   }
-  const sees = (ai) => (rel) => ai.access !== 'off' && (inMemory(rel) || !ai.folders || ai.folders.includes(topOf(rel)));
+  /** The folders a memory can hold something from. null: nobody knows, so it is held back from an AI with only some folders. */
+  function memoryFrom(d, from) {
+    const k = d.rel.toLowerCase();
+    if (Object.hasOwn(from, k) && Array.isArray(from[k])) return from[k];
+    return (d.frontmatter || {}).saved_by ? null : []; // no saved_by: the owner wrote it here for everyone
+  }
+  const heldBack = (ai, d, from) => { if (!ai.folders) return false; const l = memoryFrom(d, from); return !l || l.some((f) => !ai.folders.includes(f)); };
+  function sees(ai) {
+    const from = ai.folders ? read(fromFile, {}) : {};
+    return (d) => ai.access !== 'off' && (inMemory(d.rel) ? !heldBack(ai, d, from) : !ai.folders || (ai.folders.includes(topOf(d.rel)) && !ARCHIVE.test(d.rel)));
+  }
+  /** The folders this AI has read from. One that read notes before this was kept has read nobody knows what. */
+  const readBy = (own, id) => (Array.isArray(own.read) ? own.read : read(logFile, []).some((r) => r.ai === id && r.op !== 'save') ? ['(unknown)'] : []);
+  /** What an AI has read stays with it: anything it saves later can hold some of it. */
+  function hasRead(ai, docs) {
+    const from = read(fromFile, {}), state = loadAis(); if (state.broken) return;
+    const own = state.ais[ai.id] || {}, had = readBy(own, ai.id), all = new Set(had);
+    for (const d of docs) { if (!inMemory(d.rel)) all.add(topOf(d.rel)); else for (const f of memoryFrom(d, from) || ['(unknown)']) all.add(f); }
+    if (all.size !== had.length || !Array.isArray(own.read)) saveAis({ ...state.ais, [ai.id]: { ...own, read: [...all] } });
+  }
 
+  // Saves are kept longer than the rest: a busy AI must not push one out of reach of Undo.
+  function trim(l) {
+    let saves = 0, rest = 0;
+    return l.slice().reverse().filter((r) => (r.op === 'save' ? ++saves <= KEEP_SAVES : ++rest <= KEEP_LOG)).reverse();
+  }
   function log(ai, op, more = {}) {
     const l = read(logFile, []); const list = Array.isArray(l) ? l : [];
     const row = { id: 'l' + crypto.randomBytes(5).toString('hex'), at: now(), ai: ai.id, name: ai.name, op, ...more };
-    try { write(logFile, [...list, row].slice(-KEEP_LOG)); } catch (e) { console.warn('brain history:', e.message); if (op === 'save') row.lost = true; }
+    try { write(logFile, trim([...list, row])); } catch (e) { console.warn('brain history:', e.message); if (op === 'save') row.lost = true; }
     onChange();
     return row;
   }
@@ -79,7 +109,7 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
     return { ok: true, ai };
   }
   /** The notes index with only what this AI may see. Built fresh on each call, so a change counts right away. */
-  const vaultFor = (id) => ({ getIndex: async () => { const g = gate(id); if (!g.ok) return { docs: [] }; const idx = await vault.getIndex(); return { ...idx, docs: idx.docs.filter((d) => sees(g.ai)(d.rel)) }; } });
+  const vaultFor = (id) => ({ getIndex: async () => { const g = gate(id); if (!g.ok) return { docs: [] }; const idx = await vault.getIndex(); return { ...idx, docs: idx.docs.filter(sees(g.ai)) }; } });
 
   const shortDoc = (d) => ({ note: d.rel, title: d.title, shared_memory: inMemory(d.rel) });
   async function search(id, { words = '', limit = 8 } = {}) {
@@ -91,6 +121,7 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
     if (!hits.length) { const n = q.toLowerCase(); hits = docs.filter((d) => (d.lower || String(d.content).toLowerCase()).includes(n) || d.rel.toLowerCase().includes(n)).slice(0, top); }
     const first = q.toLowerCase().split(/\s+/);
     const out = hits.map((d) => { const low = d.lower || String(d.content).toLowerCase(); const at = Math.max(0, ...first.map((w) => (w.length > 2 ? low.indexOf(w) : -1))); return { ...shortDoc(d), text: redact(String(d.content).slice(Math.max(0, at - 120), at + 480)).trim() }; });
+    hasRead(g.ai, hits);
     log(g.ai, 'search', { what: redact(q).slice(0, 120), count: out.length });
     return { ok: true, results: out };
   }
@@ -100,17 +131,23 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
     // Looked up in the list it may see, so a made-up path leads nowhere.
     const d = (await vaultFor(id).getIndex()).docs.find((x) => x.rel.toLowerCase() === want);
     if (!d) return { ok: false, error: 'There is no such note, or this AI may not see it. Search first and use the note name from the results.' };
+    hasRead(g.ai, [d]);
     log(g.ai, 'read', { what: d.rel, count: 1 });
     const text = redact(d.content);
     return { ok: true, ...shortDoc(d), text: text.slice(0, MAX_READ), ...(text.length > MAX_READ ? { cut: true } : {}) };
   }
-  async function memories() {
-    return (await vault.getIndex()).docs.filter((d) => inMemory(d.rel)).sort((a, b) => b.mtime - a.mtime);
+  const lastSeen = new Map(); // the memories as they were last looked up
+  async function memories(ai = null) {
+    const may = ai ? sees(ai) : () => true;
+    const l = (await vault.getIndex()).docs.filter((d) => inMemory(d.rel));
+    lastSeen.clear(); for (const d of l) lastSeen.set(d.rel, d);
+    return l.filter(may).sort((a, b) => b.mtime - a.mtime);
   }
   const bodyOf = (d) => String(d.content).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').replace(/^\s*# .*\r?\n+/, '').trim();
   async function recent(id, { limit = 15 } = {}) {
     const g = gate(id); if (!g.ok) return g;
-    const l = (await memories()).slice(0, Math.min(40, Math.max(1, Number(limit) || 15)));
+    const l = (await memories(g.ai)).slice(0, Math.min(40, Math.max(1, Number(limit) || 15)));
+    hasRead(g.ai, l);
     log(g.ai, 'read', { what: 'The shared memory', count: l.length });
     return { ok: true, memories: l.map((d) => ({ note: d.rel, title: d.title, saved_by: String((d.frontmatter || {}).saved_by || ''), text: redact(bodyOf(d)).slice(0, 1200) })) };
   }
@@ -120,19 +157,23 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
   const remember = (id, a = {}) => inLine(() => rememberNow(id, a || {}));
   async function rememberNow(id, { title = '', text = '' }) {
     const g = gate(id, 'write'); if (!g.ok) return g;
-    const body = redact(String(text).trim()), name = redact(String(title)).replace(/[<>:"/\\|?*\x00-\x1f#^[\]]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+|\.+$/g, '').trim().slice(0, 90).trim();
+    const body = redact(String(text).trim()); let name = redact(String(title)).replace(/[<>:"/\\|?*\x00-\x1f#^[\]]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+|\.+$/g, '').trim().slice(0, 90).trim();
+    if (ORDERS.test(name)) name = 'About ' + name.replace(/\.md$/i, '');
     if (!name || !body) return { ok: false, error: 'A memory needs a title and some text.' };
     if (body.length > MAX_TEXT) return { ok: false, error: `That is too long. Keep a memory under ${MAX_TEXT} characters.` };
-    const rows = read(logFile, []), hour = (Array.isArray(rows) ? rows : []).filter((r) => r.op === 'save' && r.ai === id && now() - r.at < 3600e3).length;
+    const rows = read(logFile, []), hour = (Array.isArray(rows) ? rows : []).filter((r) => r.op === 'save' && !r.archive && r.ai === id && now() - r.at < 3600e3).length;
     if (hour >= SAVES_PER_HOUR) return { ok: false, error: 'This AI saved a lot in the last hour, so it has to wait a little.' };
     const same = (await memories()).find((d) => bodyOf(d) === body);
-    if (same) return { ok: true, note: same.rel, already: true };
+    if (same) return heldBack(g.ai, same, read(fromFile, {})) ? { ok: true, already: true } : { ok: true, note: same.rel, already: true };
+    // Written before the note: a note without it is held back, never shown by mistake.
+    const mine = loadAis().ais[id] || {}, source = readBy(mine, id);
     let r = null;
     for (let n = 1; n <= 30; n++) {
       r = await vault.request('POST', '/api/memory/create', { folder: memoryDir, title: n > 1 ? `${name} ${n}` : name, content: body, tags: ['ai-memory'], extra: { saved_by: g.ai.name.replace(/[\r\n:#]/g, ' ') } });
       if (r.ok || !/already exists/i.test(r.error || '')) break;
     }
     if (!r || !r.ok) return { ok: false, error: (r && r.error) || 'It could not be saved.' };
+    try { write(fromFile, { ...read(fromFile, {}), [r.rel.toLowerCase()]: source }); } catch (e) { console.warn('brain memory:', e.message); }
     const row = log(g.ai, 'save', { what: r.title, rel: r.rel, hash: hash((await vault.read(r.rel)).content) });
     return { ok: true, note: r.rel, id: row.id };
   }
@@ -152,9 +193,18 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
       const full = path.join(vault.root, ...row.rel.split('/'));
       fs.copyFileSync(full, path.join(dir, `${now()}-${crypto.randomUUID()}.md.bak`)); fs.unlinkSync(full); vault.invalidate();
     }
-    row.undone = now(); write(logFile, list); onChange();
+    // Read again: an AI can have read or saved something since.
+    const fresh = read(logFile, []); write(logFile, (Array.isArray(fresh) ? fresh : list).map((r) => (r.id === rowId ? { ...r, undone: now() } : r))); onChange();
     return { ok: true };
   });
+
+  /** Owner only: this memory may be seen by every AI that is on. */
+  async function share(rel) {
+    if (isLocked()) return lockedMsg;
+    const d = (await memories()).find((x) => x.rel === String(rel)); if (!d) return { ok: false, error: 'That memory is not there any more.' };
+    write(fromFile, { ...read(fromFile, {}), [d.rel.toLowerCase()]: [] }); onChange();
+    return { ok: true };
+  }
 
   function setAccess(id, { access, folders } = {}) {
     const state = loadAis();
@@ -164,7 +214,9 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
     const cur = { ...(state.ais[id] || {}) };
     if (access !== undefined) cur.access = access;
     if (folders !== undefined) cur.folders = folders;
-    saveAis({ ...state.ais, [id]: cur });
+    // After a list that could not be read, only what the owner sets now is on.
+    const off = state.broken ? Object.fromEntries(CHATS.map((c) => [c.id, { access: 'off', read: ['(unknown)'] }])) : {};
+    saveAis({ ...off, ...state.ais, [id]: { ...(off[id] || {}), ...cur } });
     return { ok: true, ai: info(id) };
   }
 
@@ -203,32 +255,38 @@ function createBrainHub({ vault, memoryDir, dataDir, isLocked = () => false, red
 
   /** The shared memory for one question: what fits it first, then the newest. */
   async function recall(id, q) {
-    if (!gate(id).ok) return { text: '', sources: [] };
-    const all = await memories(), pick = [...new Set([...rankNotes(all, q, { topN: 4 }).map((r) => r.doc), ...all.slice(0, 4)])];
+    const g = gate(id); if (!g.ok) return { text: '', sources: [] };
+    let all; try { all = await memories(g.ai); } catch { return { text: '', sources: [] }; } // no notes folder yet: the chat still answers
+    const pick = [...new Set([...rankNotes(all, q, { topN: 4 }).map((r) => r.doc), ...all.slice(0, 4)])];
     return { text: pick.map((d) => `SOURCE: ${d.rel}\n${redact(bodyOf(d)).slice(0, 500)}`).join('\n\n'), sources: pick.map((d) => d.rel) };
   }
 
+  /** A source named by a chat. A memory needs its note to know where it came from; without it nobody knows. */
+  const byRel = (rel) => lastSeen.get(rel) || ({ rel, frontmatter: { saved_by: '?' } });
   /** For a chat inside LimeSauce: what it may read, and whether its REMEMBER lines are kept. */
   function forChat(id) {
     const g = gate(id); if (!g.ok) return g;
     const mine = vaultFor(id);
     return { ok: true, vault: mine, own: { getIndex: async () => { const i = await mine.getIndex(); return { ...i, docs: i.docs.filter((d) => !inMemory(d.rel)) }; } }, recall: (q) => recall(id, q),
-      memoryDir: memPrefix, save: g.ai.access === 'write', limited: !!g.ai.folders, key: JSON.stringify(g.ai.folders),
-      used: (sources) => { const l = (sources || []).filter((s) => /\.md$/i.test(s)); if (l.length) log(g.ai, 'read', { what: l.slice(0, 3).map(noteName).join(', ') + (l.length > 3 ? ` and ${l.length - 3} more` : ''), count: l.length }); } };
+      memoryDir: memPrefix, save: g.ai.access === 'write', wrote: (rel) => log(g.ai, 'save', { what: noteName(rel), rel, archive: true }), limited: !!g.ai.folders, key: JSON.stringify(g.ai.folders),
+      used: (sources) => { const l = (sources || []).filter((s) => /\.md$/i.test(s)); if (l.length) hasRead(g.ai, l.map((rel) => byRel(rel))); if (l.length) log(g.ai, 'read', { what: l.slice(0, 3).map(noteName).join(', ') + (l.length > 3 ? ` and ${l.length - 3} more` : ''), count: l.length }); } };
   }
 
+  /** The page: the newest lines, and the newest saves even when many lines came after them. */
+  const shown = (l) => { const keep = new Set([...l.slice(-80), ...l.filter((r) => r.op === 'save' && !r.undone && !r.archive).slice(-60)]); return l.filter((r) => keep.has(r)); };
   async function state() {
     const s = loadAis(); let docs = [], error = '';
     try { docs = (await vault.getIndex()).docs; } catch { error = 'No notes folder was found.'; }
     const counts = {}; for (const d of docs) if (!inMemory(d.rel) && !isMap(d.rel)) counts[topOf(d.rel)] = (counts[topOf(d.rel)] || 0) + 1;
-    const l = read(logFile, []);
+    const l = read(logFile, []), from = read(fromFile, {});
+    const limited = [...CHATS.map((c) => c.id), ...APPS.map((a) => a.id), ...Object.keys(s.ais).filter((k) => !known(k))].map((k) => info(k, s)).filter((a) => a.access !== 'off' && a.folders);
     return { ok: true, error, broken: !!s.broken, writable: vault.guard.check(memPrefix + 'x.md', { actor: 'agent', op: 'create' }).ok, memoryDir: memPrefix.slice(0, -1),
       chats: CHATS.map((c) => ({ ...info(c.id, s), online: c.online })), apps: [...APPS.map((a) => info(a.id, s)), ...Object.keys(s.ais).filter((k) => !known(k)).map((k) => info(k, s))],
       folders: Object.entries(counts).map(([name, notes]) => ({ name, notes })).sort((a, b) => a.name.localeCompare(b.name)),
-      memories: docs.filter((d) => inMemory(d.rel)).sort((a, b) => b.mtime - a.mtime).slice(0, 60).map((d) => ({ rel: d.rel, title: d.title, by: String((d.frontmatter || {}).saved_by || ''), at: d.mtime * 1000, text: bodyOf(d).slice(0, 280) })),
-      log: (Array.isArray(l) ? l : []).slice(-80).reverse().map(({ hash: _h, ...r }) => r) };
+      memories: docs.filter((d) => inMemory(d.rel)).sort((a, b) => b.mtime - a.mtime).slice(0, 60).map((d) => ({ rel: d.rel, title: d.title, by: String((d.frontmatter || {}).saved_by || ''), at: d.mtime * 1000, text: bodyOf(d).slice(0, 280), hiddenFrom: limited.filter((a) => heldBack(a, d, from)).map((a) => a.name) })),
+      log: shown(Array.isArray(l) ? l : []).reverse().map(({ hash: _h, ...r }) => r) };
   }
-  return { gate, forChat, vaultFor, search, read: readNote, recent, remember, undo, setAccess, issueKey, putBack, dropApp, outside, state, info, memoryDir: memPrefix };
+  return { gate, forChat, vaultFor, search, read: readNote, recent, remember, undo, share, setAccess, issueKey, putBack, dropApp, outside, state, info, memoryDir: memPrefix };
 }
 
 /**
@@ -249,6 +307,7 @@ function registerBrainHub({ ipcMain, hub, connector, ready, keys, isLocked, lock
     },
     access: (a) => hub.setAccess(String(a.id), { access: a.access, folders: a.folders }),
     undo: (a) => hub.undo(String(a.id)),
+    share: (a) => hub.share(String(a.rel)),
     connect: (a) => connect(String(a.id)),
     // Its key stops working first, so it is out even when its settings file cannot be changed.
     disconnect: async (a) => { const r = hub.dropApp(String(a.id)); if (!r.ok) return r; try { await connector.remove(String(a.id)); } catch (e) { return { ok: true, note: 'It has no access any more. Its settings still list LimeSauce: ' + e.message }; } return r; },

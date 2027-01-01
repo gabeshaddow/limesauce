@@ -74,7 +74,8 @@ const portDeaf = () => new Promise((res) => {
   execFile('netstat', ['-ano', '-p', 'tcp'], { windowsHide: true, timeout: 5000 }, (e, out) => res(!e && deafIn(out, [PORT, 8188])));
 });
 
-const powershell = (script) => new Promise((res) => execFile('powershell.exe', ['-NoProfile', '-Command', script], { windowsHide: true, timeout: 20000, maxBuffer: 8 << 20 }, (e, out) => res(e ? null : String(out))));
+const UTF8 = 'try{[Console]::OutputEncoding=[Text.Encoding]::UTF8}catch{};'; // names like José in a path come back whole
+const powershell = (script) => new Promise((res) => execFile('powershell.exe', ['-NoProfile', '-Command', UTF8 + script], { windowsHide: true, timeout: 20000, maxBuffer: 8 << 20 }, (e, out) => res(e ? null : String(out))));
 /** Running Python programs: [{ pid, line, listens }], or null when Windows would not say. listens = it holds our port. */
 async function pythons() {
   const out = await powershell(`$o=@((Get-NetTCPConnection -LocalPort ${PORT} -State Listen -ErrorAction SilentlyContinue).OwningProcess); ConvertTo-Json -Compress @(Get-CimInstance Win32_Process | Where-Object { $_.Name -like 'python*' -or $o -contains $_.ProcessId } | ForEach-Object { @{ pid=$_.ProcessId; line=[string]$_.CommandLine; listens=($o -contains $_.ProcessId) } })`);

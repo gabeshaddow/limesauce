@@ -14,6 +14,7 @@
 //    from its saved template + data; a start() whose template + data hash matches a finished job whose file
 //    still exists returns that job without rendering again.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
@@ -48,7 +49,17 @@ function resolveCli({ version = HF_VERSION, npxCache = path.join(os.homedir(), '
       } catch {}
     }
   } catch {}
-  return { exe: process.platform === 'win32' ? 'npx.cmd' : 'npx', pre: ['-y', `hyperframes@${version}`], shell: process.platform === 'win32', via: 'npx' };
+  const pkg = ['-y', `hyperframes@${version}`];
+  if (process.platform !== 'win32') return { exe: 'npx', pre: pkg, shell: false, via: 'npx' };
+  // Not npx.cmd: that needs a command shell, which breaks on a user folder with a space in its name.
+  const npx = npxCli(); if (npx) return { exe: npx.node, pre: [npx.cli, ...pkg], shell: false, via: 'npx' };
+  throw new Error('Node.js was not found. Install it from nodejs.org, then start LimeSauce again.');
+}
+/** Node and its npx as plain files, from the places Windows looks for programs. */
+function npxCli(env = process.env) {
+  const list = String(env.PATH || env.Path || '').split(path.delimiter).concat(path.join(env.ProgramFiles || 'C:/Program Files', 'nodejs')).filter(Boolean);
+  for (const d of list) { const node = path.join(d, 'node.exe'), cli = path.join(d, 'node_modules', 'npm', 'bin', 'npx-cli.js'); if (fs.existsSync(node) && fs.existsSync(cli)) return { node, cli }; }
+  return null;
 }
 
 /** One progress line from the CLI -> { code, pct, done, total } or null. */
@@ -130,7 +141,7 @@ async function comfyQueueBusy({ base = require('./comfy-address.cjs').BASE, fetc
   return require('./outside-gpu.cjs').outsideBusy({ fetchImpl }); // Comfy Desktop shares the card
 }
 
-function readDb(file) { try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return Array.isArray(j.jobs) ? j : { jobs: [] }; } catch { return { jobs: [] }; } }
+function readDb(file) { try { const j = safeJson.readJson(file, {}); return Array.isArray(j.jobs) ? j : { jobs: [] }; } catch { return { jobs: [] }; } }
 
 /**
  * createHyperframesRenderer({ dataDir, workRoot, templatesDir, cli, spawn, gpuBusy, probe, onChange, sleep, now, pollMs })
@@ -158,7 +169,7 @@ function createHyperframesRenderer(o = {}) {
   const waiters = new Map(); // id -> [{resolve,reject}]
   let pumping = false;
 
-  const save = () => { fs.mkdirSync(dataDir, { recursive: true }); db.jobs = db.jobs.slice(-60); fs.writeFileSync(file, JSON.stringify(db, null, 2)); try { onChange(list()); } catch {} };
+  const save = () => { db.jobs = db.jobs.slice(-60); safeJson.writeJson(file, db, { space: 2, once: true }); try { onChange(list()); } catch {} };
   const list = () => db.jobs.map((j) => ({ ...j, data: undefined }));
   const get = (id) => db.jobs.find((j) => j.id === id) || null;
   const patch = (job, p) => { Object.assign(job, p, { updatedAt: new Date(now()).toISOString() }); save(); };

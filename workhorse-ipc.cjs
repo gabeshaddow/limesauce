@@ -19,7 +19,7 @@ function assetSources({ dataDir, P = {}, home = os.homedir() }) {
     fireplaceRunsFile: fs.existsSync(path.join(dataDir, 'fireplace-runs.json')) ? path.join(dataDir, 'fireplace-runs.json') : tempProof,
     fireplaceDirs: [path.join(home, 'Downloads', require('./app-folder.cjs').APP_FOLDER, 'Fireplace')],
     comfyOutput: P.COMFY_ROOT ? path.join(P.COMFY_ROOT, 'output') : null,
-    generationsFile: [P.STUDIO_DIR && path.join(P.STUDIO_DIR, 'studio-generations.json'), path.join(home, 'models', '_model_browser', 'studio-generations.json')].filter(Boolean).find((f) => fs.existsSync(f)) || null,
+    generationsFile: [P.STUDIO_DIR && path.join(P.STUDIO_DIR, 'studio-generations.json'), path.join(home, 'models', '_model_browser', 'studio-generations.json')].filter(Boolean).find((f, i) => i === 0 || fs.existsSync(f)) || null,
     facelessDirs: [P.FACELESS_ROOT].filter(Boolean),
     videoDirs: [path.join(home, 'Videos', require('./app-folder.cjs').APP_FOLDER), path.join(home, 'Videos', require('./app-folder.cjs').APP_FOLDER, 'Recipes'), path.join(home, 'Videos', require('./app-folder.cjs').APP_FOLDER, 'B-roll')],
     downloadDirs: [path.join(home, 'Downloads', require('./app-folder.cjs').APP_FOLDER)],

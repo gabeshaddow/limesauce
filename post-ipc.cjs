@@ -15,8 +15,7 @@ const schedule = require('./post-schedule.cjs');
 const { createPostizClient, createApprovals, postIds } = require('./postiz-client.cjs');
 const { PLATFORMS } = require('./post-platforms.cjs');
 
-const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
-const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 1)); fs.renameSync(t, f); };
+const { readJson, writeJson } = require('./safe-json.cjs');
 const fileUrl = (p) => p ? 'file:///' + String(p).replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/').replace(/^([A-Za-z])%3A/, '$1:') : null;
 const STEPS = ['understand', 'render', 'captions', 'schedule'];
 
@@ -88,7 +87,7 @@ function createPostStudio(deps) {
 
   let jobs = readJson(jobsFile, { v: 1, jobs: [] }).jobs || [];
   const live = new Map(); // id -> { cancel: bool }
-  const save = () => writeJson(jobsFile, { v: 1, jobs: jobs.slice(-40) });
+  const save = () => writeJson(jobsFile, { v: 1, jobs: jobs.slice(-40) }, { once: true });
   const find = (id) => jobs.find(j => j.id === id);
   const summary = (j) => ({ id: j.id, status: j.status, step: j.step, title: j.content.title, origin: j.content.origin, createdAt: j.createdAt, versions: (j.versions || []).length, approved: (j.versions || []).filter(v => v.state === 'scheduled').length, drafts: (j.versions || []).filter(v => v.state === 'draft').length, scheduled: (j.versions || []).filter(v => v.state === 'scheduled' && v.schedule && v.schedule.at).map(v => ({ at: v.schedule.at, platformLabel: v.platformLabel })), error: j.error || null });
   const changed = (j) => { save(); push({ jobs: jobs.map(summary), job: j ? publicJob(j) : null }); };

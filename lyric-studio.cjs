@@ -7,6 +7,7 @@
 // is read from the song, from ffmpeg's own progress lines or from the finished file.
 // The rules (timing, layout, caption file, sound picture, arguments) are in lyric-core.cjs.
 const fs = require('node:fs');
+const safeJson = require('./safe-json.cjs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -74,13 +75,13 @@ function createLyricStudio({
   const list = () => { load(); return jobs.map(pub); };
   const state = () => ({ jobs: [...oldReels(), ...list()], listen: { ...listen } });
   const emit = () => { const s = state(); for (const cb of listeners) { try { cb(s); } catch {} } };
-  const persist = () => { try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(store, JSON.stringify({ jobs: jobs.map(pub) })); } catch {} };
+  const persist = () => { try { safeJson.writeJson(store, { jobs: jobs.map(pub) }, { space: 0, once: true }); } catch {} };
   const sha = (s) => crypto.createHash('sha1').update(String(s)).digest('hex');
 
   function load() {
     if (loaded) return;
     loaded = true;
-    try { jobs = (JSON.parse(fs.readFileSync(store, 'utf8')).jobs || []).filter((j) => j && j.id && j.name); } catch { jobs = []; }
+    try { jobs = (safeJson.readJson(store, {}).jobs || []).filter((j) => j && j.id && j.name); } catch { jobs = []; }
     for (const j of jobs) if (j.status === 'queued' || j.status === 'running') {
       // A half-made file from a run that was cut off is not a result. The name is this tool's own, so it is safe to remove.
       if (j.status === 'running' && j.out) { try { fs.rmSync(j.out, { force: true }); } catch {} j.out = ''; }
@@ -186,7 +187,7 @@ function createLyricStudio({
     const s = await song(file);
     if (!s.ok) return s;
     let saved = null;
-    try { saved = JSON.parse(fs.readFileSync(projectFile(s.file), 'utf8')); } catch {}
+    try { saved = safeJson.readJson(projectFile(s.file), null); } catch {}
     const fresh = !saved;
     const base = saved || { ...core.defaultProject(), title: s.title || guessTitle(s.name), artist: s.artist };
     const project = core.normalizeProject({ ...base, audio: s.file }, { duration: s.duration, fonts: fonts() });
@@ -212,7 +213,7 @@ function createLyricStudio({
   function memory() {
     if (mine) return mine;
     let j = {};
-    try { j = JSON.parse(fs.readFileSync(songStore, 'utf8')) || {}; } catch {}
+    try { j = safeJson.readJson(songStore, {}); } catch {}
     mine = { songs: (Array.isArray(j.songs) ? j.songs : []).filter((x) => x && x.file), hidden: Array.isArray(j.hidden) ? j.hidden : [], imported: !!j.imported };
     if (!mine.imported) {
       const add = (f) => { const file = String(f || '').trim(); if (file && !mine.songs.some((x) => x.file === file)) mine.songs.push({ file, at: 0 }); };
@@ -223,7 +224,7 @@ function createLyricStudio({
     }
     return mine;
   }
-  function keepMemory() { try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(songStore, JSON.stringify(mine)); } catch {} }
+  function keepMemory() { try { safeJson.writeJson(songStore, mine, { space: 0, once: true }); } catch {} }
   function remember(file) { const m = memory(); m.songs = [{ file, at: now().getTime() }, ...m.songs.filter((x) => x.file !== file)].slice(0, 60); keepMemory(); }
 
   function reelRows() { try { const r = JSON.parse(fs.readFileSync(reelStore, 'utf8')); return Array.isArray(r) ? r.filter((x) => x && x.out) : []; } catch { return []; } }
@@ -343,7 +344,7 @@ function createLyricStudio({
       const project = core.normalizeProject(input, { fonts: fonts() });
       if (!project.audio) return { ok: false, error: 'Pick a song first.' };
       fs.mkdirSync(projectDir, { recursive: true });
-      fs.writeFileSync(projectFile(project.audio), JSON.stringify({ ...project, savedAt: now().toISOString() }));
+      safeJson.writeJson(projectFile(project.audio), { ...project, savedAt: now().toISOString() }, { space: 0 });
       return { ok: true };
     } catch (e) { return { ok: false, error: 'The project could not be saved: ' + e.message }; }
   }

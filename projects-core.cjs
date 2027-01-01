@@ -14,8 +14,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { idOf, typeOf, fileUrl } = require('./assets-core.cjs');
 
-const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
-const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 1)); fs.renameSync(t, f); };
+const { readJson, writeJson } = require('./safe-json.cjs');
 const slash = (p) => String(p || '').replace(/\\/g, '/');
 const exists = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
 

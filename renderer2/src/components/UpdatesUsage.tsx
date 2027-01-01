@@ -1,9 +1,10 @@
 // Control > Health: Updates (report-only versions, yt-dlp update on a click) and Usage (local Xport
 // funnel counters: card views, clicks and discount claims, kept on this PC only).
 import { useCallback, useEffect, useState } from 'react'
-import { RefreshCw, Download, ExternalLink } from 'lucide-react'
+import { RefreshCw, Download, ExternalLink, Bug } from 'lucide-react'
 import { cc } from '../lib/api'
 import { Pill } from './ui'
+import { reportUrl } from '../lib/report'
 import { XPORT_CARDS, type XportApi, type XportCount } from '../lib/xport'
 
 type Updates = Awaited<ReturnType<NonNullable<ReturnType<typeof cc>['updatesCheck']>>>
@@ -29,6 +30,7 @@ export function UpdatesPanel() {
     <section className="bento p-4 space-y-3" aria-label="Updates" data-updates>
       <div className="flex items-center gap-2">
         <h3 className="flex-1 text-body font-semibold text-ink">Updates</h3>
+        <button className="btn btn-sm" onClick={() => void cc().openExternal?.(reportUrl(u?.app?.version || ''))} data-report><Bug size={12} aria-hidden="true" /> Report a problem</button>
         <button className="btn btn-sm btn-ghost btn-icon" onClick={() => void load(true)} aria-label="Check for updates again" title="Check again"><RefreshCw size={14} aria-hidden="true" /></button>
       </div>
       {!u ? <p className="text-caption text-dim">Checking…</p> : !u.ok ? <p className="text-caption text-dim">{u.error}</p> : <>

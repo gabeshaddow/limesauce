@@ -21,8 +21,7 @@ const typeOf = (f) => (VIDEO.test(f) ? 'video' : AUDIO.test(f) ? 'audio' : IMAGE
 const slash = (p) => String(p || '').replace(/\\/g, '/');
 const idOf = (file) => 'a_' + crypto.createHash('sha1').update(slash(file).toLowerCase()).digest('hex').slice(0, 14);
 const fileUrl = (p) => 'file:///' + encodeURI(slash(p)).replace(/#/g, '%23').replace(/\?/g, '%3F').replace(/\$/g, '%24').replace(/@/g, '%40');
-const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
-const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); const t = f + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 1)); fs.renameSync(t, f); };
+const { readJson, writeJson } = require('./safe-json.cjs');
 /** Display names only: a file is never renamed. "Studio_00077_.mp4" says nothing, so it is named by what was asked for,
  *  else by what it is and when it was made. Names a person typed always win. */
 const COUNTER_NAME = /^(studio|musicstudio|acestep|sfx|missioncontrol|comfyui|video|image|img|output|h3|krea2?|anima|yue\w*)[ _-]*\d{1,6}[ _]*$/i;
@@ -86,7 +85,7 @@ function createAssets({ dataDir, sources = {}, ffprobe = null, now = () => Date.
   if (!meta.assets) meta = { v: 1, assets: {} };
   let probes = readJson(probeFile, {});
   let cache = null;
-  const saveMeta = () => { writeJson(metaFile, meta); cache = null; };
+  const saveMeta = () => { writeJson(metaFile, meta, { once: true }); cache = null; };
 
   function stat(f) { try { const s = fs.statSync(f); return s.isFile() ? s : null; } catch { return null; } }
   function record(file, extra = {}, known = null) {
@@ -263,7 +262,7 @@ function createAssets({ dataDir, sources = {}, ffprobe = null, now = () => Date.
     const out = await run(['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', a.file]);
     const data = reduceProbe(JSON.parse(out));
     probes[a.id] = { size: a.size, mtime: a.mtime, data };
-    writeJson(probeFile, probes);
+    writeJson(probeFile, probes, { once: true });
     if (cache) { const c = cache.list.find((x) => x.id === a.id); if (c) c.probe = data; }
     return { ok: true, probe: data, cached: false };
   }

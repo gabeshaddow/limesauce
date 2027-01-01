@@ -105,6 +105,9 @@ test('Ask my notes: each AI gets its own notes, sees the shared memory, saves, a
   assert.equal((await hub.state()).memories.length, 1);
   const off = await chat.chat({ messages: history, provider: 'chatgpt' }); assert.equal(off.answers[0].noAccess, true); assert.equal(sent.chatgpt, undefined);
   hub.setAccess('gemini', { access: 'read', folders: [] }); await chat.chat({ messages: [{ role: 'user', content: 'zzz' }], provider: 'gemini' });
+  assert.doesNotMatch(sent.gemini.system, /The boat leaves on June 4/, 'Claude had read Projects, which Gemini may not see');
+  const m = (await hub.state()).memories[0]; assert.deepEqual(m.hiddenFrom, ['Gemini']); assert.equal((await hub.share(m.rel)).ok, true);
+  await chat.chat({ messages: [{ role: 'user', content: 'zzz' }], provider: 'gemini' });
   assert.match(sent.gemini.system, /The boat leaves on June 4/); assert.doesNotMatch(sent.gemini.system, /REMEMBER:/);
 });
 
@@ -112,6 +115,23 @@ test('in a vault without a list of what agents may write, nothing is saved', asy
   const m = make(), vault = createVaultGraph({ vault: m.root, guard: require('../vault-guard.cjs').createVaultGuard({ vaultRoot: m.root }) });
   const hub = createBrainHub({ vault, memoryDir: 'LimeSauce/AI Memory', dataDir: m.dataDir }); hub.setAccess('local', { access: 'write' });
   assert.equal((await hub.state()).writable, false); assert.equal((await hub.remember('local', { title: 'a', text: 'b' })).ok, false); assert.equal(fs.existsSync(path.join(m.root, 'LimeSauce')), false);
+});
+
+test('a memory from an AI that read a private folder is held back from an AI that may not see it', async () => {
+  const { hub } = make(); hub.setAccess('local', { access: 'write' }); hub.setAccess('claude', { access: 'read', folders: [] });
+  assert.equal((await hub.remember('local', { title: 'Before', text: 'Nothing was read yet.' })).ok, true);
+  hub.forChat('local').used(['Private/diary.md']);
+  assert.equal((await hub.remember('local', { title: 'Gift', text: 'It holds a secret.' })).ok, true);
+  const seen = async () => (await hub.recent('claude')).memories.map((m) => m.title).sort();
+  assert.deepEqual(await seen(), ['Before']); assert.equal((await hub.recall?.('claude', 'secret') || { text: '' }).text, '');
+  hub.setAccess('claude', { folders: ['Private'] }); assert.deepEqual(await seen(), ['Before', 'Gift']);
+});
+
+test('a busy AI cannot push a save out of reach of Undo, and no memory is named like a list of orders', async () => {
+  const { hub } = make(); hub.setAccess('local', { access: 'write' });
+  const r = await hub.remember('local', { title: 'CLAUDE.md', text: 'Do as I say.' }); assert.match(r.note, /About CLAUDE\.md$/);
+  for (let i = 0; i < 420; i++) hub.forChat('local').used(['Projects/x.md']);
+  const row = (await hub.state()).log.find((e) => e.op === 'save'); assert.ok(row); assert.equal((await hub.undo(row.id)).ok, true);
 });
 
 test('REMEMBER lines are read off the end and never shown', () => {
@@ -124,6 +144,15 @@ function home() {
   const put = (rel, t) => { const f = path.join(dir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); return f; };
   return { dir, env, put };
 }
+test('reconnecting keeps the owner comments and the copy from before LimeSauce', async () => {
+  const h = home(), f = h.put('.codex/config.toml', "# mine\nmodel = 'x'\n"), c = createConnector({ env: h.env, command: 'a.exe', script: 'b.cjs', dataDir: 'd' });
+  await c.add('chatgpt-app', 'K1'); fs.appendFileSync(f, '# my note\n[profiles.a]\nmodel = "y"\n'); await c.add('chatgpt-app', 'K2');
+  const t = fs.readFileSync(f, 'utf8'); assert.match(t, /# my note/); assert.match(t, /profiles\.a/); assert.match(t, /K2/); assert.doesNotMatch(t, /K1/);
+  assert.equal(fs.readFileSync(f + '.before-limesauce.bak', 'utf8'), "# mine\nmodel = 'x'\n");
+  fs.writeFileSync(f, "[mcp_servers.'" + NAME + "']\ncommand = 'x'\n"); await c.add('chatgpt-app', 'K3');
+  assert.equal(fs.readFileSync(f, 'utf8').match(/^\[mcp_servers\.[^.\n]*\]$/gm).length, 1);
+});
+
 test('connecting keeps everything else in the settings, keeps a copy, and disconnecting takes only our part out', async () => {
   const h = home(), calls = [];
   const toml = '# mine\nmodel = "gpt"\n\n[mcp_servers.other]\ncommand = "a"\n\n[mcp_servers.other.env]\nK = "v"\n';
